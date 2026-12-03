@@ -1,0 +1,123 @@
+import type { Dictionary } from "./types";
+
+export const en: Dictionary = {
+  meta: {
+    title: "Grass Cutting & Outdoor Cleaning in Klang Valley | Malaysia Grass Cutting & Cleaning",
+    description:
+      "Reliable grass cutting, overgrown lawn clearing and outdoor cleaning in Klang Valley. Request a quote by WhatsApp or form. Recurring monthly maintenance available.",
+  },
+  nav: { services: "Services", areas: "Service areas", work: "Our work", about: "How it works", contact: "Contact", quote: "Get a quote" },
+  hero: {
+    eyebrow: "Klang Valley · Quote-based pricing",
+    title: "Reliable Grass Cutting & Outdoor Cleaning in Klang Valley",
+    body: "Keep your lawn and outdoor areas neat without the hassle. Send us your location and a few photos, and we will reply with a quotation tailored to your property.",
+    primary: "Request a quote",
+    secondary: "WhatsApp us",
+    points: ["Quote after we see your site", "One-time or recurring visits", "Klang Valley service area"],
+  },
+  services: {
+    title: "Our services",
+    intro: "Every job is quoted for its real scope, so you pay for the work your property needs.",
+    items: [
+      {
+        name: "Lawn mowing and edging",
+        body: "Regular cutting of residential lawns and compounds, with edges trimmed neatly along paths and walls.",
+        suitable: "Homeowners and landlords with a lawn or outdoor compound.",
+        excludes: "Exclusions and grass collection are confirmed in your quote.",
+      },
+      {
+        name: "Overgrown grass clearing",
+        body: "Clearing long, neglected grass and lalang on vacant lots, side areas and under-maintained land.",
+        suitable: "Vacant property owners, landlords and new clients with neglected land.",
+        excludes: "Tree removal and heavy waste removal are not included unless stated in your quote.",
+      },
+      {
+        name: "Recurring maintenance",
+        body: "A scheduled weekly, fortnightly or monthly visit so the grass never gets out of hand.",
+        suitable: "Property managers, offices, shop lots and homeowners who want a predictable routine.",
+        excludes: "Visit frequency and pricing are agreed before the first visit.",
+      },
+      {
+        name: "Outdoor area cleaning",
+        body: "Tidying and clearing outdoor areas after cutting, so the property looks finished.",
+        suitable: "Compounds, shop lots and commercial frontages.",
+        excludes: "Drain cleaning and specialist cleaning are not included unless stated in your quote.",
+      },
+    ],
+  },
+  recurring: {
+    title: "Recurring maintenance: one booking, a tidy property all year",
+    body: "Most grass grows back quickly in the tropics. A fixed routine means you stop arranging every visit and your property stays consistently neat.",
+    bullets: [
+      "Less time spent arranging each visit",
+      "Grass kept at a consistent height",
+      "Predictable schedule you can budget for",
+      "Pricing agreed up front, with no surprise visits",
+    ],
+  },
+  how: {
+    title: "How it works",
+    steps: [
+      { title: "Send your location and photos", body: "Tell us your area and share a few photos of the lawn or outdoor space." },
+      { title: "Receive a quotation", body: "We confirm the scope with you and send a quote for the work." },
+      { title: "Approve the appointment", body: "Choose a date that suits you. No commitment until you approve." },
+      { title: "We complete the work", body: "Our team completes the agreed work. Set up recurring visits if you want them." },
+    ],
+  },
+  work: {
+    title: "Our work",
+    body: "Real jobs from our team. Photos are shown as taken, without stock images.",
+    alt: "Grass cutting and outdoor maintenance work by Malaysia Grass Cutting & Cleaning",
+  },
+  areas: {
+    title: "Service areas",
+    body: "We currently serve these areas in the Klang Valley:",
+    outside: "Outside these areas? Message us and we will tell you honestly whether we can help.",
+  },
+  faq: {
+    title: "Frequently asked questions",
+    items: [
+      { q: "How much does grass cutting cost in Malaysia?", a: "Pricing depends on the size of the area, how overgrown it is, and how often you need visits. We give a quote after we see your property, so you do not pay for work you did not ask for." },
+      { q: "Can I get a quotation from photos?", a: "Yes. Send your location and a few photos of the lawn or outdoor area by WhatsApp or the quote form. We may still confirm a few details before we give the final quote." },
+      { q: "How often should grass be cut?", a: "In the Malaysian climate, grass often needs cutting every two to four weeks, faster in the rainy season. We can suggest a schedule once we see your lawn." },
+      { q: "Is grass collection included?", a: "Grass collection depends on the job. We confirm whether it is included in your quotation before you approve." },
+      { q: "Do you handle overgrown lawns?", a: "Yes. Overgrown grass clearing is a separate service from regular cutting, and we quote it based on what we see on site." },
+      { q: "Which areas do you serve?", a: "We serve the Klang Valley areas listed on this page. Message us if your location is not listed." },
+      { q: "Can I book regular visits?", a: "Yes. Recurring weekly, fortnightly or monthly visits are available. We agree the frequency and price before the first visit." },
+      { q: "What happens when it rains?", a: "We reschedule visits when conditions are unsafe or the grass is too wet to cut properly. We will message you before changing a date." },
+      { q: "How do I reschedule?", a: "Message us on WhatsApp or call us as early as you can, and we will find another suitable date." },
+    ],
+  },
+  quote: {
+    title: "Request a quotation",
+    body: "Tell us about your property. We only ask for what we need to prepare your quote.",
+    name: "Full name",
+    contact: "Phone or WhatsApp number",
+    postcode: "Postcode or area (optional)",
+    service: "Service required",
+    serviceOptions: ["Lawn mowing and edging", "Overgrown grass clearing", "Recurring maintenance", "Outdoor area cleaning", "Not sure yet"],
+    size: "Approximate lawn or area size (optional)",
+    frequency: "How often would you like visits?",
+    frequencyOptions: ["One-time job", "Weekly", "Fortnightly", "Monthly", "Not sure yet"],
+    message: "Anything else we should know? (optional)",
+    consent: "I agree that Malaysia Grass Cutting & Cleaning may contact me about this quotation, in line with its privacy notice.",
+    submit: "Send request",
+    sending: "Sending...",
+    success: "Thank you. We have received your request and will contact you on WhatsApp or phone to confirm the quote.",
+    error: "Something went wrong. Please try again, or WhatsApp us directly.",
+    invalid: "Please check the highlighted fields.",
+    unavailable: "The quote form is not available right now. Please WhatsApp us directly.",
+    whyContact: "We use your number only to reply to this quotation.",
+    honeypot: "Leave this field empty",
+  },
+  footer: {
+    tagline: "Grass cutting and outdoor cleaning across the Klang Valley.",
+    contact: "Contact",
+    hours: "Hours: please confirm with us on WhatsApp",
+    privacy: "Privacy notice",
+    rights: "All rights reserved.",
+  },
+  whatsappCta: "WhatsApp us",
+  whatsappMessage: "Hi, I would like a quotation for grass cutting. My location is [area/postcode]. I can share photos of the lawn and details about the work required.",
+  langSwitch: "Bahasa Melayu",
+};

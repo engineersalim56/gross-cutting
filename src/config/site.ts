@@ -1,0 +1,26 @@
+// Business facts live here. Values come from environment variables so that
+// nothing unverified is published. Leave a value empty to hide that element.
+export const site = {
+  name: "Malaysia Grass Cutting & Cleaning",
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+  phone: process.env.NEXT_PUBLIC_PHONE ?? "",
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "", // digits only, country code first, e.g. 60123456789
+  email: process.env.NEXT_PUBLIC_EMAIL ?? "",
+  // Service area: confirm with the owner before launch.
+  areas: ["Petaling Jaya", "Shah Alam", "Puchong", "Subang Jaya"],
+  areaRegion: "Klang Valley, Selangor",
+  country: "MY",
+  locales: ["en", "ms"] as const,
+  defaultLocale: "en",
+} as const;
+
+export type Locale = (typeof site.locales)[number];
+
+export function isLocale(value: string): value is Locale {
+  return (site.locales as readonly string[]).includes(value);
+}
+
+export function whatsappLink(message: string) {
+  if (!site.whatsapp) return "";
+  return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
+}

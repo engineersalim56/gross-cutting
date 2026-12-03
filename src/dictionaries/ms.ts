@@ -1,0 +1,123 @@
+import type { Dictionary } from "./types";
+
+export const ms: Dictionary = {
+  meta: {
+    title: "Potong Rumput & Pembersihan Kawasan Luar di Klang Valley | Malaysia Grass Cutting & Cleaning",
+    description:
+      "Perkhidmatan potong rumput, pembersihan rumput tinggi dan kawasan luar di Klang Valley. Minta sebut harga melalui WhatsApp atau borang. Penyelenggaraan bulanan berulang tersedia.",
+  },
+  nav: { services: "Perkhidmatan", areas: "Kawasan servis", work: "Hasil kerja", about: "Cara kerja", contact: "Hubungi", quote: "Minta sebut harga" },
+  hero: {
+    eyebrow: "Klang Valley · Harga mengikut sebut harga",
+    title: "Potong Rumput & Pembersihan Kawasan Luar yang Boleh Dipercayai di Klang Valley",
+    body: "Kekalkan rumput dan kawasan luar anda kemas tanpa perlu risau. Hantarkan lokasi dan beberapa gambar, dan kami akan balas dengan sebut harga yang sesuai untuk hartanah anda.",
+    primary: "Minta sebut harga",
+    secondary: "WhatsApp kami",
+    points: ["Harga selepas kami lihat tapak", "Kerja sekali atau berulang", "Kawasan servis Klang Valley"],
+  },
+  services: {
+    title: "Perkhidmatan kami",
+    intro: "Setiap kerja disebut harga mengikut skop sebenar, supaya anda membayar untuk kerja yang diperlukan sahaja.",
+    items: [
+      {
+        name: "Potong rumput dan tepi",
+        body: "Potongan rumput tetap untuk halaman rumah dan kawasan perumahan, dengan tepi dikemaskan di sepanjang laluan dan dinding.",
+        suitable: "Pemilik rumah dan tuan tanah yang mempunyai halaman atau kawasan luar.",
+        excludes: "Pengecualian dan pengumpulan rumput disahkan dalam sebut harga anda.",
+      },
+      {
+        name: "Pembersihan rumput tinggi",
+        body: "Membersihkan rumput panjang dan lalang di tapak kosong, tepi kawasan dan tanah yang kurang diselenggara.",
+        suitable: "Pemilik hartanah kosong, tuan tanah dan pelanggan baharu dengan tanah terbiar.",
+        excludes: "Penebangan pokok dan pembuangan sampah berat tidak termasuk melainkan dinyatakan dalam sebut harga.",
+      },
+      {
+        name: "Penyelenggaraan berulang",
+        body: "Lawatan berjadual mingguan, dua minggu atau bulanan supaya rumput tidak terlalu panjang.",
+        suitable: "Pengurus hartanah, pejabat, deretan kedai dan pemilik rumah yang mahukan rutin tetap.",
+        excludes: "Kekerapan lawatan dan harga dipersetujui sebelum lawatan pertama.",
+      },
+      {
+        name: "Pembersihan kawasan luar",
+        body: "Mengemas dan membersihkan kawasan luar selepas potongan, supaya hartanah kelihatan siap.",
+        suitable: "Halaman, deretan kedai dan bahagian depan premis komersial.",
+        excludes: "Pembersihan longkang dan pembersihan khusus tidak termasuk melainkan dinyatakan dalam sebut harga.",
+      },
+    ],
+  },
+  recurring: {
+    title: "Penyelenggaraan berulang: satu tempahan, hartanah kemas sepanjang tahun",
+    body: "Rumput di kawasan tropika cepat tumbuh semula. Rutin tetap bermakna anda tidak perlu mengatur setiap lawatan dan hartanah anda kekal kemas.",
+    bullets: [
+      "Kurang masa untuk mengatur setiap lawatan",
+      "Ketinggian rumput kekal konsisten",
+      "Jadual yang boleh dirancang dari segi belanjawan",
+      "Harga dipersetujui awal, tiada lawatan tanpa jangkaan",
+    ],
+  },
+  how: {
+    title: "Cara kerja",
+    steps: [
+      { title: "Hantar lokasi dan gambar", body: "Beritahu kawasan anda dan kongsi beberapa gambar rumput atau kawasan luar." },
+      { title: "Terima sebut harga", body: "Kami sahkan skop kerja bersama anda dan hantar sebut harga." },
+      { title: "Lulus temu janji", body: "Pilih tarikh yang sesuai. Tiada komitmen sehingga anda meluluskannya." },
+      { title: "Kami siapkan kerja", body: "Pasukan kami menyiapkan kerja yang dipersetujui. Aturkan lawatan berulang jika mahu." },
+    ],
+  },
+  work: {
+    title: "Hasil kerja",
+    body: "Kerja sebenar daripada pasukan kami. Gambar dipaparkan seperti yang diambil, tanpa gambar stok.",
+    alt: "Kerja potong rumput dan penyelenggaraan kawasan luar oleh Malaysia Grass Cutting & Cleaning",
+  },
+  areas: {
+    title: "Kawasan servis",
+    body: "Kami kini memberi perkhidmatan di kawasan Klang Valley berikut:",
+    outside: "Di luar kawasan ini? Hubungi kami dan kami akan beritahu dengan jujur sama ada kami boleh membantu.",
+  },
+  faq: {
+    title: "Soalan lazim",
+    items: [
+      { q: "Berapa kos potong rumput di Malaysia?", a: "Harga bergantung pada saiz kawasan, tahap rumput tinggi dan kekerapan lawatan yang diperlukan. Kami beri sebut harga selepas melihat hartanah anda, supaya anda tidak membayar untuk kerja yang tidak diminta." },
+      { q: "Bolehkah saya dapat sebut harga melalui gambar?", a: "Boleh. Hantar lokasi dan beberapa gambar rumput atau kawasan luar melalui WhatsApp atau borang sebut harga. Kami mungkin masih perlu sahkan beberapa butiran sebelum sebut harga akhir." },
+      { q: "Berapa kerap rumput perlu dipotong?", a: "Dalam cuaca Malaysia, rumput selalunya perlu dipotong setiap dua hingga empat minggu, dan lebih kerap pada musim hujan. Kami boleh cadangkan jadual selepas melihat rumput anda." },
+      { q: "Adakah pengumpulan rumput termasuk?", a: "Pengumpulan rumput bergantung pada kerja. Kami sahkan sama ada ia termasuk dalam sebut harga sebelum anda lulus." },
+      { q: "Adakah anda membersihkan rumput yang sangat tinggi?", a: "Ya. Pembersihan rumput tinggi ialah perkhidmatan berasingan daripada potongan biasa, dan kami sebut harganya berdasarkan keadaan di tapak." },
+      { q: "Di mana kawasan servis anda?", a: "Kami memberi perkhidmatan di kawasan Klang Valley yang disenaraikan di halaman ini. Hubungi kami jika lokasi anda tidak disenaraikan." },
+      { q: "Bolehkah saya tempah lawatan berkala?", a: "Boleh. Lawatan mingguan, dua minggu atau bulanan boleh diaturkan. Kekerapan dan harga dipersetujui sebelum lawatan pertama." },
+      { q: "Apa yang berlaku jika hujan?", a: "Kami menjadualkan semula lawatan apabila keadaan tidak selamat atau rumput terlalu basah untuk dipotong dengan baik. Kami akan hubungi anda sebelum menukar tarikh." },
+      { q: "Bagaimana untuk menjadualkan semula?", a: "Hubungi kami melalui WhatsApp atau telefon secepat mungkin, dan kami akan cari tarikh lain yang sesuai." },
+    ],
+  },
+  quote: {
+    title: "Minta sebut harga",
+    body: "Beritahu kami tentang hartanah anda. Kami hanya minta maklumat yang diperlukan untuk menyediakan sebut harga.",
+    name: "Nama penuh",
+    contact: "Nombor telefon atau WhatsApp",
+    postcode: "Poskod atau kawasan (pilihan)",
+    service: "Perkhidmatan yang diperlukan",
+    serviceOptions: ["Potong rumput dan tepi", "Pembersihan rumput tinggi", "Penyelenggaraan berulang", "Pembersihan kawasan luar", "Belum pasti lagi"],
+    size: "Anggaran saiz rumput atau kawasan (pilihan)",
+    frequency: "Berapa kerap anda mahu lawatan?",
+    frequencyOptions: ["Kerja sekali", "Mingguan", "Dua minggu", "Bulanan", "Belum pasti lagi"],
+    message: "Ada apa-apa lagi yang perlu kami tahu? (pilihan)",
+    consent: "Saya bersetuju Malaysia Grass Cutting & Cleaning boleh menghubungi saya mengenai sebut harga ini, selaras dengan notis privasinya.",
+    submit: "Hantar permintaan",
+    sending: "Sedang dihantar...",
+    success: "Terima kasih. Permintaan anda telah diterima dan kami akan hubungi anda melalui WhatsApp atau telefon untuk sahkan sebut harga.",
+    error: "Ada masalah. Sila cuba lagi, atau WhatsApp kami secara terus.",
+    invalid: "Sila semak medan yang ditandakan.",
+    unavailable: "Borang sebut harga tidak tersedia buat masa ini. Sila WhatsApp kami secara terus.",
+    whyContact: "Kami hanya guna nombor anda untuk membalas sebut harga ini.",
+    honeypot: "Biarkan medan ini kosong",
+  },
+  footer: {
+    tagline: "Potong rumput dan pembersihan kawasan luar di seluruh Klang Valley.",
+    contact: "Hubungi",
+    hours: "Waktu operasi: sila sahkan dengan kami melalui WhatsApp",
+    privacy: "Notis privasi",
+    rights: "Hak cipta terpelihara.",
+  },
+  whatsappCta: "WhatsApp kami",
+  whatsappMessage: "Hai, saya ingin sebut harga untuk potong rumput. Lokasi saya ialah [kawasan/poskod]. Saya boleh kongsi gambar rumput dan butiran kerja yang diperlukan.",
+  langSwitch: "English",
+};
