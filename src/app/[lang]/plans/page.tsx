@@ -24,14 +24,14 @@ export default async function PlansPage({ params }: Props) {
   const p = d.plansPage;
   return (
     <>
-      <PageHeader lang={lang} title={p.title} intro={p.intro} crumb={d.navMore.plans} />
+      <PageHeader lang={lang} title={p.title} intro={p.intro} crumb={d.navMore.plans} path="/plans" />
 
       <section className="mx-auto max-w-6xl px-4 py-16">
         <h2 className="text-3xl font-bold text-forest">{p.tiersTitle}</h2>
         <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {p.tiers.map((t) => (
             <li key={t.name} className="flex flex-col rounded-2xl border border-border bg-white p-6">
-              <span className="w-fit rounded-full bg-sage px-3 py-1 text-xs font-semibold uppercase tracking-wide text-forest">{t.tag}</span>
+              <span className="w-fit rounded-full bg-sage px-3 py-1 text-sm font-semibold text-forest">{t.tag}</span>
               <h3 className="mt-4 text-xl font-bold text-charcoal">{t.name}</h3>
               <p className="mt-2 text-body">{t.best}</p>
               <p className="mt-4 text-sm font-semibold text-forest">{p.includesLabel}</p>

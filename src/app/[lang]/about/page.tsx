@@ -24,7 +24,7 @@ export default async function AboutPage({ params }: Props) {
   const a = d.aboutPage;
   return (
     <>
-      <PageHeader lang={lang} title={a.title} intro={a.intro} crumb={d.nav.about} />
+      <PageHeader lang={lang} title={a.title} intro={a.intro} crumb={d.nav.about} path="/about" />
 
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2">
         <Reveal>

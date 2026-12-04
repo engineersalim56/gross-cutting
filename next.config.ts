@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   output: "standalone",
   async redirects() {
-    return [{ source: "/", destination: "/en", permanent: false }];
+    return [{ source: "/", destination: "/en", permanent: true }];
   },
   turbopack: {
     rules: {

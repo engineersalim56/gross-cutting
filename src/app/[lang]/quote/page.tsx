@@ -22,7 +22,7 @@ export default async function QuotePage({ params }: Props) {
   const d = getDictionary(lang);
   return (
     <>
-      <PageHeader lang={lang} title={d.quotePage.title} intro={d.quotePage.intro} crumb={d.nav.quote} />
+      <PageHeader lang={lang} title={d.quotePage.title} intro={d.quotePage.intro} crumb={d.nav.quote} path="/quote" />
       <section className="mx-auto max-w-4xl px-4 py-14">
         <p className="mb-6 text-body">{d.quote.body}</p>
         <QuoteForm lang={lang} d={d} />

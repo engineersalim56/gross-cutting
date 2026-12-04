@@ -24,7 +24,7 @@ export default async function PrivacyPage({ params }: Props) {
   const ms = lang === "ms";
   return (
     <>
-      <PageHeader lang={lang} title={ms ? "Notis privasi" : "Privacy notice"} intro={ms ? "Maklumat yang anda hantar dan cara ia digunakan." : "The details you send us and how we use them."} crumb={ms ? "Notis privasi" : "Privacy notice"} />
+      <PageHeader lang={lang} title={ms ? "Notis privasi" : "Privacy notice"} intro={ms ? "Maklumat yang anda hantar dan cara ia digunakan." : "The details you send us and how we use them."} crumb={ms ? "Notis privasi" : "Privacy notice"} path="/privacy" />
       <article className="mx-auto max-w-3xl space-y-4 px-4 py-12 text-body">
         <p>
           {ms

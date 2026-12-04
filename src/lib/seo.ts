@@ -1,8 +1,39 @@
 import type { Metadata } from "next";
 import { site, type Locale } from "@/config/site";
 
+// Hand-written search titles (about 60 characters) and descriptions (about 150 to 160).
+// They replace the shorter on-page headings in <title> and meta description only.
+const seoText: Record<Locale, Record<string, { title: string; description: string }>> = {
+  en: {
+    "": { title: "Grass Cutting Klang Valley | Malaysia Grass Cutting", description: "Reliable grass cutting, overgrown lawn clearing and outdoor cleaning in Petaling Jaya, Shah Alam, Puchong and Subang Jaya. Request a quote by WhatsApp or form." },
+    "/about": { title: "About Us | Malaysia Grass Cutting & Cleaning", description: "Grass cutting and outdoor cleaning for Klang Valley homes, vacant lots and small businesses. Clear quotes, agreed schedules and a tidy finish every visit." },
+    "/services": { title: "Grass Cutting & Lawn Services | Klang Valley", description: "Lawn mowing, edging, overgrown grass and lalang clearing, vacant lot upkeep and recurring maintenance. See what is included, then request a quote." },
+    "/plans": { title: "Grass Cutting Plans: Weekly, Monthly or One-time", description: "Choose a one-time cut or a weekly, fortnightly or monthly grass cutting plan. Build your own plan and send it to us for a quote by WhatsApp or form." },
+    "/our-work": { title: "Our Work: Grass Cutting Projects in Klang Valley", description: "See real photos of grass cutting, edging and outdoor cleaning work in the Klang Valley. Send us your location and a few photos to get a quote." },
+    "/service-areas": { title: "Service Areas | Grass Cutting Klang Valley", description: "We cover Petaling Jaya, Shah Alam, Puchong and Subang Jaya. Not sure we reach you? Send your location and we will tell you honestly if we can help." },
+    "/faq": { title: "Grass Cutting FAQ: Cost, Frequency and Rain", description: "Answers to common questions about grass cutting cost, how often to cut, quotes from photos, overgrown lawns, rain delays and rescheduling." },
+    "/quote": { title: "Request a Grass Cutting Quote | Klang Valley", description: "Send your location and a few photos to get a grass cutting quote for your lawn, compound or vacant lot. The form takes about a minute to fill in." },
+    "/contact": { title: "Contact Us | Malaysia Grass Cutting & Cleaning", description: "Contact us by WhatsApp or form with your location and photos of the area. We reply with a quotation or a few follow-up questions about the job." },
+    "/privacy": { title: "Privacy Notice | Malaysia Grass Cutting", description: "What personal details you send us through the quote form, why we ask for them, and how we use and protect them under Malaysian privacy law." },
+  },
+  ms: {
+    "": { title: "Potong Rumput Klang Valley | Malaysia Grass Cutting", description: "Potong rumput, pembersihan kawasan semak dan penyelenggaraan laman di Petaling Jaya, Shah Alam, Puchong dan Subang Jaya. Minta sebut harga melalui WhatsApp." },
+    "/about": { title: "Tentang Kami | Malaysia Grass Cutting & Cleaning", description: "Potong rumput dan pembersihan kawasan luar untuk rumah, tanah kosong dan perniagaan kecil di Klang Valley. Sebut harga jelas dan hasil yang kemas." },
+    "/services": { title: "Perkhidmatan Potong Rumput | Klang Valley", description: "Potong rumput, kemas tepi, bersihkan kawasan semak dan lalang, tanah kosong dan pelan berulang. Lihat apa yang termasuk, kemudian minta sebut harga." },
+    "/plans": { title: "Pelan Potong Rumput: Mingguan, Bulanan, Sekali", description: "Pilih sekali potong atau pelan mingguan, dua minggu atau bulanan. Bina pelan anda sendiri dan hantar kepada kami untuk sebut harga melalui WhatsApp." },
+    "/our-work": { title: "Hasil Kerja Kami | Potong Rumput Klang Valley", description: "Lihat gambar sebenar kerja potong rumput, kemas tepi dan pembersihan kawasan luar di Klang Valley. Hantar lokasi anda untuk mendapatkan sebut harga." },
+    "/service-areas": { title: "Kawasan Perkhidmatan | Potong Rumput Klang Valley", description: "Kami meliputi Petaling Jaya, Shah Alam, Puchong dan Subang Jaya. Tidak pasti kami sampai ke kawasan anda? Hantar lokasi dan kami jawab dengan jujur." },
+    "/faq": { title: "Soalan Lazim Potong Rumput: Harga dan Kekerapan", description: "Jawapan kepada soalan lazim tentang kos potong rumput, kekerapan, sebut harga melalui gambar, laman semak, hujan dan penjadualan semula lawatan." },
+    "/quote": { title: "Minta Sebut Harga Potong Rumput | Klang Valley", description: "Hantar lokasi dan beberapa gambar untuk mendapatkan sebut harga potong rumput bagi laman, kawasan rumah atau tanah kosong anda. Hanya ambil seminit." },
+    "/contact": { title: "Hubungi Kami | Malaysia Grass Cutting & Cleaning", description: "Hubungi kami melalui WhatsApp atau borang dengan lokasi dan gambar kawasan. Kami balas dengan sebut harga atau beberapa soalan susulan tentang kerja." },
+    "/privacy": { title: "Notis Privasi | Malaysia Grass Cutting", description: "Maklumat peribadi yang anda hantar melalui borang sebut harga, sebab kami memintanya, dan cara kami menggunakan serta melindunginya." },
+  },
+};
+
 // Per-page metadata with canonical and hreflang alternates for both locales.
-export function pageMetadata(lang: Locale, path: string, title: string, description: string): Metadata {
+export function pageMetadata(lang: Locale, path: string, fallbackTitle: string, fallbackDescription: string): Metadata {
+  const title = seoText[lang][path]?.title ?? fallbackTitle;
+  const description = seoText[lang][path]?.description ?? fallbackDescription;
   return {
     metadataBase: new URL(site.url),
     title,

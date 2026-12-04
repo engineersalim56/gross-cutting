@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/bricolage-grotesque";
 import "../globals.css";
 import { site, isLocale } from "@/config/site";
 import { getDictionary } from "@/dictionaries";

@@ -58,7 +58,7 @@ export default async function HomePage({ params }: Props) {
         <div aria-hidden="true" data-speed="0.18" className="absolute -right-4 top-32 -z-10 size-[22rem] rounded-full border border-lime/30" />
         <div className="grain relative mx-auto grid min-h-[92svh] max-w-6xl items-center gap-12 px-4 py-20 lg:grid-cols-[1.05fr_0.95fr] lg:py-28">
           <div className="hero-copy relative z-10">
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-lime">
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-semibold text-lime">
               <span aria-hidden="true" className="size-1.5 rounded-full bg-lime" />
               {d.hero.eyebrow}
             </p>

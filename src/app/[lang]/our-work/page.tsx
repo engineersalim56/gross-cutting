@@ -24,7 +24,7 @@ export default async function OurWorkPage({ params }: Props) {
   const d = getDictionary(lang);
   return (
     <>
-      <PageHeader lang={lang} title={d.workPage.title} intro={d.workPage.intro} crumb={d.workPage.title} />
+      <PageHeader lang={lang} title={d.workPage.title} intro={d.workPage.intro} crumb={d.workPage.title} path="/our-work" />
       <section className="mx-auto max-w-6xl px-4 py-14">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {workImages.map((src, i) => (
