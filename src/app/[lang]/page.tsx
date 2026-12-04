@@ -132,6 +132,9 @@ export default async function HomePage({ params }: Props) {
               <li key={b} className="rounded-md border border-white/25 p-4">{b}</li>
             ))}
           </ul>
+          <Link href={`/${lang}/plans`} className="mt-8 inline-flex min-h-12 items-center rounded-full bg-lime px-6 py-3 font-semibold text-charcoal hover:brightness-95">
+            {d.navMore.plans} →
+          </Link>
         </div>
       </section>
 

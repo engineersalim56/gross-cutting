@@ -6,10 +6,12 @@ import { site } from "@/config/site";
 export function SiteHeader({ lang, d }: { lang: Locale; d: Dictionary }) {
   const other = lang === "en" ? "ms" : "en";
   const nav = [
+    { href: `/${lang}/about`, label: d.nav.about },
     { href: `/${lang}/services`, label: d.nav.services },
-    { href: `/${lang}/service-areas`, label: d.nav.areas },
+    { href: `/${lang}/plans`, label: d.navMore.plans },
     { href: `/${lang}/our-work`, label: d.nav.work },
-    { href: `/${lang}/faq`, label: d.navExtra.faq },
+    { href: `/${lang}/service-areas`, label: d.nav.areas },
+    { href: `/${lang}/contact`, label: d.nav.contact },
   ];
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-cream/95 backdrop-blur">

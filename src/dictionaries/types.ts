@@ -59,4 +59,69 @@ export type PageCopy = {
   quotePage: { title: string; intro: string };
 };
 
-export type Dictionary = BaseDictionary & PageCopy;
+type Choice = { label: string; options: string[] };
+
+export type MoreCopy = {
+  navMore: { plans: string };
+  aboutPage: {
+    title: string;
+    intro: string;
+    storyTitle: string;
+    story: string[];
+    valuesTitle: string;
+    values: { title: string; body: string }[];
+    processTitle: string;
+    process: { title: string; body: string }[];
+    forTitle: string;
+    forItems: string[];
+  };
+  plansPage: {
+    title: string;
+    intro: string;
+    tiersTitle: string;
+    tiers: { name: string; tag: string; best: string; includes: string[] }[];
+    includesLabel: string;
+    guideTitle: string;
+    guideIntro: string;
+    guideRows: { lawn: string; freq: string }[];
+    guideNote: string;
+    builderTitle: string;
+    builderIntro: string;
+    builder: {
+      property: Choice;
+      size: Choice;
+      condition: Choice;
+      frequency: Choice;
+      extras: Choice;
+      area: string;
+      areaPlaceholder: string;
+      summaryTitle: string;
+      summaryLead: string;
+      rescueNote: string;
+      customNote: string;
+      priceNote: string;
+      whatsapp: string;
+      toForm: string;
+      labels: { property: string; size: string; condition: string; frequency: string; extras: string; area: string; none: string };
+    };
+    notesTitle: string;
+    notes: string[];
+  };
+  contactPage: {
+    title: string;
+    intro: string;
+    methodsTitle: string;
+    whatsapp: string;
+    phone: string;
+    email: string;
+    areaTitle: string;
+    areaBody: string;
+    formTitle: string;
+    formIntro: string;
+    nextTitle: string;
+    next: string[];
+    notConfigured: string;
+  };
+};
+
+export type Dictionary = BaseDictionary & PageCopy & MoreCopy;

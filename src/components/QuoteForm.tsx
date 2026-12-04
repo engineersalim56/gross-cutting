@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useState, type FormEvent } from "react";
 import type { Locale } from "@/config/site";
 import type { Dictionary } from "@/dictionaries/types";
 
@@ -12,6 +12,17 @@ export function QuoteForm({ lang, d }: { lang: Locale; d: Dictionary }) {
   const [status, setStatus] = useState<Status>("idle");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [message, setMessage] = useState("");
+
+  // Pre-fill the message with a plan built on the Plans page, if there is one.
+  useEffect(() => {
+    try {
+      const plan = sessionStorage.getItem("gc-plan");
+      const box = document.getElementById(`${id}-message`) as HTMLTextAreaElement | null;
+      if (plan && box && !box.value) box.value = plan;
+    } catch {
+      /* ignore */
+    }
+  }, [id]);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
