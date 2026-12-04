@@ -18,8 +18,7 @@ export function ScrollHero({ children, className = "" }: { children: ReactNode; 
     const update = () => {
       frame = 0;
       const rect = el.getBoundingClientRect();
-      const range = rect.height + window.innerHeight;
-      const p = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / range));
+      const p = Math.min(1, Math.max(0, -rect.top / rect.height));
       for (const plane of planes) {
         const speed = Number(plane.dataset.speed) || 0;
         plane.style.transform = `translate3d(0, ${(-p * speed * 240).toFixed(1)}px, 0)`;
