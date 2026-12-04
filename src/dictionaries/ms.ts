@@ -34,7 +34,7 @@ export const ms: Dictionary = {
       {
         name: "Penyelenggaraan berulang",
         body: "Lawatan berjadual mingguan, dua minggu atau bulanan supaya rumput tidak terlalu panjang.",
-        suitable: "Pengurus hartanah, pejabat, deretan kedai dan pemilik rumah yang mahukan rutin tetap.",
+        suitable: "Pengurus hartanah, taman perumahan, pejabat, deretan kedai, taman awam, tepi jalan dan pemilik rumah yang mahukan rutin tetap.",
         excludes: "Kekerapan lawatan dan harga dipersetujui sebelum lawatan pertama.",
       },
       {

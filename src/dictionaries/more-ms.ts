@@ -9,7 +9,7 @@ export const moreMs: MoreCopy = {
     story: [
       "Dalam iklim Malaysia, rumput cepat tumbuh semula. Laman yang nampak kemas hari ini boleh menjadi semak dalam beberapa minggu, dan jawapan biasa ialah pemotong sambilan yang sukar ditempah dan lebih sukar diharap.",
       "Kami membina perkhidmatan ini berdasarkan tiga perkara mudah: sebut harga yang jelas sebelum kerja bermula, lawatan pada masa yang dipersetujui, dan kawasan luar yang ditinggalkan kemas.",
-      "Kami mengendalikan rumah, tanah kosong dan hartanah komersial kecil, sama ada untuk satu lawatan atau mengikut jadual tetap.",
+      "Kami mengendalikan rumah dan taman, kawasan perumahan, pejabat, kedai, taman awam, tepi jalan dan jalan raya, tanah kosong serta tapak pihak berkuasa tempatan atau kerajaan, sama ada untuk satu lawatan atau mengikut jadual tetap.",
     ],
     valuesTitle: "Cara kami bekerja",
     values: [
@@ -26,7 +26,7 @@ export const moreMs: MoreCopy = {
       { title: "Kami siapkan kerja", body: "Kerja yang dipersetujui disiapkan dan kawasan ditinggalkan kemas." },
     ],
     forTitle: "Pelanggan kami",
-    forItems: ["Pemilik rumah yang mempunyai laman dan kawasan luar", "Tuan tanah dan pemilik hartanah kosong", "Pengurus hartanah dan syarikat pengurusan", "Kedai, pejabat, kilang dan tapak komersial kecil"],
+    forItems: ["Pemilik rumah yang mempunyai laman dan kawasan luar", "Tuan tanah dan pemilik hartanah kosong", "Pengurus hartanah dan syarikat pengurusan", "Kedai, pejabat, kilang dan tapak komersial kecil", "Taman perumahan, taman awam, tepi jalan, jalan raya dan tapak pihak berkuasa tempatan atau kerajaan"],
   },
   plansPage: {
     title: "Pelan memotong rumput: sekali, bulanan, mingguan atau harian",
@@ -79,7 +79,7 @@ export const moreMs: MoreCopy = {
     builderTitle: "Bina pelan anda sendiri",
     builderIntro: "Jawab beberapa soalan. Anda akan mendapat ringkasan yang boleh dihantar kepada kami melalui WhatsApp atau borang sebut harga.",
     builder: {
-      property: { label: "Jenis hartanah", options: ["Rumah teres", "Semi-D atau banglo", "Tanah kosong", "Kedai, pejabat atau kilang", "Estet kediaman atau tapak pengurusan"] },
+      property: { label: "Jenis hartanah", options: ["Rumah teres", "Semi-D atau banglo", "Tanah kosong", "Kedai, pejabat atau kilang", "Estet kediaman atau tapak pengurusan", "Taman awam, tepi jalan atau jalan raya", "Tapak pihak berkuasa tempatan atau kerajaan"] },
       size: { label: "Anggaran saiz laman", options: ["Kecil", "Sederhana", "Besar", "Sangat besar", "Tidak pasti"] },
       condition: { label: "Keadaan semasa", options: ["Diselenggara secara tetap", "Agak semak", "Sangat semak atau berlalang"] },
       frequency: { label: "Kekerapan", options: ["Sekali potong", "Bulanan", "Setiap dua minggu", "Mingguan", "Harian atau beberapa kali seminggu"] },

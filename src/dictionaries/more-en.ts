@@ -9,7 +9,7 @@ export const moreEn: MoreCopy = {
     story: [
       "In Malaysia's climate, grass grows back quickly. A lawn that looks fine today can turn into a thicket within weeks, and the usual answer is a part-time cutter who is hard to book and harder to rely on.",
       "We built this service around three simple things: a clear quotation before work starts, a visit that happens when it was agreed, and an outdoor area that is left tidy.",
-      "We work on homes, vacant lots and small commercial properties, as a single visit or on a regular schedule.",
+      "We work on homes and gardens, housing estates and colonies, offices, shop lots, parks, roadsides and streets, vacant lots, and council or government sites, as a single visit or on a regular schedule.",
     ],
     valuesTitle: "How we work",
     values: [
@@ -26,7 +26,7 @@ export const moreEn: MoreCopy = {
       { title: "We do the work", body: "The agreed work is completed and the area is left tidy." },
     ],
     forTitle: "Who we work with",
-    forItems: ["Homeowners with lawns and compounds", "Landlords and owners of vacant properties", "Property managers and management companies", "Shop lots, offices, factories and small commercial sites"],
+    forItems: ["Homeowners with lawns and compounds", "Landlords and owners of vacant properties", "Property managers and management companies", "Shop lots, offices, factories and small commercial sites", "Housing estates, parks, roadsides, streets and council or government sites"],
   },
   plansPage: {
     title: "Grass cutting plans: one-time, monthly, weekly or daily",
@@ -79,7 +79,7 @@ export const moreEn: MoreCopy = {
     builderTitle: "Build your own plan",
     builderIntro: "Answer a few questions. You will get a summary you can send to us on WhatsApp or through the quote form.",
     builder: {
-      property: { label: "Property type", options: ["Terrace house", "Semi-detached or bungalow", "Vacant lot", "Shop lot, office or factory", "Residential estate or management site"] },
+      property: { label: "Property type", options: ["Terrace house", "Semi-detached or bungalow", "Vacant lot", "Shop lot, office or factory", "Residential estate or management site", "Park, roadside or street", "Council or government site"] },
       size: { label: "Approximate lawn size", options: ["Small", "Medium", "Large", "Very large", "Not sure"] },
       condition: { label: "Current condition", options: ["Regularly maintained", "A little overgrown", "Heavily overgrown or lalang"] },
       frequency: { label: "How often", options: ["One-time cut", "Monthly", "Every two weeks", "Weekly", "Daily or several visits a week"] },

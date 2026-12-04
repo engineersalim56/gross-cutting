@@ -34,7 +34,7 @@ export const en: Dictionary = {
       {
         name: "Recurring maintenance",
         body: "A scheduled weekly, fortnightly or monthly visit so the grass never gets out of hand.",
-        suitable: "Property managers, offices, shop lots and homeowners who want a predictable routine.",
+        suitable: "Property managers, housing estates, offices, shop lots, parks, roadsides and homeowners who want a predictable routine.",
         excludes: "Visit frequency and pricing are agreed before the first visit.",
       },
       {
