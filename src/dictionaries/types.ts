@@ -1,4 +1,4 @@
-export type Dictionary = {
+export type BaseDictionary = {
   meta: { title: string; description: string };
   nav: { services: string; areas: string; work: string; about: string; contact: string; quote: string };
   hero: { eyebrow: string; title: string; body: string; primary: string; secondary: string; points: string[] };
@@ -39,3 +39,24 @@ export type Dictionary = {
   whatsappMessage: string;
   langSwitch: string;
 };
+
+export type PageCopy = {
+  menu: string;
+  breadcrumbHome: string;
+  navExtra: { faq: string; home: string };
+  cta: { title: string; body: string; button: string };
+  servicesPage: {
+    title: string;
+    intro: string;
+    included: { title: string; items: string[] };
+    excluded: { title: string; items: string[] };
+    recurring: { title: string; body: string };
+    pricing: { title: string; body: string };
+  };
+  workPage: { title: string; intro: string };
+  areasPage: { title: string; intro: string };
+  faqPage: { title: string; intro: string };
+  quotePage: { title: string; intro: string };
+};
+
+export type Dictionary = BaseDictionary & PageCopy;

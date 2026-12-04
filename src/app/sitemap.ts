@@ -1,12 +1,17 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/config/site";
 
+const paths = ["", "/services", "/our-work", "/service-areas", "/faq", "/quote", "/privacy"];
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const languages = Object.fromEntries(site.locales.map((l) => [l, `${site.url}/${l}`]));
-  return site.locales.map((lang) => ({
-    url: `${site.url}/${lang}`,
-    changeFrequency: "monthly",
-    priority: lang === site.defaultLocale ? 1 : 0.9,
-    alternates: { languages },
-  }));
+  return site.locales.flatMap((lang) =>
+    paths.map((path) => ({
+      url: `${site.url}/${lang}${path}`,
+      changeFrequency: "monthly" as const,
+      priority: path === "" ? 1 : path === "/quote" ? 0.8 : 0.7,
+      alternates: {
+        languages: Object.fromEntries(site.locales.map((l) => [l, `${site.url}/${l}${path}`])),
+      },
+    })),
+  );
 }

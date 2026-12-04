@@ -1,4 +1,4 @@
-import type { Dictionary } from "./types";
+import type { BaseDictionary as Dictionary } from "./types";
 
 export const ms: Dictionary = {
   meta: {
