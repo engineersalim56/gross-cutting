@@ -6,11 +6,11 @@ import { JsonLd } from "./JsonLd";
 import { Tilt3D } from "./Tilt3D";
 
 const pageImages: Record<string, string> = {
-  "/about": "work-07",
-  "/services": "work-09",
+  "/about": "/images/team/crew-hedge.jpg",
+  "/services": "/images/team/crew-hedge-close.jpg",
   "/plans": "work-04",
-  "/contact": "work-01",
-  "/quote": "work-08",
+  "/contact": "/images/team/crew-phone.jpg",
+  "/quote": "/images/team/crew-phone.jpg",
   "/service-areas": "work-10",
   "/faq": "work-05",
   "/privacy": "work-06",
@@ -32,7 +32,8 @@ export function PageHeader({
   path?: string;
   image?: string;
 }) {
-  const src = image ?? `/images/work/${pageImages[path ?? ""] ?? "work-04"}.jpg`;
+  const mapped = pageImages[path ?? ""] ?? "work-04";
+  const src = image ?? (mapped.startsWith("/") ? mapped : `/images/work/${mapped}.jpg`);
   return (
     <section className="overflow-hidden border-b border-border bg-sage">
       {path && (

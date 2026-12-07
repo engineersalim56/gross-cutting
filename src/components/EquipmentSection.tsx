@@ -1,19 +1,19 @@
 import type { Locale } from "@/config/site";
-import { stock } from "@/config/stock";
+import { team } from "@/config/team";
 import { ImageCard } from "./ImageCard";
 
 export function EquipmentSection({ lang }: { lang: Locale }) {
   const ms = lang === "ms";
   const cards = ms
     ? [
-        { image: stock.trimmerWorker, title: "Mesin pemotong dan trimmer", body: "Untuk tepi, cerun, pagar dan sudut sempit yang tidak dapat dicapai mesin rumput." },
-        { image: stock.crewPushMower, title: "Mesin rumput tolak dan tunggang", body: "Untuk laman dan kawasan lapang, dipadankan dengan saiz hartanah anda." },
-        { image: stock.crewHiVis, title: "Pasukan yang bekerja dengan selamat", body: "Pakaian visibiliti tinggi, sarung tangan dan pelindung mata untuk setiap kerja, dirancang ikut saiz dan akses, dan disahkan dalam sebut harga." },
+        { image: team.hedgeClose, title: "Pemangkas pagar dan trimmer", body: "Untuk pagar, tepi, cerun dan sudut sempit yang tidak dapat dicapai mesin rumput." },
+        { image: team.mower, title: "Mesin rumput tolak untuk laman rumah", body: "Untuk laman dan kawasan lapang, dipadankan dengan saiz hartanah anda." },
+        { image: team.hedge, title: "Pasukan yang bekerja dengan selamat", body: "Pakaian visibiliti tinggi, sarung tangan dan pelindung mata untuk setiap kerja, dirancang ikut saiz dan akses, dan disahkan dalam sebut harga." },
       ]
     : [
-        { image: stock.trimmerWorker, title: "Brush cutters and string trimmers", body: "For edges, slopes, fences and tight corners that a mower cannot reach." },
-        { image: stock.crewPushMower, title: "Push and ride-on mowers", body: "For lawns and open areas, matched to the size of your property." },
-        { image: stock.crewHiVis, title: "Crews that work safely", body: "Hi-vis clothing, gloves and eye protection for every job, with the work planned by size and access and confirmed in your quote." },
+        { image: team.hedgeClose, title: "Hedge and string trimmers", body: "For hedges, edges, slopes and tight corners that a mower cannot reach." },
+        { image: team.mower, title: "Push mowers for home lawns", body: "For lawns and open areas, matched to the size of your property." },
+        { image: team.hedge, title: "Crews that work safely", body: "Hi-vis clothing, gloves and eye protection for every job, with the work planned by size and access and confirmed in your quote." },
       ];
   return (
     <section className="bg-sage">

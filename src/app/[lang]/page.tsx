@@ -11,7 +11,7 @@ import { CtaBand } from "@/components/CtaBand";
 import { HeroCarousel, type HeroSlide } from "@/components/HeroCarousel";
 import { Testimonials } from "@/components/Testimonials";
 import { FaqSection } from "@/components/FaqSection";
-import { stock } from "@/config/stock";
+import { team } from "@/config/team";
 import { projects } from "@/config/projects";
 import { ImageCard } from "@/components/ImageCard";
 import { EquipmentSection } from "@/components/EquipmentSection";
@@ -40,10 +40,10 @@ export default async function HomePage({ params }: Props) {
     return { src, alt: p?.title[lang] ?? d.work.alt, caption: p?.title[lang] ?? d.work.alt };
   };
   const slides: HeroSlide[] = [
+    { src: team.hedge, alt: ms ? "Dua pekerja berpakaian seragam hijau memangkas pagar dan rumput di kawasan perumahan" : "Two crew members in green uniforms trimming a hedge beside a lawn", caption: ms ? "Pemangkasan pagar dan tepi dengan mesin moden" : "Hedge and edge trimming with modern tools" },
     real("04"),
-    { src: stock.crewHiVis, alt: ms ? "Dua pekerja berpakaian visibiliti tinggi dengan mesin rumput tunggang dan trimmer" : "Two workers in hi-vis clothing with a ride-on mower and a string trimmer", caption: ms ? "Mesin tunggang dan trimmer moden" : "Modern ride-on mower and string trimmer" },
+    { src: team.mower, alt: ms ? "Dua pekerja dengan mesin rumput tolak dan trimmer di laman rumah" : "Two crew members with a push mower and a string trimmer on a home lawn", caption: ms ? "Mesin rumput tolak dan trimmer untuk laman rumah" : "Push mower and trimmer for home lawns" },
     real("08"),
-    { src: stock.crewPushMower, alt: ms ? "Pekerja dengan mesin rumput tolak dan trimmer di laman rumah" : "Workers with a push mower and a string trimmer on a home lawn", caption: ms ? "Mesin tolak dan trimmer untuk laman rumah" : "Push mower and trimmer for home lawns" },
     real("06"),
     real("10"),
   ];
