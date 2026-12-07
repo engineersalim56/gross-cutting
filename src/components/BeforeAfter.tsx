@@ -7,14 +7,14 @@ import type { Locale } from "@/config/site";
 // responsive sizes; alt text describes what is actually visible.
 function Photo({ photo, lang, label, tone }: { photo: JobPhoto; lang: Locale; label: string; tone: "before" | "after" }) {
   return (
-    <div className="relative aspect-square overflow-hidden bg-sage">
+    <div className="relative aspect-[4/3] overflow-hidden bg-sage">
       <Image
         src={photo.src}
         alt={photo.alt[lang]}
         width={JOB_PHOTO_SIZE}
         height={JOB_PHOTO_SIZE}
         quality={90}
-        sizes="(min-width: 1152px) 360px, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+        sizes="(min-width: 1152px) 560px, (min-width: 640px) 48vw, 100vw"
         className="h-full w-full object-cover"
       />
       <span
@@ -29,20 +29,20 @@ function Photo({ photo, lang, label, tone }: { photo: JobPhoto; lang: Locale; la
 export function BeforeAfterGrid({ lang }: { lang: Locale }) {
   const ms = lang === "ms";
   return (
-    <ul className="grid gap-6">
+    <ul className="grid gap-8">
       {jobs.map((job) => (
         <li key={job.id}>
-          <figure className="grid overflow-hidden rounded-2xl border border-border bg-white shadow-[0_1px_2px_rgba(31,69,57,0.06)] lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:items-center">
+          <article className="overflow-hidden rounded-2xl border border-border bg-white shadow-[0_1px_2px_rgba(31,69,57,0.06)]">
             <div className="grid gap-0.5 bg-white sm:grid-cols-2">
               <Photo photo={job.before} lang={lang} label={ms ? "Sebelum" : "Before"} tone="before" />
               <Photo photo={job.after} lang={lang} label={ms ? "Selepas" : "After"} tone="after" />
             </div>
-            <figcaption className="p-6 lg:p-8">
-              <span className="block text-lg font-semibold leading-snug text-forest">{job.title[lang]}</span>
-              <span className="mt-2 block text-body">{job.body[lang]}</span>
-              {job.area && <span className="mt-3 block text-sm font-semibold text-charcoal">{job.area}</span>}
-            </figcaption>
-          </figure>
+            <div className="border-t border-border p-6 md:p-8">
+              <h3 className="text-xl font-bold leading-snug text-forest md:text-2xl">{job.title[lang]}</h3>
+              <p className="mt-2 max-w-3xl text-body">{job.body[lang]}</p>
+              {job.area && <p className="mt-3 text-sm font-semibold text-charcoal">{job.area}</p>}
+            </div>
+          </article>
         </li>
       ))}
     </ul>

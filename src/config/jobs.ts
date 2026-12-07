@@ -17,10 +17,10 @@ const dir = "/images/jobs/";
 export const jobs: Job[] = [
   {
     id: "backyard-clearing",
-    title: { en: "Overgrown backyard cut back", ms: "Halaman belakang semak dipotong bersih" },
+    title: { en: "Overgrown backyard grass cutting and clearing", ms: "Potong rumput dan bersihkan halaman belakang yang semak" },
     body: {
-      en: "Dense weeds and vines cut back, leaving the water meter and the drain edge clear to reach.",
-      ms: "Semak dan pokok menjalar yang tebal dipotong, meter air dan tepi longkang kini mudah dicapai.",
+      en: "Before: dense weeds, vines and tall grass filled the yard. After: everything cut back, leaving the water meter and drain edge clear to reach.",
+      ms: "Sebelum: semak, pokok menjalar dan rumput tinggi memenuhi halaman. Selepas: semuanya dipotong, meter air dan tepi longkang kini mudah dicapai.",
     },
     before: {
       src: `${dir}overgrown-backyard-before-grass-cutting-malaysia.webp`,
@@ -39,10 +39,10 @@ export const jobs: Job[] = [
   },
   {
     id: "side-yard-driveway",
-    title: { en: "Side yard and driveway edge cleared", ms: "Sisi halaman dan tepi laluan kereta dibersihkan" },
+    title: { en: "Side yard weed and grass clearing beside a driveway", ms: "Pembersihan rumput liar di sisi halaman dan laluan kereta" },
     body: {
-      en: "Tall weeds beside a concrete driveway cut down to a short, even finish.",
-      ms: "Rumput liar yang tinggi di tepi laluan simen dipotong rendah dan sekata.",
+      en: "Before: tall weeds and flowering plants along a concrete driveway. After: cut down to a short, even finish.",
+      ms: "Sebelum: rumput liar tinggi dan tumbuhan berbunga di tepi laluan simen. Selepas: dipotong rendah dan sekata.",
     },
     before: {
       src: `${dir}overgrown-side-yard-before-grass-clearing-malaysia.webp`,
@@ -61,10 +61,10 @@ export const jobs: Job[] = [
   },
   {
     id: "roadside-lawn",
-    title: { en: "Roadside grass cut short", ms: "Rumput tepi jalan dipotong rendah" },
+    title: { en: "Roadside lawn grass cutting at a house entrance", ms: "Potong rumput tepi jalan di pintu masuk rumah" },
     body: {
-      en: "Long grass beside a house entrance and village road cut back for a tidier approach.",
-      ms: "Rumput panjang di tepi pintu masuk rumah dan jalan kampung dipotong untuk laluan yang lebih kemas.",
+      en: "Before: long grass beside a house entrance and village road. After: cut short for a tidier approach to the property.",
+      ms: "Sebelum: rumput panjang di tepi pintu masuk rumah dan jalan kampung. Selepas: dipotong rendah untuk laluan yang lebih kemas.",
     },
     before: {
       src: `${dir}overgrown-roadside-lawn-before-grass-cutting-malaysia.webp`,
