@@ -6,6 +6,8 @@ import { pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { CtaBand } from "@/components/CtaBand";
+import { FaqSection } from "@/components/FaqSection";
+import { Testimonials } from "@/components/Testimonials";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -35,19 +37,18 @@ export default async function FaqPage({ params }: Props) {
     <>
       <JsonLd data={faqLd} />
       <PageHeader lang={lang} title={d.faqPage.title} intro={d.faqPage.intro} crumb={d.navExtra.faq} />
-      <section className="mx-auto max-w-6xl px-4 py-16">
-        <div className="divide-y divide-border border-y border-border">
-          {d.faq.items.map((item) => (
-            <details key={item.q} className="group py-4">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between font-semibold text-charcoal">
-                {item.q}
-                <span aria-hidden="true" className="ml-4 text-forest transition group-open:rotate-45">+</span>
-              </summary>
-              <p className="mt-3 text-body">{item.a}</p>
-            </details>
-          ))}
+      <section className="bg-cream">
+        <div className="mx-auto max-w-6xl px-4 py-16">
+          <FaqSection
+            items={d.faq.items}
+            lang={lang}
+            eyebrow={lang === "ms" ? "Soalan lazim" : "Frequently asked questions"}
+            title={lang === "ms" ? "Jawapan untuk soalan anda." : "Find answers to your questions."}
+            intro={lang === "ms" ? "Pilih topik atau mesej kami di WhatsApp." : "Pick a topic, or message us on WhatsApp."}
+          />
         </div>
       </section>
+      <Testimonials lang={lang} />
       <CtaBand lang={lang} d={d} />
     </>
   );

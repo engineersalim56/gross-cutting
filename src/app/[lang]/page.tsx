@@ -8,16 +8,17 @@ import { pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { CtaBand } from "@/components/CtaBand";
-import { ScrollHero } from "@/components/ScrollHero";
+import { HeroCarousel, type HeroSlide } from "@/components/HeroCarousel";
+import { Testimonials } from "@/components/Testimonials";
+import { FaqSection } from "@/components/FaqSection";
+import { stock } from "@/config/stock";
 import { projects } from "@/config/projects";
 import { ImageCard } from "@/components/ImageCard";
 import { EquipmentSection } from "@/components/EquipmentSection";
-import { Tilt3D } from "@/components/Tilt3D";
 import { Reveal } from "@/components/Reveal";
 
 type Props = { params: Promise<{ lang: string }> };
 
-const heroImages = ["04", "06", "08"].map((n) => `/images/work/work-${n}.jpg`);
 const serviceImages = ["09", "01", "07", "04"].map((n) => `/images/work/work-${n}.jpg`);
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -32,6 +33,20 @@ export default async function HomePage({ params }: Props) {
   if (!isLocale(lang)) notFound();
   const d = getDictionary(lang);
   const ms = lang === "ms";
+
+  const real = (n: string): HeroSlide => {
+    const src = `/images/work/work-${n}.jpg`;
+    const p = projects.find((x) => x.image === src);
+    return { src, alt: p?.title[lang] ?? d.work.alt, caption: p?.title[lang] ?? d.work.alt };
+  };
+  const slides: HeroSlide[] = [
+    real("04"),
+    { src: stock.crewHiVis, alt: ms ? "Dua pekerja berpakaian visibiliti tinggi dengan mesin rumput tunggang dan trimmer" : "Two workers in hi-vis clothing with a ride-on mower and a string trimmer", caption: ms ? "Mesin tunggang dan trimmer moden" : "Modern ride-on mower and string trimmer" },
+    real("08"),
+    { src: stock.crewPushMower, alt: ms ? "Pekerja dengan mesin rumput tolak dan trimmer di laman rumah" : "Workers with a push mower and a string trimmer on a home lawn", caption: ms ? "Mesin tolak dan trimmer untuk laman rumah" : "Push mower and trimmer for home lawns" },
+    real("06"),
+    real("10"),
+  ];
 
   const localBusiness = {
     "@context": "https://schema.org",
@@ -56,67 +71,35 @@ export default async function HomePage({ params }: Props) {
     <>
       <JsonLd data={localBusiness} />
 
-      <ScrollHero className="relative isolate overflow-hidden bg-forest text-white">
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(60%_70%_at_85%_30%,rgba(160,196,110,0.28),transparent_70%),radial-gradient(50%_60%_at_0%_100%,rgba(47,96,74,0.9),transparent_70%)]" />
-        <div aria-hidden="true" data-speed="0.1" className="drift absolute -right-24 top-10 -z-10 size-[34rem] rounded-full border border-lime/20" />
-        <div aria-hidden="true" data-speed="0.18" className="absolute -right-4 top-32 -z-10 size-[22rem] rounded-full border border-lime/30" />
-        <div className="grain relative mx-auto grid min-h-[80svh] max-w-6xl items-center gap-12 px-4 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
-          <div className="hero-copy relative z-10">
-            <p className="fade-up s1 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-semibold text-lime">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-lime" />
-              {d.hero.eyebrow}
-            </p>
-            <h1 className="fade-up s2 mt-5 text-[clamp(2rem,1.3rem+2.4vw,3.4rem)] font-bold leading-[1.1] tracking-[-0.02em] text-balance">{d.hero.title}</h1>
-            <p className="fade-up s3 mt-5 max-w-lg text-base text-white/85 md:text-lg">{d.hero.body}</p>
-            <div className="fade-up s4 mt-8 flex flex-wrap gap-3">
-              <Link href={`/${lang}/quote`} className="btn btn-primary">
-                {d.hero.primary}
-              </Link>
-              <WhatsAppButton label={d.hero.secondary} message={d.whatsappMessage} light />
-            </div>
-            <ul className="fade-up s5 mt-8 grid gap-2 text-sm text-white/90 sm:grid-cols-3">
-              {d.hero.points.map((point) => (
-                <li key={point} className="flex items-center gap-2">
-                  <span aria-hidden="true" className="size-2 rounded-full bg-lime" />
-                  {point}
-                </li>
-              ))}
-            </ul>
+      <HeroCarousel
+        slides={slides}
+        className=""
+        labels={{
+          prev: ms ? "Gambar sebelumnya" : "Previous photo",
+          next: ms ? "Gambar seterusnya" : "Next photo",
+          go: ms ? "Ke gambar {n}" : "Go to photo {n}",
+          region: ms ? "Galeri gambar utama" : "Featured photos",
+          illustrative: "",
+        }}
+      >
+        <div className="hero-copy max-w-2xl">
+          <p className="fade-up s1 border-l-4 border-lime pl-3 text-sm font-semibold text-lime">{d.hero.eyebrow}</p>
+          <h1 className="fade-up s2 mt-5 text-[clamp(2rem,1.3rem+2.6vw,3.6rem)] font-bold leading-[1.08] tracking-[-0.02em] text-balance">{d.hero.title}</h1>
+          <p className="fade-up s3 mt-5 max-w-xl text-base text-white/90 md:text-lg">{d.hero.body}</p>
+          <div className="fade-up s4 mt-8 flex flex-wrap gap-3">
+            <Link href={`/${lang}/quote`} className="btn btn-primary">{d.hero.primary}</Link>
+            <WhatsAppButton label={d.hero.secondary} message={d.whatsappMessage} light />
           </div>
-
-          <Tilt3D className="relative mx-auto h-[26rem] w-full max-w-md sm:h-[32rem] lg:h-[36rem] lg:max-w-none">
-            <div data-speed="0.25" className="absolute right-0 top-0 w-[68%]">
-              <div data-depth style={{ ["--z" as string]: "60px" }} className="hero-rise float-y">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border-4 border-white/90 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.6)]">
-                  <Image src={heroImages[0]} alt={d.work.alt} fill priority quality={90} sizes="(min-width: 1024px) 340px, 60vw" className="object-cover" />
-                  <span className="photo-shine" />
-                </div>
-              </div>
-            </div>
-            <div data-speed="0.5" className="absolute bottom-0 left-0 w-[52%]">
-              <div data-depth style={{ ["--z" as string]: "120px", ["--depth-x" as string]: "26px" }} className="hero-rise d1">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border-4 border-white/90 shadow-[0_50px_90px_-20px_rgba(0,0,0,0.7)]">
-                  <Image src={heroImages[1]} alt={d.work.alt} fill quality={90} sizes="(min-width: 1024px) 260px, 45vw" className="object-cover" />
-                  <span className="photo-shine" />
-                </div>
-              </div>
-            </div>
-            <div data-speed="0.8" className="absolute bottom-10 right-2 hidden w-[40%] sm:block">
-              <div data-depth style={{ ["--z" as string]: "170px", ["--depth-x" as string]: "34px" }} className="hero-rise d2 float-y">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border-4 border-white/90 shadow-[0_50px_90px_-20px_rgba(0,0,0,0.7)]">
-                  <Image src={heroImages[2]} alt={d.work.alt} fill quality={90} sizes="200px" className="object-cover" />
-                  <span className="photo-shine" />
-                </div>
-              </div>
-            </div>
-            <div data-speed="1.1" className="absolute left-2 top-6">
-              <div data-depth style={{ ["--z" as string]: "200px", ["--depth-x" as string]: "40px" }} className="rounded-full bg-lime px-4 py-2 text-sm font-bold text-charcoal shadow-lg">
-                {site.areaRegion.split(",")[0]}
-              </div>
-            </div>
-          </Tilt3D>
+          <ul className="fade-up s5 mt-8 grid max-w-xl gap-x-6 gap-y-2 border-t border-white/20 pt-5 text-sm text-white/90 sm:grid-cols-3">
+            {d.hero.points.map((point) => (
+              <li key={point} className="flex items-center gap-2">
+                <span aria-hidden="true" className="size-2 rounded-full bg-lime" />
+                {point}
+              </li>
+            ))}
+          </ul>
         </div>
-      </ScrollHero>
+      </HeroCarousel>
 
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 lg:grid-cols-2">
         <div>
@@ -267,25 +250,19 @@ export default async function HomePage({ params }: Props) {
         </ul>
       </section>
 
-      <section className="bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-16">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <h2 className="text-3xl font-bold text-forest">{d.faq.title}</h2>
-            <Link href={`/${lang}/faq`} className="font-semibold text-forest-deep underline-offset-4 hover:underline">
-              {ms ? "Semua soalan lazim" : "All questions"} →
-            </Link>
-          </div>
-          <div className="mt-8 divide-y divide-border border-y border-border">
-            {d.faq.items.slice(0, 4).map((item) => (
-              <details key={item.q} className="group py-4">
-                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between font-semibold text-charcoal">
-                  {item.q}
-                  <span aria-hidden="true" className="ml-4 text-forest transition group-open:rotate-45">+</span>
-                </summary>
-                <p className="mt-3 text-body">{item.a}</p>
-              </details>
-            ))}
-          </div>
+      <Testimonials lang={lang} />
+
+      <section className="bg-cream">
+        <div className="mx-auto max-w-6xl px-4 py-16 md:py-20">
+          <FaqSection
+            items={d.faq.items}
+            lang={lang}
+            limit={5}
+            eyebrow={ms ? "Soalan lazim" : "Frequently asked questions"}
+            title={ms ? "Jawapan untuk soalan anda." : "Find answers to your questions."}
+            intro={ms ? "Tidak jumpa jawapan? Mesej kami di WhatsApp dan kami akan bantu." : "Cannot find your answer? Message us on WhatsApp and we will help."}
+            moreLabel={ms ? "Semua soalan lazim" : "All questions"}
+          />
         </div>
       </section>
 

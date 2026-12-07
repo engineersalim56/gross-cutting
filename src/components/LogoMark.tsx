@@ -1,13 +1,36 @@
-// Original brand mark: three cut grass blades over a clean cutting line.
+// Brand mark: a toothed saw blade with grass blades rising out of it,
+// on a lime badge. Works on dark and light backgrounds.
+const DISC =
+  "M24.00 21.40L29.13 19.51L30.23 23.42L30.23 23.42L35.49 24.91L34.08 28.72L34.08 28.72L37.46 33.02L34.08 35.28L34.08 35.28L34.29 40.74L30.23 40.58L30.23 40.58L27.19 45.12L24.00 42.60L24.00 42.60L18.87 44.49L17.77 40.58L17.77 40.58L12.51 39.09L13.92 35.28L13.92 35.28L10.54 30.98L13.92 28.72L13.92 28.72L13.71 23.26L17.77 23.42L17.77 23.42L20.81 18.88L24.00 21.40Z";
+
 export function LogoMark({ className = "size-10" }: { className?: string }) {
   return (
     <svg viewBox="0 0 48 48" className={className} aria-hidden="true" focusable="false">
-      <rect width="48" height="48" rx="12" fill="#a0c46e" />
-      <path d="M13 31c0-7 2-12 5-16 1 5 2 10 1 16Z" fill="#1f4539" />
-      <path d="M20.5 31c0-9 2.5-16 6.5-21 1.5 6 2 14 .5 21Z" fill="#2f604a" />
-      <path d="M29 31c1-6 3-10 7-13 .5 4 0 9-2 13Z" fill="#1f4539" />
-      <path d="M9 35.5h30" stroke="#1f4539" strokeWidth="3" strokeLinecap="round" />
-      <path d="M13 41h22" stroke="#1f4539" strokeOpacity=".45" strokeWidth="2.5" strokeLinecap="round" />
+      <circle cx="24" cy="24" r="24" fill="#a0c46e" />
+      <circle cx="24" cy="24" r="21.4" fill="none" stroke="#1f4539" strokeOpacity=".22" strokeWidth="1.2" />
+      {/* grass blades */}
+      <path d="M24.4 27C23.4 19 24 12 26.6 5.5 27.6 12.6 27.2 20 24.4 27Z" fill="#1f4539" />
+      <path d="M21.2 27C19.6 21.5 19.6 16.5 20.8 11.5 23.2 16.2 23.4 21.8 21.2 27Z" fill="#2f604a" />
+      <path d="M27.2 27C27.6 22 29.2 18 32 14.8 32.4 19.4 30.6 23.8 27.2 27Z" fill="#2f604a" />
+      {/* blade disc */}
+      <path d={DISC} fill="#1f4539" />
+      <circle cx="24" cy="32" r="6.2" fill="#a0c46e" />
+      <circle cx="24" cy="32" r="2.2" fill="#1f4539" />
     </svg>
+  );
+}
+
+// Logo lockup: mark + wordmark. Use `tone="light"` on dark backgrounds.
+export function Logo({ tone = "light", size = "size-11" }: { tone?: "light" | "dark"; size?: string }) {
+  const main = tone === "light" ? "text-white" : "text-forest";
+  const sub = tone === "light" ? "text-lime" : "text-forest-deep";
+  return (
+    <span className="flex items-center gap-3">
+      <LogoMark className={size} />
+      <span className="leading-none">
+        <span className={`block text-[1.05rem] font-extrabold tracking-tight ${main}`}>Malaysia Grass</span>
+        <span className={`mt-1 block text-[0.7rem] font-semibold tracking-[0.14em] ${sub}`}>CUTTING &amp; CLEANING</span>
+      </span>
+    </span>
   );
 }

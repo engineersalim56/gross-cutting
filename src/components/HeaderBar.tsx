@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { LogoMark } from "./LogoMark";
+import { Logo } from "./LogoMark";
 
 type Item = { href: string; label: string };
 
@@ -37,13 +37,9 @@ export function HeaderBar({
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-white/10 bg-forest text-white shadow-[0_8px_30px_-12px_rgba(31,69,57,0.55)]">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5">
+      <div className="flex w-full items-center justify-between gap-3 px-4 py-2.5 sm:px-6 lg:px-10">
         <Link href={`/${lang}`} aria-label={name} className="flex items-center gap-3">
-          <LogoMark className="size-11" />
-          <span>
-            <span className="block text-base font-bold leading-tight">Malaysia Grass</span>
-            <span className="block text-xs font-medium text-white/70">Cutting &amp; Cleaning</span>
-          </span>
+          <Logo tone="light" />
         </Link>
 
         <nav aria-label={lang === "ms" ? "Navigasi utama" : "Main navigation"} className="hidden items-center gap-1 lg:flex">
