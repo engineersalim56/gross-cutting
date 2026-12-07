@@ -13,6 +13,7 @@ import { Testimonials } from "@/components/Testimonials";
 import { FaqSection } from "@/components/FaqSection";
 import { team } from "@/config/team";
 import { projects } from "@/config/projects";
+import { BeforeAfterGrid } from "@/components/BeforeAfter";
 import { ImageCard } from "@/components/ImageCard";
 import { EquipmentSection } from "@/components/EquipmentSection";
 import { Reveal } from "@/components/Reveal";
@@ -205,6 +206,23 @@ export default async function HomePage({ params }: Props) {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-16">
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <h2 className="text-3xl font-bold text-forest">{ms ? "Sebelum dan selepas" : "Before and after"}</h2>
+            <p className="mt-3 max-w-2xl text-body">
+              {ms ? "Kerja sebenar daripada pasukan kami, ditunjukkan seperti yang diambil." : "Real jobs from our team, shown as taken."}
+            </p>
+          </div>
+          <Link href={`/${lang}/projects`} className="btn btn-outline shrink-0">
+            {ms ? "Lihat semua kerja" : "See all work"} <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+        <div className="mt-8">
+          <BeforeAfterGrid lang={lang} />
+        </div>
       </section>
 
       <section className="bg-sage">
