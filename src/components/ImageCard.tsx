@@ -41,7 +41,10 @@ export function ImageCard({
       </span>
       <span className="flex flex-1 flex-col p-5">
         {label && <span className="text-xs font-semibold uppercase tracking-wide text-forest-deep">{label}</span>}
-        <span className="mt-1 block text-xl font-semibold leading-snug text-forest">{title}</span>
+        <span className="mt-1 flex items-start justify-between gap-3 text-xl font-semibold leading-snug text-forest">
+          {title}
+          <span aria-hidden="true" className="mt-0.5 shrink-0 text-lg text-forest-deep transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none">↗</span>
+        </span>
         <span className="mt-2 block flex-1 text-body">{body}</span>
         <span className="mt-4 inline-flex items-center gap-1 font-semibold text-forest-deep">
           {cta}

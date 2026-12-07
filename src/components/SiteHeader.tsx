@@ -14,7 +14,7 @@ export function SiteHeader({ lang, d }: { lang: Locale; d: Dictionary }) {
     { href: `/${lang}/contact`, label: d.nav.contact },
   ];
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-cream/95 backdrop-blur">
+    <header className="sticky top-3 z-40 mx-3 mt-3 rounded-2xl border border-border bg-cream/90 shadow-[0_8px_30px_-12px_rgba(23,77,60,0.35)] backdrop-blur md:mx-auto md:max-w-6xl">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
         <Link href={`/${lang}`} className="font-bold text-forest" aria-label={site.name}>
           <span className="block text-lg leading-tight">Malaysia Grass</span>

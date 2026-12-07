@@ -117,6 +117,56 @@ export default async function HomePage({ params }: Props) {
         </div>
       </ScrollHero>
 
+      <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 lg:grid-cols-2">
+        <div>
+          <p className="text-sm font-semibold text-forest-deep">{ms ? "Rakan penyelenggaraan rumput anda" : "Your grass maintenance partner"}</p>
+          <h2 className="mt-3 text-3xl font-bold text-forest md:text-4xl">
+            {ms ? "Rumput dan kawasan luar yang kemas, tanpa kerumitan." : "Neat grass and outdoor areas, without the hassle."}
+          </h2>
+          <p className="mt-4 max-w-xl text-body">
+            {ms
+              ? "Hantar lokasi dan beberapa gambar. Kami sahkan skop kerja, beri sebut harga, dan siapkan kerja seperti dipersetujui."
+              : "Send your location and a few photos. We confirm the scope, send a quote, and complete the work as agreed."}
+          </p>
+          <ul className="mt-6 grid gap-3 text-sm text-charcoal sm:grid-cols-3">
+            {d.hero.points.map((point) => (
+              <li key={point} className="flex items-start gap-2 rounded-xl border border-border bg-white p-3">
+                <span aria-hidden="true" className="mt-1 size-2 shrink-0 rounded-full bg-forest-deep" />
+                {point}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href={`/${lang}/quote`} className="inline-flex min-h-12 items-center rounded-full bg-forest px-6 py-3 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-forest-deep">
+              {d.hero.primary}
+            </Link>
+            <Link href={`/${lang}/projects`} className="inline-flex min-h-12 items-center rounded-full border border-forest px-6 py-3 font-semibold text-forest transition hover:bg-sage">
+              {ms ? "Lihat projek" : "See projects"}
+            </Link>
+          </div>
+        </div>
+        <div className="relative pb-16 pr-6 lg:pb-12">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border shadow-xl">
+            <Image src="/images/work/work-10.jpg" alt={d.work.alt} fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
+          </div>
+          <div className="absolute bottom-0 right-0 w-[70%] rounded-xl border border-border bg-white p-4 shadow-lg">
+            <p className="text-sm font-semibold text-forest-deep">{ms ? "Kerja sebenar" : "Real jobs"}</p>
+            <p className="mt-1 text-sm text-body">{d.work.body}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="relative isolate overflow-hidden bg-charcoal text-white">
+        <Image src="/images/work/work-08.jpg" alt="" fill sizes="100vw" className="-z-10 object-cover opacity-45" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-charcoal/90 via-charcoal/60 to-transparent" />
+        <div className="mx-auto max-w-6xl px-4 py-24 md:py-32">
+          <p className="text-sm font-semibold text-lime">{ms ? "Hasil yang kemas" : "A tidy finish"}</p>
+          <p className="mt-3 max-w-2xl font-display text-[clamp(1.9rem,1.2rem+3vw,3.4rem)] font-bold leading-tight">
+            {ms ? "Dipotong, dikemas tepi dan dibersihkan." : "Cut, edged and tidied up."}
+          </p>
+        </div>
+      </section>
+
       <section id="services" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
