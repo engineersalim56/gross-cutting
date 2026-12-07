@@ -26,7 +26,7 @@ export default async function AboutPage({ params }: Props) {
     <>
       <PageHeader lang={lang} title={a.title} intro={a.intro} crumb={d.nav.about} path="/about" />
 
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2">
+      <section className="mx-auto grid max-w-[120rem] items-center gap-10 px-5 md:px-20 py-5 md:grid-cols-2">
         <Reveal>
           <h2 className="text-3xl font-bold text-forest">{a.storyTitle}</h2>
           <div className="mt-5 space-y-4 text-body">
@@ -41,7 +41,7 @@ export default async function AboutPage({ params }: Props) {
       </section>
 
       <section className="bg-sage">
-        <div className="mx-auto max-w-6xl px-4 py-16">
+        <div className="mx-auto max-w-[120rem] px-5 md:px-20 py-10">
           <h2 className="text-3xl font-bold text-forest">{a.valuesTitle}</h2>
           <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {a.values.map((v) => (
@@ -54,7 +54,7 @@ export default async function AboutPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-16">
+      <section className="mx-auto max-w-[120rem] px-5 md:px-20 py-5">
         <h2 className="text-3xl font-bold text-forest">{a.processTitle}</h2>
         <ol className="mt-8 grid gap-5 md:grid-cols-4">
           {a.process.map((s, i) => (
@@ -68,7 +68,7 @@ export default async function AboutPage({ params }: Props) {
       </section>
 
       <section className="border-t border-border bg-cream">
-        <div className="mx-auto max-w-6xl px-4 py-16">
+        <div className="mx-auto max-w-[120rem] px-5 md:px-20 py-10">
           <h2 className="text-2xl font-bold text-forest">{a.forTitle}</h2>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
             {a.forItems.map((f) => (

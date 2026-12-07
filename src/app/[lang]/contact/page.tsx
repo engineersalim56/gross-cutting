@@ -26,7 +26,7 @@ export default async function ContactPage({ params }: Props) {
     <>
       <PageHeader lang={lang} title={c.title} intro={c.intro} crumb={d.nav.contact} path="/contact" banner="/images/team/equipment-wide.jpg" />
 
-      <section className="mx-auto grid max-w-6xl gap-10 px-4 py-16 lg:grid-cols-[0.8fr_1.2fr]">
+      <section className="mx-auto grid max-w-[120rem] gap-10 px-5 md:px-20 py-5 lg:grid-cols-[0.8fr_1.2fr]">
         <div className="space-y-8">
           <div>
             <h2 className="text-2xl font-bold text-forest">{c.methodsTitle}</h2>

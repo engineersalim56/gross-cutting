@@ -46,7 +46,7 @@ export default async function ProjectsPage({ params }: Props) {
     <>
       <JsonLd data={imagesLd} />
       <PageHeader lang={lang} title={d.workPage.title} intro={d.workPage.intro} crumb={d.workPage.title} path="/projects" />
-      <section className="mx-auto max-w-6xl px-4 pt-16">
+      <section className="mx-auto max-w-[120rem] px-5 md:px-20 pt-5">
         <h2 className="text-3xl font-bold text-forest">{ms ? "Sebelum dan selepas" : "Before and after"}</h2>
         <p className="mt-3 max-w-2xl text-body">
           {ms ? "Tiga kerja sebenar daripada pasukan kami, ditunjukkan seperti yang diambil." : "Three real jobs from our team, shown as taken."}
@@ -55,7 +55,7 @@ export default async function ProjectsPage({ params }: Props) {
           <BeforeAfterGrid lang={lang} />
         </div>
       </section>
-      <section className="mx-auto max-w-6xl px-4 py-16">
+      <section className="mx-auto max-w-[120rem] px-5 md:px-20 py-5">
         <h2 className="mb-6 text-3xl font-bold text-forest">{ms ? "Lebih banyak kerja kami" : "More of our work"}</h2>
         <ProjectsGallery lang={lang} alt={d.work.alt} all={lang === "ms" ? "Semua" : "All"} close={lang === "ms" ? "Tutup" : "Close"} />
       </section>

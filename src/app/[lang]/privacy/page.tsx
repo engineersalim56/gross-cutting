@@ -25,7 +25,7 @@ export default async function PrivacyPage({ params }: Props) {
   return (
     <>
       <PageHeader lang={lang} title={ms ? "Notis privasi" : "Privacy notice"} intro={ms ? "Maklumat yang anda hantar dan cara ia digunakan." : "The details you send us and how we use them."} crumb={ms ? "Notis privasi" : "Privacy notice"} path="/privacy" />
-      <article className="mx-auto max-w-6xl space-y-4 px-4 py-16 text-body">
+      <article className="mx-auto max-w-[120rem] space-y-4 px-5 md:px-20 py-5 text-body">
         <p>
           {ms
             ? `${site.name} mengumpul nama, nombor telefon atau WhatsApp, poskod, jenis perkhidmatan dan butiran lain yang anda hantar melalui borang sebut harga.`

@@ -27,8 +27,8 @@ export function Testimonials({ lang }: { lang: Locale }) {
       ];
 
   return (
-    <section className="px-4 py-6">
-      <div className="mx-auto max-w-[70rem] rounded-3xl bg-forest px-6 py-12 text-white md:px-12 md:py-16">
+    <section className="px-5 py-5 md:px-20">
+      <div className="mx-auto max-w-[120rem] rounded-3xl bg-forest p-5 text-white ">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="border-l-4 border-lime pl-3 text-sm font-semibold text-lime">

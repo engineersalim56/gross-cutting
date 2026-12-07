@@ -115,7 +115,7 @@ export default async function HomePage({ params }: Props) {
         </div>
       </HeroCarousel>
 
-      <section className="mx-auto grid max-w-6xl grid-cols-1 items-stretch gap-10 px-4 py-16 lg:grid-cols-[0.62fr_1.38fr] lg:gap-12 [&>*]:min-w-0">
+      <section className="mx-auto grid max-w-[120rem] grid-cols-1 items-stretch gap-10 px-5 md:px-20 py-5 lg:grid-cols-[0.62fr_1.38fr] lg:gap-12 [&>*]:min-w-0">
         <div className="flex flex-col justify-center">
           <p className="text-sm font-semibold text-forest-deep">{ms ? "Rakan penyelenggaraan rumput anda" : "Your grass maintenance partner"}</p>
           <h2 className="mt-3 text-3xl font-bold text-forest md:text-4xl">
@@ -145,7 +145,7 @@ export default async function HomePage({ params }: Props) {
         </div>
         <figure className="flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-xl">
           <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[24rem] lg:flex-1">
-            <Image src="/images/work/work-10.jpg" alt={ms ? "Dua pekerja memotong rumput di cerun hijau dengan mesin pemotong rumput di Klang Valley" : "Two workers cutting grass on a large green slope with brush cutters in Klang Valley"} fill sizes="(min-width: 1152px) 760px, (min-width: 1024px) 66vw, 100vw" className="object-cover" />
+            <Image src="/images/work/work-10.jpg" alt={ms ? "Dua pekerja memotong rumput di cerun hijau dengan mesin pemotong rumput di Klang Valley" : "Two workers cutting grass on a large green slope with brush cutters in Klang Valley"} fill sizes="(min-width: 1024px) 66vw, 100vw" className="object-cover" />
           </div>
           <figcaption className="border-t border-border p-4">
             <p className="text-sm font-semibold text-forest-deep">{ms ? "Kerja sebenar" : "Real jobs"}</p>
@@ -154,11 +154,11 @@ export default async function HomePage({ params }: Props) {
         </figure>
       </section>
 
-      <section className="px-4 py-6">
-        <div className="relative isolate mx-auto max-w-[70rem] overflow-hidden rounded-3xl bg-charcoal text-white">
+      <section className="px-5 py-5 md:px-20">
+        <div className="relative isolate mx-auto max-w-[120rem] overflow-hidden rounded-3xl bg-charcoal text-white">
           <Image src="/images/work/work-08.jpg" alt="" fill sizes="(min-width: 1152px) 1152px, 100vw" className="-z-10 object-cover opacity-45" />
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-charcoal/90 via-charcoal/60 to-transparent" />
-          <div className="px-6 py-20 md:px-12 md:py-28">
+          <div className="px-5 py-20 md:py-28">
           <p className="text-sm font-semibold text-lime">{ms ? "Hasil yang kemas" : "A tidy finish"}</p>
           <h2 className="mt-3 max-w-2xl font-display text-[clamp(1.9rem,1.2rem+3vw,3.4rem)] font-bold leading-tight">
             {ms ? "Rumput dipotong, tepi dikemas dan kawasan dibersihkan." : "Grass cut, edged and tidied up."}
@@ -167,7 +167,7 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
-      <section id="services" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16">
+      <section id="services" className="mx-auto max-w-[120rem] scroll-mt-20 px-5 md:px-20 py-5">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <h2 className="text-3xl font-bold text-forest">{d.services.title}</h2>
@@ -194,8 +194,8 @@ export default async function HomePage({ params }: Props) {
 
       <EquipmentSection lang={lang} />
 
-      <section className="px-4 py-6">
-        <div className="mx-auto max-w-[70rem] rounded-3xl bg-forest px-6 py-12 text-white md:px-12">
+      <section className="px-5 py-5 md:px-20">
+        <div className="mx-auto max-w-[120rem] rounded-3xl bg-forest p-5 text-white ">
           <h2 className="text-3xl font-bold">{d.recurring.title}</h2>
           <p className="mt-4 max-w-2xl text-white/90">{d.recurring.body}</p>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -209,7 +209,7 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
-      <section id="how" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16">
+      <section id="how" className="mx-auto max-w-[120rem] scroll-mt-20 px-5 md:px-20 py-5">
         <h2 className="text-3xl font-bold text-forest">{d.how.title}</h2>
         <ol className="mt-10 grid gap-6 md:grid-cols-4">
           {d.how.steps.map((step, i) => (
@@ -222,7 +222,7 @@ export default async function HomePage({ params }: Props) {
         </ol>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-16">
+      <section className="mx-auto max-w-[120rem] px-5 md:px-20 py-5">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <h2 className="text-3xl font-bold text-forest">{ms ? "Sebelum dan selepas" : "Before and after"}</h2>
@@ -239,8 +239,8 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="px-4 py-6">
-        <div className="mx-auto max-w-[70rem] rounded-3xl bg-sage px-6 py-12 md:px-12">
+      <section className="px-5 py-5 md:px-20">
+        <div className="mx-auto max-w-[120rem] rounded-3xl bg-sage p-5 ">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <h2 className="text-3xl font-bold text-forest">{d.work.title}</h2>
@@ -266,7 +266,7 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-16">
+      <section className="mx-auto max-w-[120rem] px-5 md:px-20 py-5">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <h2 className="text-3xl font-bold text-forest">{d.areas.title}</h2>
@@ -286,7 +286,7 @@ export default async function HomePage({ params }: Props) {
       <Testimonials lang={lang} />
 
       <section className="bg-cream">
-        <div className="mx-auto max-w-6xl px-4 py-16 md:py-20">
+        <div className="mx-auto max-w-[120rem] px-5 md:px-20 py-10">
           <FaqSection
             items={d.faq.items}
             lang={lang}

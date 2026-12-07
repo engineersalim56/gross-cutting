@@ -26,7 +26,7 @@ export default async function PlansPage({ params }: Props) {
     <>
       <PageHeader lang={lang} title={p.title} intro={p.intro} crumb={d.navMore.plans} path="/plans" />
 
-      <section className="mx-auto max-w-6xl px-4 py-16">
+      <section className="mx-auto max-w-[120rem] px-5 md:px-20 py-5">
         <h2 className="text-3xl font-bold text-forest">{p.tiersTitle}</h2>
         <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {p.tiers.map((t) => (
@@ -49,7 +49,7 @@ export default async function PlansPage({ params }: Props) {
       </section>
 
       <section className="bg-sage">
-        <div className="mx-auto max-w-6xl px-4 py-16">
+        <div className="mx-auto max-w-[120rem] px-5 md:px-20 py-10">
           <h2 className="text-3xl font-bold text-forest">{p.builderTitle}</h2>
           <p className="mt-3 max-w-2xl text-body">{p.builderIntro}</p>
           <div className="mt-8">
@@ -58,7 +58,7 @@ export default async function PlansPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-16">
+      <section className="mx-auto max-w-[120rem] px-5 md:px-20 py-5">
         <h2 className="text-3xl font-bold text-forest">{p.guideTitle}</h2>
         <p className="mt-3 max-w-2xl text-body">{p.guideIntro}</p>
         <div className="mt-8 overflow-x-auto rounded-xl border border-border bg-white">
@@ -78,7 +78,7 @@ export default async function PlansPage({ params }: Props) {
       </section>
 
       <section className="border-t border-border bg-cream">
-        <div className="mx-auto max-w-6xl px-4 py-16">
+        <div className="mx-auto max-w-[120rem] px-5 md:px-20 py-10">
           <h2 className="text-2xl font-bold text-forest">{p.notesTitle}</h2>
           <ul className="mt-5 grid gap-3 md:grid-cols-2">
             {p.notes.map((n) => (

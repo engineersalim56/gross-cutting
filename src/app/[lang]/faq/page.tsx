@@ -38,7 +38,7 @@ export default async function FaqPage({ params }: Props) {
       <JsonLd data={faqLd} />
       <PageHeader lang={lang} title={d.faqPage.title} intro={d.faqPage.intro} crumb={d.navExtra.faq} />
       <section className="bg-cream">
-        <div className="mx-auto max-w-6xl px-4 py-16">
+        <div className="mx-auto max-w-[120rem] px-5 md:px-20 py-10">
           <FaqSection
             items={d.faq.items}
             lang={lang}

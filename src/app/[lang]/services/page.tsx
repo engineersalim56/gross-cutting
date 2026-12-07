@@ -51,7 +51,7 @@ export default async function ServicesPage({ params }: Props) {
       />
       <PageHeader lang={lang} title={d.servicesPage.title} intro={d.servicesPage.intro} crumb={d.nav.services} />
 
-      <section className="mx-auto max-w-6xl space-y-6 px-4 py-16">
+      <section className="mx-auto max-w-[120rem] space-y-6 px-5 md:px-20 py-5">
         {d.services.items.map((item, i) => (
           <article key={item.name} className="grid overflow-hidden rounded-2xl border border-border bg-white md:grid-cols-[0.8fr_1.2fr]">
             <div className="relative min-h-52 md:min-h-full">
@@ -81,7 +81,7 @@ export default async function ServicesPage({ params }: Props) {
       <EquipmentSection lang={lang} />
 
       <section className="bg-white">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 md:grid-cols-2">
+        <div className="mx-auto grid max-w-[120rem] gap-8 px-5 md:px-20 py-10 md:grid-cols-2">
           <div>
             <h2 className="text-2xl font-bold text-forest">{d.servicesPage.included.title}</h2>
             <ul className="mt-4 list-disc space-y-2 pl-5 text-body">
@@ -97,7 +97,7 @@ export default async function ServicesPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-8 px-4 py-16 md:grid-cols-2">
+      <section className="mx-auto grid max-w-[120rem] gap-8 px-5 md:px-20 py-5 md:grid-cols-2">
         <div>
           <h2 className="text-2xl font-bold text-forest">{d.servicesPage.recurring.title}</h2>
           <p className="mt-3 text-body">{d.servicesPage.recurring.body}</p>

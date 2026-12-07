@@ -14,7 +14,7 @@ function Photo({ photo, lang, label, tone }: { photo: JobPhoto; lang: Locale; la
         width={JOB_PHOTO_SIZE}
         height={JOB_PHOTO_SIZE}
         quality={90}
-        sizes="(min-width: 1152px) 560px, (min-width: 640px) 48vw, 100vw"
+        sizes="(min-width: 640px) 48vw, 100vw"
         className="h-full w-full object-cover"
       />
       <span
