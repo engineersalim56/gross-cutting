@@ -7,6 +7,7 @@ import { site, isLocale, localeTag } from "@/config/site";
 import { getDictionary } from "@/dictionaries";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 
 export function generateStaticParams() {
   return site.locales.map((lang) => ({ lang }));
@@ -37,6 +38,7 @@ export default async function LocaleLayout({
           {children}
         </main>
         <SiteFooter lang={lang} d={d} />
+        <FloatingWhatsApp lang={lang} number={site.whatsapp} label={d.whatsappCta} />
       </body>
     </html>
   );
