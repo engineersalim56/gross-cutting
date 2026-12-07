@@ -16,7 +16,7 @@ export const moreEn: MoreCopy = {
       { title: "Clear scope", body: "Before anything starts, you know what is included, what is not, and what it costs for your property." },
       { title: "Agreed schedule", body: "Visit days and frequency are agreed with you. If a visit has to move, for example because of heavy rain, we tell you." },
       { title: "Tidy finish", body: "The goal of every visit is a neat result: grass cut, edges trimmed and the area left clean." },
-      { title: "Real photos", body: "We quote from your photos and location, and we show real work rather than stock images." },
+      { title: "Real photos", body: "We quote from your photos and location, and our Projects page shows our own real work." },
     ],
     processTitle: "From first message to finished lawn",
     process: [

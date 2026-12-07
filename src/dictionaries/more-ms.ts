@@ -16,7 +16,7 @@ export const moreMs: MoreCopy = {
       { title: "Skop yang jelas", body: "Sebelum kerja bermula, anda tahu apa yang termasuk, apa yang tidak, dan berapa kosnya untuk hartanah anda." },
       { title: "Jadual dipersetujui", body: "Hari lawatan dan kekerapan dipersetujui bersama anda. Jika lawatan perlu diubah, contohnya kerana hujan lebat, kami akan maklumkan." },
       { title: "Hasil yang kemas", body: "Matlamat setiap lawatan ialah hasil yang kemas: rumput dipotong, tepi dikemaskan dan kawasan ditinggalkan bersih." },
-      { title: "Gambar sebenar", body: "Kami beri sebut harga berdasarkan gambar dan lokasi anda, dan kami tunjukkan kerja sebenar, bukan gambar stok." },
+      { title: "Gambar sebenar", body: "Kami beri sebut harga berdasarkan gambar dan lokasi anda, dan halaman Projek menunjukkan kerja sebenar kami." },
     ],
     processTitle: "Dari mesej pertama sehingga laman yang kemas",
     process: [

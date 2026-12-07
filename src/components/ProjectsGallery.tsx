@@ -36,21 +36,26 @@ export function ProjectsGallery({ lang, alt, all, close }: { lang: Locale; alt: 
         ))}
       </div>
 
-      <ul className="mt-8 columns-1 gap-4 sm:columns-2 lg:columns-3">
+      <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((p) => (
-          <li key={p.image} className="mb-4 break-inside-avoid">
+          <li key={p.image}>
             <button
               type="button"
               onClick={() => show(p)}
-              className="group block w-full overflow-hidden rounded-xl border border-border bg-white text-left shadow-sm transition hover:shadow-lg"
+              className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-border bg-white text-left shadow-[0_1px_2px_rgba(31,69,57,0.06)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(31,69,57,0.35)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
-              <Image src={p.image} alt={p.title?.[lang] ?? alt} width={900} height={700} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="h-auto w-full transition duration-500 group-hover:scale-[1.03]" />
-              {(p.title || p.area || p.kind) && (
-                <span className="block border-t border-border px-4 py-3 text-sm">
-                  <span className="block font-semibold text-forest">{p.title?.[lang] ?? (p.kind ? labels[p.kind] : "")}</span>
-                  {p.area && <span className="block text-body">{p.area}</span>}
+              <span className="relative block aspect-[4/3] overflow-hidden bg-sage">
+                <Image src={p.image} alt={p.title[lang]} fill quality={90} sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105 motion-reduce:transition-none" />
+              </span>
+              <span className="flex flex-1 flex-col p-5">
+                <span className="text-xs font-semibold uppercase tracking-wide text-forest-deep">{labels[p.kind]}</span>
+                <span className="mt-1 flex items-start justify-between gap-3 text-xl font-semibold leading-snug text-forest">
+                  {p.title[lang]}
+                  <span aria-hidden="true" className="mt-0.5 shrink-0 text-lg text-forest-deep transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
                 </span>
-              )}
+                <span className="mt-2 block text-body">{p.body[lang]}</span>
+                {p.area && <span className="mt-3 block text-sm font-semibold text-charcoal">{p.area}</span>}
+              </span>
             </button>
           </li>
         ))}
@@ -65,7 +70,11 @@ export function ProjectsGallery({ lang, alt, all, close }: { lang: Locale; alt: 
       >
         {open && (
           <div className="relative">
-            <Image src={open.image} alt={open.title?.[lang] ?? alt} width={1400} height={1000} sizes="90vw" className="h-auto max-h-[86svh] w-auto object-contain" />
+            <Image src={open.image} alt={open.title[lang]} width={1400} height={1000} quality={90} sizes="90vw" className="h-auto max-h-[78svh] w-auto object-contain" />
+            <div className="border-t border-border p-4">
+              <p className="font-semibold text-forest">{open.title[lang]}</p>
+              <p className="text-sm text-body">{open.body[lang]}</p>
+            </div>
             <button type="button" onClick={() => dialog.current?.close()} className="absolute right-3 top-3 min-h-11 rounded-full bg-white/95 px-4 text-sm font-semibold text-forest shadow">
               {close}
             </button>

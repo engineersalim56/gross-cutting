@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-forest: #174d3c;
-  --color-forest-deep: #246b4b;
-  --color-lime: #a3d65c;
+  --color-forest: #1f4539;
+  --color-forest-deep: #2f604a;
+  --color-lime: #a0c46e;
   --color-cream: #fafaf5;
-  --color-sage: #eaf1e7;
+  --color-sage: #ebf0e8;
   --color-charcoal: #202924;
   --color-body: #475569;
-  --color-border: #dce5dc;
+  --color-border: #dde4dd;
   --font-display: "Bricolage Grotesque Variable", "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }

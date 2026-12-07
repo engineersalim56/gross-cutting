@@ -57,7 +57,7 @@ export default async function HomePage({ params }: Props) {
       <JsonLd data={localBusiness} />
 
       <ScrollHero className="relative isolate overflow-hidden bg-forest text-white">
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(60%_70%_at_85%_30%,rgba(163,214,92,0.28),transparent_70%),radial-gradient(50%_60%_at_0%_100%,rgba(36,107,75,0.9),transparent_70%)]" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(60%_70%_at_85%_30%,rgba(160,196,110,0.28),transparent_70%),radial-gradient(50%_60%_at_0%_100%,rgba(47,96,74,0.9),transparent_70%)]" />
         <div aria-hidden="true" data-speed="0.1" className="absolute -right-24 top-10 -z-10 size-[34rem] rounded-full border border-lime/20" />
         <div aria-hidden="true" data-speed="0.18" className="absolute -right-4 top-32 -z-10 size-[22rem] rounded-full border border-lime/30" />
         <div className="grain relative mx-auto grid min-h-[92svh] max-w-6xl items-center gap-12 px-4 py-20 lg:grid-cols-[1.05fr_0.95fr] lg:py-28">

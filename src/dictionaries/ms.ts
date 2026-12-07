@@ -66,7 +66,7 @@ export const ms: Dictionary = {
   },
   work: {
     title: "Projek terkini",
-    body: "Kerja sebenar daripada pasukan kami. Gambar dipaparkan seperti yang diambil, tanpa gambar stok.",
+    body: "Kerja sebenar daripada pasukan kami. Gambar dipaparkan seperti yang diambil.",
     alt: "Kerja potong rumput dan penyelenggaraan kawasan luar oleh Malaysia Grass Cutting & Cleaning",
   },
   areas: {

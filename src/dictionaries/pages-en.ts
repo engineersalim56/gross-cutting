@@ -31,7 +31,7 @@ export const pagesEn: PageCopy = {
   },
   workPage: {
     title: "Projects",
-    intro: "Real jobs by our team in the Klang Valley: estate roadsides, hedges, slopes and open grass. Photos are shown as taken. We do not use stock images.",
+    intro: "Real jobs by our team in the Klang Valley: estate roadsides, hedges, slopes and open grass. Photos of our own jobs are shown as taken.",
   },
   areasPage: {
     title: "Service areas",

@@ -31,7 +31,7 @@ export const pagesMs: PageCopy = {
   },
   workPage: {
     title: "Projek",
-    intro: "Kerja sebenar pasukan kami di Klang Valley: tepi jalan taman perumahan, pagar, cerun dan rumput terbuka. Gambar dipaparkan seperti yang diambil. Kami tidak menggunakan gambar stok.",
+    intro: "Kerja sebenar pasukan kami di Klang Valley: tepi jalan taman perumahan, pagar, cerun dan rumput terbuka. Gambar dipaparkan seperti yang diambil..",
   },
   areasPage: {
     title: "Kawasan servis",

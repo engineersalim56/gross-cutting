@@ -1,26 +1,57 @@
-// Real job photos supplied by the business. Add details only when they are true:
-// every optional field is hidden until it has a value, so nothing is invented.
+// Real job photos supplied by the business. Descriptions say only what is visible
+// in each photo; add area or date here once confirmed.
 export type Project = {
   image: string;
-  /** Short label, e.g. "Roadside grass cutting". Optional. */
-  title?: { en: string; ms: string };
-  /** Area in the Klang Valley, e.g. "Shah Alam". Optional. */
+  title: { en: string; ms: string };
+  body: { en: string; ms: string };
+  /** Area in the Klang Valley, e.g. "Shah Alam". Optional, hidden until set. */
   area?: string;
-  /** Service category used for the filter chips. Optional. */
-  kind?: "hedge" | "slope" | "roadside" | "field";
+  kind: "hedge" | "slope" | "roadside" | "field";
 };
 
 const img = (n: number) => `/images/work/work-${String(n).padStart(2, "0")}.jpg`;
 
 export const projects: Project[] = [
-  { image: img(9), kind: "slope" },
-  { image: img(10), kind: "slope" },
-  { image: img(1), kind: "hedge" },
-  { image: img(4), kind: "roadside" },
-  { image: img(7), kind: "field" },
-  { image: img(8), kind: "hedge" },
-  { image: img(5), kind: "roadside" },
-  { image: img(6), kind: "roadside" },
+  {
+    image: img(10), kind: "slope",
+    title: { en: "Slope and embankment cutting", ms: "Potong rumput cerun dan tebing" },
+    body: { en: "Two workers cutting grass across a large green embankment with brush cutters.", ms: "Dua pekerja memotong rumput di tebing hijau yang luas menggunakan mesin pemotong." },
+  },
+  {
+    image: img(8), kind: "slope",
+    title: { en: "Grass cutting beside a hedge line", ms: "Potong rumput di tepi barisan pagar" },
+    body: { en: "Brush cutters used on a grassy slope next to a trimmed hedge.", ms: "Mesin pemotong digunakan di cerun berumput bersebelahan pagar yang dipangkas." },
+  },
+  {
+    image: img(9), kind: "hedge",
+    title: { en: "Shaped hedge at an estate entrance", ms: "Pagar berbentuk di pintu masuk kawasan" },
+    body: { en: "Neat shrub shaping and trimming around an entrance sign.", ms: "Pembentukan dan pemangkasan pokok renek yang kemas di sekeliling papan tanda pintu masuk." },
+  },
+  {
+    image: img(1), kind: "hedge",
+    title: { en: "Hedge trimming at a building entrance", ms: "Pemangkasan pagar di pintu masuk bangunan" },
+    body: { en: "Hedge trimmed beside the driveway and entrance of a building.", ms: "Pagar dipangkas di tepi jalan masuk dan pintu masuk bangunan." },
+  },
+  {
+    image: img(4), kind: "roadside",
+    title: { en: "Roadside hedge and kerb edge", ms: "Pagar tepi jalan dan bucu kerb" },
+    body: { en: "Hedge cut straight along a car park road, with safety cone in place.", ms: "Pagar dipotong lurus di tepi jalan tempat letak kereta, dengan kon keselamatan diletakkan." },
+  },
+  {
+    image: img(5), kind: "roadside",
+    title: { en: "Tree-lined street hedge", ms: "Pagar jalan berpokok" },
+    body: { en: "Trimming a hedge along a shaded street beside a drain.", ms: "Memangkas pagar di sepanjang jalan teduh bersebelahan longkang." },
+  },
+  {
+    image: img(6), kind: "roadside",
+    title: { en: "Flowering hedge along the road", ms: "Pagar berbunga di tepi jalan" },
+    body: { en: "Careful trimming of a flowering hedge next to the road edge.", ms: "Pemangkasan teliti pagar berbunga di tepi jalan." },
+  },
+  {
+    image: img(7), kind: "field",
+    title: { en: "Overgrown grass trimming", ms: "Memangkas rumput panjang" },
+    body: { en: "Long grass trimmed on open land beside a site boundary.", ms: "Rumput panjang dipangkas di tanah lapang bersebelahan sempadan tapak." },
+  },
 ];
 
 export const kindLabels = {

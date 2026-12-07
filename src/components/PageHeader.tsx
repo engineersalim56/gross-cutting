@@ -50,7 +50,7 @@ export function PageHeader({
         </div>
         <Tilt3D className="h-44 sm:h-56 lg:h-60">
           <div data-depth style={{ ["--z" as string]: "70px" }} className="hero-rise absolute inset-y-0 right-0 w-full lg:w-[78%]">
-            <div className="relative h-full overflow-hidden rounded-3xl border-4 border-white shadow-[0_30px_60px_-20px_rgba(23,77,60,0.55)]">
+            <div className="relative h-full overflow-hidden rounded-3xl border-4 border-white shadow-[0_30px_60px_-20px_rgba(31,69,57,0.55)]">
               <Image src={src} alt="" fill priority sizes="360px" quality={85} className="object-cover" />
               <span className="photo-shine" />
             </div>

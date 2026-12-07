@@ -66,7 +66,7 @@ export const en: Dictionary = {
   },
   work: {
     title: "Recent projects",
-    body: "Real jobs from our team. Photos are shown as taken, without stock images.",
+    body: "Real jobs from our team, shown as taken.",
     alt: "Grass cutting and outdoor maintenance work by Malaysia Grass Cutting & Cleaning",
   },
   areas: {

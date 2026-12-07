@@ -36,8 +36,8 @@ export function HeaderBar({
   const otherHref = pathname.replace(new RegExp(`^/${lang}`), `/${other}`);
 
   return (
-    <header className="sticky top-3 z-40 mx-3 mt-3 rounded-2xl border border-white/10 bg-forest text-white shadow-[0_14px_40px_-12px_rgba(23,77,60,0.65)] md:mx-auto md:max-w-6xl">
-      <div className="flex items-center justify-between gap-3 px-4 py-2.5">
+    <header className="sticky top-0 z-40 w-full border-b border-white/10 bg-forest text-white shadow-[0_8px_30px_-12px_rgba(31,69,57,0.55)]">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5">
         <Link href={`/${lang}`} aria-label={name} className="flex items-center gap-3">
           <LogoMark className="size-11" />
           <span>
@@ -82,7 +82,7 @@ export function HeaderBar({
       </div>
 
       {open && (
-        <nav id="mobile-menu" aria-label={lang === "ms" ? "Menu mudah alih" : "Mobile menu"} className="border-t border-white/10 p-3 lg:hidden">
+        <nav id="mobile-menu" aria-label={lang === "ms" ? "Menu mudah alih" : "Mobile menu"} className="fixed inset-x-0 top-[65px] z-40 h-[calc(100svh-65px)] overflow-y-auto bg-forest p-4 lg:hidden">
           <ul className="grid gap-1">
             {items.map((item) => (
               <li key={item.href}>
