@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale, site } from "@/config/site";
@@ -7,6 +8,8 @@ import { pageMetadata, breadcrumbLd } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { CtaBand } from "@/components/CtaBand";
+
+const serviceImages = ["09", "01", "07", "04"].map((n) => `/images/work/work-${n}.jpg`);
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -33,24 +36,25 @@ export default async function ServicesPage({ params }: Props) {
       <PageHeader lang={lang} title={d.servicesPage.title} intro={d.servicesPage.intro} crumb={d.nav.services} />
 
       <section className="mx-auto max-w-6xl space-y-6 px-4 py-14">
-        {d.services.items.map((item) => (
-          <article key={item.name} className="grid gap-6 rounded-lg border border-border bg-white p-6 md:grid-cols-3 md:p-8">
-            <div>
+        {d.services.items.map((item, i) => (
+          <article key={item.name} className="grid overflow-hidden rounded-2xl border border-border bg-white md:grid-cols-[0.8fr_1.2fr]">
+            <div className="relative min-h-52 md:min-h-full">
+              <Image src={serviceImages[i % serviceImages.length]} alt={d.work.alt} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
+            </div>
+            <div className="p-6 md:p-8">
               <h2 className="text-2xl font-semibold text-forest">{item.name}</h2>
               <p className="mt-3 text-body">{item.body}</p>
-            </div>
-            <dl className="space-y-4 text-sm">
-              <div>
-                <dt className="font-semibold text-charcoal">{ms ? "Sesuai untuk" : "Suitable for"}</dt>
-                <dd className="mt-1 text-body">{item.suitable}</dd>
-              </div>
-              <div>
-                <dt className="font-semibold text-charcoal">{ms ? "Pengecualian" : "Exclusions"}</dt>
-                <dd className="mt-1 text-body">{item.excludes}</dd>
-              </div>
-            </dl>
-            <div className="flex items-start md:justify-end">
-              <Link href={`/${lang}/quote`} className="inline-flex min-h-11 items-center rounded-md border-2 border-forest px-4 py-2 font-semibold text-forest hover:bg-sage">
+              <dl className="mt-5 grid gap-4 text-sm sm:grid-cols-2">
+                <div>
+                  <dt className="font-semibold text-charcoal">{ms ? "Sesuai untuk" : "Suitable for"}</dt>
+                  <dd className="mt-1 text-body">{item.suitable}</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-charcoal">{ms ? "Pengecualian" : "Exclusions"}</dt>
+                  <dd className="mt-1 text-body">{item.excludes}</dd>
+                </div>
+              </dl>
+              <Link href={`/${lang}/quote`} className="mt-6 inline-flex min-h-11 items-center rounded-full bg-lime px-5 py-2 font-semibold text-charcoal transition hover:-translate-y-0.5 hover:brightness-95">
                 {d.nav.quote}
               </Link>
             </div>

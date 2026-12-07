@@ -9,12 +9,14 @@ import { JsonLd } from "@/components/JsonLd";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { CtaBand } from "@/components/CtaBand";
 import { ScrollHero } from "@/components/ScrollHero";
+import { ImageCard } from "@/components/ImageCard";
 import { Tilt3D } from "@/components/Tilt3D";
 import { Reveal } from "@/components/Reveal";
 
 type Props = { params: Promise<{ lang: string }> };
 
 const heroImages = ["04", "06", "08"].map((n) => `/images/work/work-${n}.jpg`);
+const serviceImages = ["09", "01", "07", "04"].map((n) => `/images/work/work-${n}.jpg`);
 const workImages = Array.from({ length: 4 }, (_, i) => `/images/work/work-${String(i + 1).padStart(2, "0")}.jpg`);
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -125,12 +127,17 @@ export default async function HomePage({ params }: Props) {
             {ms ? "Lihat semua perkhidmatan" : "See all services"} →
           </Link>
         </div>
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
-          {d.services.items.map((item) => (
-            <article key={item.name} className="rounded-lg border border-border bg-white p-6">
-              <h3 className="text-xl font-semibold text-forest">{item.name}</h3>
-              <p className="mt-3 text-body">{item.body}</p>
-            </article>
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {d.services.items.map((item, i) => (
+            <ImageCard
+              key={item.name}
+              href={`/${lang}/services`}
+              image={serviceImages[i % serviceImages.length]}
+              alt={d.work.alt}
+              title={item.name}
+              body={item.body}
+              cta={ms ? "Lihat butiran" : "See details"}
+            />
           ))}
         </div>
       </section>
@@ -176,9 +183,9 @@ export default async function HomePage({ params }: Props) {
           </div>
           <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
             {workImages.map((src) => (
-              <div key={src} className="relative aspect-[4/3] overflow-hidden rounded-md border border-border bg-white">
-                <Image src={src} alt={d.work.alt} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover" />
-              </div>
+              <Link key={src} href={`/${lang}/projects`} className="group relative block aspect-[4/3] overflow-hidden rounded-xl border border-border bg-white transition duration-300 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none">
+                <Image src={src} alt={d.work.alt} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover transition duration-700 group-hover:scale-105 motion-reduce:transition-none" />
+              </Link>
             ))}
           </div>
         </div>
