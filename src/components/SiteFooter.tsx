@@ -25,7 +25,7 @@ export function SiteFooter({ lang, d }: { lang: Locale; d: Dictionary }) {
   const link = "text-white/75 transition hover:text-lime";
 
   return (
-    <footer id="contact" className="relative isolate mt-16 overflow-hidden bg-charcoal text-white">
+    <footer id="contact" className="relative isolate mt-16 overflow-hidden bg-forest text-white">
       {/* decorative grass-blade watermark */}
       <svg aria-hidden="true" viewBox="0 0 400 400" className="pointer-events-none absolute -right-16 top-0 -z-10 h-[34rem] w-[34rem] text-white/[0.04]" fill="currentColor">
         <path d="M200 400C170 270 180 120 250 0 280 120 270 280 200 400Z" />
