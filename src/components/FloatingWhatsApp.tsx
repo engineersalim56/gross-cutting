@@ -17,10 +17,9 @@ export function FloatingWhatsApp({ lang, number, label }: { lang: Locale; number
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className="wa-float fixed bottom-4 right-4 z-40 inline-flex min-h-14 items-center gap-2 rounded-full bg-[#349359] px-4 text-white shadow-[0_10px_30px_rgba(0,0,0,0.25)] transition hover:-translate-y-0.5 hover:bg-[#287948] focus-visible:outline-offset-4 sm:bottom-6 sm:right-6 sm:px-5"
+      className="wa-float fixed bottom-4 right-4 z-40 inline-flex size-14 items-center justify-center rounded-full bg-[#349359] text-white shadow-[0_10px_30px_rgba(0,0,0,0.25)] transition hover:-translate-y-0.5 hover:bg-[#287948] focus-visible:outline-offset-4 sm:bottom-6 sm:right-6"
     >
       <WhatsAppIcon className="size-7 shrink-0" />
-      <span className="hidden text-sm font-semibold sm:inline">{label}</span>
     </a>
   );
 }

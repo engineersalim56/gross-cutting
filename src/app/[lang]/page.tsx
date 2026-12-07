@@ -102,7 +102,7 @@ export default async function HomePage({ params }: Props) {
         </div>
       </HeroCarousel>
 
-      <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 lg:grid-cols-2">
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
           <p className="text-sm font-semibold text-forest-deep">{ms ? "Rakan penyelenggaraan rumput anda" : "Your grass maintenance partner"}</p>
           <h2 className="mt-3 text-3xl font-bold text-forest md:text-4xl">
@@ -130,9 +130,9 @@ export default async function HomePage({ params }: Props) {
             </Link>
           </div>
         </div>
-        <div className="relative pb-16 pr-6 lg:pb-12">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border shadow-xl">
-            <Image src="/images/work/work-10.jpg" alt={d.work.alt} fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
+        <div className="relative pb-16 lg:pb-12">
+          <div className="relative aspect-[4/3] min-h-[22rem] overflow-hidden lg:aspect-[5/4] rounded-2xl border border-border shadow-xl">
+            <Image src="/images/work/work-10.jpg" alt={d.work.alt} fill sizes="(min-width: 1024px) 700px, 100vw" className="object-cover" />
           </div>
           <div className="absolute bottom-0 right-0 w-[70%] rounded-xl border border-border bg-white p-4 shadow-lg">
             <p className="text-sm font-semibold text-forest-deep">{ms ? "Kerja sebenar" : "Real jobs"}</p>
