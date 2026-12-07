@@ -16,8 +16,8 @@ export function EquipmentSection({ lang }: { lang: Locale }) {
         { image: team.hedge, title: "Crews that work safely", body: "Hi-vis clothing, gloves and eye protection for every job, with the work planned by size and access and confirmed in your quote." },
       ];
   return (
-    <section className="bg-sage">
-      <div className="mx-auto max-w-6xl px-4 py-16">
+    <section className="px-4 py-6">
+      <div className="mx-auto max-w-[70rem] rounded-3xl bg-sage px-6 py-12 md:px-12">
         <h2 className="text-3xl font-bold text-forest">{ms ? "Peralatan untuk setiap kerja" : "The right tool for each job"}</h2>
         <p className="mt-3 max-w-2xl text-body">
           {ms

@@ -142,14 +142,16 @@ export default async function HomePage({ params }: Props) {
         </figure>
       </section>
 
-      <section className="relative isolate overflow-hidden bg-charcoal text-white">
-        <Image src="/images/work/work-08.jpg" alt="" fill sizes="100vw" className="-z-10 object-cover opacity-45" />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-charcoal/90 via-charcoal/60 to-transparent" />
-        <div className="mx-auto max-w-6xl px-4 py-24 md:py-32">
+      <section className="px-4 py-6">
+        <div className="relative isolate mx-auto max-w-[70rem] overflow-hidden rounded-3xl bg-charcoal text-white">
+          <Image src="/images/work/work-08.jpg" alt="" fill sizes="(min-width: 1152px) 1152px, 100vw" className="-z-10 object-cover opacity-45" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-charcoal/90 via-charcoal/60 to-transparent" />
+          <div className="px-6 py-20 md:px-12 md:py-28">
           <p className="text-sm font-semibold text-lime">{ms ? "Hasil yang kemas" : "A tidy finish"}</p>
           <p className="mt-3 max-w-2xl font-display text-[clamp(1.9rem,1.2rem+3vw,3.4rem)] font-bold leading-tight">
             {ms ? "Dipotong, dikemas tepi dan dibersihkan." : "Cut, edged and tidied up."}
           </p>
+          </div>
         </div>
       </section>
 
@@ -180,8 +182,8 @@ export default async function HomePage({ params }: Props) {
 
       <EquipmentSection lang={lang} />
 
-      <section className="bg-forest text-white">
-        <div className="mx-auto max-w-6xl px-4 py-16">
+      <section className="px-4 py-6">
+        <div className="mx-auto max-w-[70rem] rounded-3xl bg-forest px-6 py-12 text-white md:px-12">
           <h2 className="text-3xl font-bold">{d.recurring.title}</h2>
           <p className="mt-4 max-w-2xl text-white/90">{d.recurring.body}</p>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -225,8 +227,8 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="bg-sage">
-        <div className="mx-auto max-w-6xl px-4 py-16">
+      <section className="px-4 py-6">
+        <div className="mx-auto max-w-[70rem] rounded-3xl bg-sage px-6 py-12 md:px-12">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <h2 className="text-3xl font-bold text-forest">{d.work.title}</h2>
