@@ -9,7 +9,7 @@ export function SiteHeader({ lang, d }: { lang: Locale; d: Dictionary }) {
     { href: `/${lang}/about`, label: d.nav.about },
     { href: `/${lang}/services`, label: d.nav.services },
     { href: `/${lang}/plans`, label: d.navMore.plans },
-    { href: `/${lang}/our-work`, label: d.nav.work },
+    { href: `/${lang}/projects`, label: d.nav.work },
     { href: `/${lang}/service-areas`, label: d.nav.areas },
     { href: `/${lang}/contact`, label: d.nav.contact },
   ];

@@ -9,7 +9,7 @@ export function SiteFooter({ lang, d }: { lang: Locale; d: Dictionary }) {
     { href: `/${lang}/services`, label: d.nav.services },
     { href: `/${lang}/plans`, label: d.navMore.plans },
     { href: `/${lang}/contact`, label: d.nav.contact },
-    { href: `/${lang}/our-work`, label: d.nav.work },
+    { href: `/${lang}/projects`, label: d.nav.work },
     { href: `/${lang}/service-areas`, label: d.nav.areas },
     { href: `/${lang}/faq`, label: d.navExtra.faq },
     { href: `/${lang}/quote`, label: d.nav.quote },

@@ -9,6 +9,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { CtaBand } from "@/components/CtaBand";
 import { ScrollHero } from "@/components/ScrollHero";
+import { Tilt3D } from "@/components/Tilt3D";
 import { Reveal } from "@/components/Reveal";
 
 type Props = { params: Promise<{ lang: string }> };
@@ -80,26 +81,37 @@ export default async function HomePage({ params }: Props) {
             </ul>
           </div>
 
-          <div className="relative mx-auto h-[26rem] w-full max-w-md sm:h-[32rem] lg:h-[36rem] lg:max-w-none">
-            <div data-speed="0.25" className="absolute right-0 top-0 w-[68%] -rotate-2">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border-4 border-white/90 shadow-2xl">
-                <Image src={heroImages[0]} alt={d.work.alt} fill priority quality={90} sizes="(min-width: 1024px) 340px, 60vw" className="object-cover" />
+          <Tilt3D className="relative mx-auto h-[26rem] w-full max-w-md sm:h-[32rem] lg:h-[36rem] lg:max-w-none">
+            <div data-speed="0.25" className="absolute right-0 top-0 w-[68%]">
+              <div data-depth style={{ ["--z" as string]: "60px" }} className="hero-rise float-y">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border-4 border-white/90 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.6)]">
+                  <Image src={heroImages[0]} alt={d.work.alt} fill priority quality={90} sizes="(min-width: 1024px) 340px, 60vw" className="object-cover" />
+                  <span className="photo-shine" />
+                </div>
               </div>
             </div>
-            <div data-speed="0.5" className="absolute bottom-0 left-0 w-[52%] rotate-3">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border-4 border-white/90 shadow-2xl">
-                <Image src={heroImages[1]} alt={d.work.alt} fill quality={90} sizes="(min-width: 1024px) 260px, 45vw" className="object-cover" />
+            <div data-speed="0.5" className="absolute bottom-0 left-0 w-[52%]">
+              <div data-depth style={{ ["--z" as string]: "120px", ["--depth-x" as string]: "26px" }} className="hero-rise d1">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border-4 border-white/90 shadow-[0_50px_90px_-20px_rgba(0,0,0,0.7)]">
+                  <Image src={heroImages[1]} alt={d.work.alt} fill quality={90} sizes="(min-width: 1024px) 260px, 45vw" className="object-cover" />
+                  <span className="photo-shine" />
+                </div>
               </div>
             </div>
-            <div data-speed="0.8" className="absolute bottom-10 right-2 hidden w-[40%] rotate-1 sm:block">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border-4 border-white/90 shadow-2xl">
-                <Image src={heroImages[2]} alt={d.work.alt} fill quality={90} sizes="200px" className="object-cover" />
+            <div data-speed="0.8" className="absolute bottom-10 right-2 hidden w-[40%] sm:block">
+              <div data-depth style={{ ["--z" as string]: "170px", ["--depth-x" as string]: "34px" }} className="hero-rise d2 float-y">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border-4 border-white/90 shadow-[0_50px_90px_-20px_rgba(0,0,0,0.7)]">
+                  <Image src={heroImages[2]} alt={d.work.alt} fill quality={90} sizes="200px" className="object-cover" />
+                  <span className="photo-shine" />
+                </div>
               </div>
             </div>
-            <div data-speed="1.1" className="absolute left-2 top-6 rounded-full bg-lime px-4 py-2 text-sm font-bold text-charcoal shadow-lg">
-              {site.areaRegion.split(",")[0]}
+            <div data-speed="1.1" className="absolute left-2 top-6">
+              <div data-depth style={{ ["--z" as string]: "200px", ["--depth-x" as string]: "40px" }} className="rounded-full bg-lime px-4 py-2 text-sm font-bold text-charcoal shadow-lg">
+                {site.areaRegion.split(",")[0]}
+              </div>
             </div>
-          </div>
+          </Tilt3D>
         </div>
       </ScrollHero>
 
@@ -158,7 +170,7 @@ export default async function HomePage({ params }: Props) {
               <h2 className="text-3xl font-bold text-forest">{d.work.title}</h2>
               <p className="mt-3 max-w-2xl text-body">{d.work.body}</p>
             </div>
-            <Link href={`/${lang}/our-work`} className="font-semibold text-forest-deep underline-offset-4 hover:underline">
+            <Link href={`/${lang}/projects`} className="font-semibold text-forest-deep underline-offset-4 hover:underline">
               {ms ? "Lihat semua hasil kerja" : "See all our work"} →
             </Link>
           </div>

@@ -30,8 +30,8 @@ export const pagesEn: PageCopy = {
     },
   },
   workPage: {
-    title: "Our work",
-    intro: "Photos from our team's jobs in the Klang Valley, shown as taken. We do not use stock images.",
+    title: "Projects",
+    intro: "Real jobs by our team in the Klang Valley: estate roadsides, hedges, slopes and open grass. Photos are shown as taken. We do not use stock images.",
   },
   areasPage: {
     title: "Service areas",

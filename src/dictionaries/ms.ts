@@ -6,7 +6,7 @@ export const ms: Dictionary = {
     description:
       "Perkhidmatan potong rumput, pembersihan rumput tinggi dan kawasan luar di Klang Valley. Minta sebut harga melalui WhatsApp atau borang. Penyelenggaraan bulanan berulang tersedia.",
   },
-  nav: { services: "Perkhidmatan", areas: "Kawasan servis", work: "Hasil kerja", about: "Cara kerja", contact: "Hubungi", quote: "Minta sebut harga" },
+  nav: { services: "Perkhidmatan", areas: "Kawasan servis", work: "Projek", about: "Cara kerja", contact: "Hubungi", quote: "Minta sebut harga" },
   hero: {
     eyebrow: "Klang Valley · Harga mengikut sebut harga",
     title: "Potong Rumput & Pembersihan Kawasan Luar yang Boleh Dipercayai di Klang Valley",
@@ -65,7 +65,7 @@ export const ms: Dictionary = {
     ],
   },
   work: {
-    title: "Hasil kerja",
+    title: "Projek terkini",
     body: "Kerja sebenar daripada pasukan kami. Gambar dipaparkan seperti yang diambil, tanpa gambar stok.",
     alt: "Kerja potong rumput dan penyelenggaraan kawasan luar oleh Malaysia Grass Cutting & Cleaning",
   },

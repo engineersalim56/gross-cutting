@@ -6,7 +6,7 @@ export const en: Dictionary = {
     description:
       "Reliable grass cutting, overgrown lawn clearing and outdoor cleaning in Klang Valley. Request a quote by WhatsApp or form. Recurring monthly maintenance available.",
   },
-  nav: { services: "Services", areas: "Service areas", work: "Our work", about: "How it works", contact: "Contact", quote: "Get a quote" },
+  nav: { services: "Services", areas: "Service areas", work: "Projects", about: "How it works", contact: "Contact", quote: "Get a quote" },
   hero: {
     eyebrow: "Klang Valley · Quote-based pricing",
     title: "Reliable Grass Cutting & Outdoor Cleaning in Klang Valley",
@@ -65,7 +65,7 @@ export const en: Dictionary = {
     ],
   },
   work: {
-    title: "Our work",
+    title: "Recent projects",
     body: "Real jobs from our team. Photos are shown as taken, without stock images.",
     alt: "Grass cutting and outdoor maintenance work by Malaysia Grass Cutting & Cleaning",
   },
