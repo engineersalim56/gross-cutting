@@ -11,8 +11,8 @@ export const ms: Dictionary = {
     eyebrow: "Klang Valley · Harga mengikut sebut harga",
     title: "Potong Rumput & Pembersihan Kawasan Luar yang Boleh Dipercayai di Klang Valley",
     body: "Kekalkan rumput dan kawasan luar anda kemas tanpa perlu risau. Hantarkan lokasi dan beberapa gambar, dan kami akan balas dengan sebut harga yang sesuai untuk hartanah anda.",
-    primary: "Minta sebut harga",
-    secondary: "WhatsApp kami",
+    primary: "Sebut harga",
+    secondary: "WhatsApp",
     points: ["Harga selepas kami lihat tapak", "Kerja sekali atau berulang", "Kawasan servis Klang Valley"],
   },
   services: {
@@ -101,7 +101,7 @@ export const ms: Dictionary = {
     frequencyOptions: ["Kerja sekali", "Mingguan", "Dua minggu", "Bulanan", "Belum pasti lagi"],
     message: "Ada apa-apa lagi yang perlu kami tahu? (pilihan)",
     consent: "Saya bersetuju Malaysia Grass Cutting & Cleaning boleh menghubungi saya mengenai sebut harga ini, selaras dengan notis privasinya.",
-    submit: "Hantar permintaan",
+    submit: "Hantar",
     sending: "Sedang dihantar...",
     success: "Terima kasih. Permintaan anda telah diterima dan kami akan hubungi anda melalui WhatsApp atau telefon untuk sahkan sebut harga.",
     error: "Ada masalah. Sila cuba lagi, atau WhatsApp kami secara terus.",
@@ -117,7 +117,7 @@ export const ms: Dictionary = {
     privacy: "Notis privasi",
     rights: "Hak cipta terpelihara.",
   },
-  whatsappCta: "WhatsApp kami",
+  whatsappCta: "WhatsApp",
   whatsappMessage: "Hai, saya ingin sebut harga untuk potong rumput. Lokasi saya ialah [kawasan/poskod]. Saya boleh kongsi gambar rumput dan butiran kerja yang diperlukan.",
   langSwitch: "English",
 };

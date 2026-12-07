@@ -164,7 +164,7 @@ export function QuoteForm({ lang, d }: { lang: Locale; d: Dictionary }) {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="inline-flex min-h-12 items-center justify-center rounded-md bg-lime px-6 py-3 font-semibold text-charcoal hover:brightness-95 disabled:opacity-60"
+          className="btn btn-primary"
         >
           {status === "sending" ? q.sending : q.submit}
         </button>

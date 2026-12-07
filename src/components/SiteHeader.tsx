@@ -33,7 +33,7 @@ export function SiteHeader({ lang, d }: { lang: Locale; d: Dictionary }) {
           <Link href={`/${other}`} hrefLang={other} className="hidden text-sm font-medium text-body underline-offset-4 hover:underline md:inline">
             {d.langSwitch}
           </Link>
-          <Link href={`/${lang}/quote`} className="inline-flex min-h-11 items-center rounded-md bg-lime px-4 py-2 text-sm font-semibold text-charcoal hover:brightness-95">
+          <Link href={`/${lang}/quote`} className="btn btn-primary">
             {d.nav.quote}
           </Link>
           <details className="relative lg:hidden">

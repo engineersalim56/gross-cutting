@@ -90,11 +90,11 @@ export function PlanBuilder({ lang, d }: { lang: Locale; d: Dictionary }) {
         <p className="mt-4 text-sm text-white/80">{b.priceNote}</p>
         <div className="mt-6 flex flex-col gap-3">
           {wa && (
-            <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-full bg-lime px-6 py-3 font-semibold text-charcoal hover:brightness-95">
+            <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
               {b.whatsapp}
             </a>
           )}
-          <Link href={`/${lang}/quote`} onClick={remember} className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-white px-6 py-3 font-semibold text-white hover:bg-white/10">
+          <Link href={`/${lang}/quote`} onClick={remember} className="btn btn-outline-light">
             {b.toForm}
           </Link>
         </div>

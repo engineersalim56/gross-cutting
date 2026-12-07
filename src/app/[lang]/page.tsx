@@ -68,10 +68,10 @@ export default async function HomePage({ params }: Props) {
             <h1 className="mt-6 text-[clamp(2.6rem,1.2rem+5vw,5.4rem)] font-extrabold leading-[0.98] tracking-[-0.03em] text-balance">{d.hero.title}</h1>
             <p className="mt-6 max-w-lg text-lg text-white/85">{d.hero.body}</p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Link href={`/${lang}/quote`} className="inline-flex min-h-12 items-center justify-center rounded-full bg-lime px-7 py-3 font-semibold text-charcoal shadow-[0_8px_30px_rgba(163,214,92,0.35)] transition hover:-translate-y-0.5 hover:brightness-95">
+              <Link href={`/${lang}/quote`} className="btn btn-primary">
                 {d.hero.primary}
               </Link>
-              <WhatsAppButton label={d.hero.secondary} message={d.whatsappMessage} className="rounded-full border-white text-white hover:bg-white/10" />
+              <WhatsAppButton label={d.hero.secondary} message={d.whatsappMessage} light />
             </div>
             <ul className="mt-10 grid gap-2 text-sm text-white/90 sm:grid-cols-3">
               {d.hero.points.map((point) => (
@@ -137,10 +137,10 @@ export default async function HomePage({ params }: Props) {
             ))}
           </ul>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href={`/${lang}/quote`} className="inline-flex min-h-12 items-center rounded-full bg-forest px-6 py-3 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-forest-deep">
+            <Link href={`/${lang}/quote`} className="btn btn-primary">
               {d.hero.primary}
             </Link>
-            <Link href={`/${lang}/projects`} className="inline-flex min-h-12 items-center rounded-full border border-forest px-6 py-3 font-semibold text-forest transition hover:bg-sage">
+            <Link href={`/${lang}/projects`} className="btn btn-outline">
               {ms ? "Lihat projek" : "See projects"}
             </Link>
           </div>
@@ -201,7 +201,7 @@ export default async function HomePage({ params }: Props) {
               <li key={b} className="rounded-md border border-white/25 p-4">{b}</li>
             ))}
           </ul>
-          <Link href={`/${lang}/plans`} className="mt-8 inline-flex min-h-12 items-center rounded-full bg-lime px-6 py-3 font-semibold text-charcoal hover:brightness-95">
+          <Link href={`/${lang}/plans`} className="btn btn-primary mt-8">
             {d.navMore.plans} →
           </Link>
         </div>

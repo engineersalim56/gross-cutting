@@ -131,3 +131,29 @@ h1, h2, h3 {
   .hero-rise, .float-y { animation: none; }
   .tilt3d-stage { transform: none; }
 }
+
+/* One button system: same height, radius, type size everywhere */
+.btn {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  padding: 0.5rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: transform 0.2s, background-color 0.2s, filter 0.2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:disabled { opacity: 0.6; transform: none; }
+.btn-primary { background: var(--color-lime); color: var(--color-charcoal); }
+.btn-primary:hover { filter: brightness(0.95); }
+.btn-outline { border-color: var(--color-forest); color: var(--color-forest); background: transparent; }
+.btn-outline:hover { background: var(--color-sage); }
+.btn-outline-light { border-color: #fff; color: #fff; background: transparent; }
+.btn-outline-light:hover { background: rgba(255, 255, 255, 0.12); }
+@media (prefers-reduced-motion: reduce) { .btn:hover { transform: none; } }

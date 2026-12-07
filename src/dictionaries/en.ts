@@ -11,8 +11,8 @@ export const en: Dictionary = {
     eyebrow: "Klang Valley · Quote-based pricing",
     title: "Reliable Grass Cutting & Outdoor Cleaning in Klang Valley",
     body: "Keep your lawn and outdoor areas neat without the hassle. Send us your location and a few photos, and we will reply with a quotation tailored to your property.",
-    primary: "Request a quote",
-    secondary: "WhatsApp us",
+    primary: "Get a quote",
+    secondary: "WhatsApp",
     points: ["Quote after we see your site", "One-time or recurring visits", "Klang Valley service area"],
   },
   services: {
@@ -101,7 +101,7 @@ export const en: Dictionary = {
     frequencyOptions: ["One-time job", "Weekly", "Fortnightly", "Monthly", "Not sure yet"],
     message: "Anything else we should know? (optional)",
     consent: "I agree that Malaysia Grass Cutting & Cleaning may contact me about this quotation, in line with its privacy notice.",
-    submit: "Send request",
+    submit: "Send",
     sending: "Sending...",
     success: "Thank you. We have received your request and will contact you on WhatsApp or phone to confirm the quote.",
     error: "Something went wrong. Please try again, or WhatsApp us directly.",
@@ -117,7 +117,7 @@ export const en: Dictionary = {
     privacy: "Privacy notice",
     rights: "All rights reserved.",
   },
-  whatsappCta: "WhatsApp us",
+  whatsappCta: "WhatsApp",
   whatsappMessage: "Hi, I would like a quotation for grass cutting. My location is [area/postcode]. I can share photos of the lawn and details about the work required.",
   langSwitch: "Bahasa Melayu",
 };

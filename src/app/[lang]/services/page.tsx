@@ -54,7 +54,7 @@ export default async function ServicesPage({ params }: Props) {
                   <dd className="mt-1 text-body">{item.excludes}</dd>
                 </div>
               </dl>
-              <Link href={`/${lang}/quote`} className="mt-6 inline-flex min-h-11 items-center rounded-full bg-lime px-5 py-2 font-semibold text-charcoal transition hover:-translate-y-0.5 hover:brightness-95">
+              <Link href={`/${lang}/quote`} className="btn btn-primary mt-6">
                 {d.nav.quote}
               </Link>
             </div>

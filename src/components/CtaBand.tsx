@@ -13,10 +13,10 @@ export function CtaBand({ lang, d }: { lang: Locale; d: Dictionary }) {
           <p className="mt-2 max-w-xl text-white/90">{d.cta.body}</p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <Link href={`/${lang}/quote`} className="inline-flex min-h-12 items-center justify-center rounded-md bg-lime px-6 py-3 font-semibold text-charcoal hover:brightness-95">
+          <Link href={`/${lang}/quote`} className="btn btn-primary">
             {d.cta.button}
           </Link>
-          <WhatsAppButton label={d.whatsappCta} message={d.whatsappMessage} className="border-white text-white hover:bg-white/10" />
+          <WhatsAppButton label={d.whatsappCta} message={d.whatsappMessage} light />
         </div>
       </Reveal>
     </section>
