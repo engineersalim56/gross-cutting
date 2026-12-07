@@ -28,7 +28,7 @@ export function ImageCard({
       href={href}
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-[0_1px_2px_rgba(31,69,57,0.06)] transition duration-300 hover:-translate-y-1 hover:border-forest-deep/40 hover:shadow-[0_18px_40px_-18px_rgba(31,69,57,0.35)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
-      <span className="relative block aspect-[16/10] overflow-hidden bg-sage">
+      <span className="relative block aspect-[4/3] overflow-hidden bg-sage">
         <Image
           src={image}
           alt={alt}

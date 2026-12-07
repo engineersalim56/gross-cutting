@@ -9,6 +9,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { CtaBand } from "@/components/CtaBand";
 import { ScrollHero } from "@/components/ScrollHero";
+import { projects } from "@/config/projects";
 import { ImageCard } from "@/components/ImageCard";
 import { EquipmentSection } from "@/components/EquipmentSection";
 import { Tilt3D } from "@/components/Tilt3D";
@@ -18,7 +19,6 @@ type Props = { params: Promise<{ lang: string }> };
 
 const heroImages = ["04", "06", "08"].map((n) => `/images/work/work-${n}.jpg`);
 const serviceImages = ["09", "01", "07", "04"].map((n) => `/images/work/work-${n}.jpg`);
-const workImages = Array.from({ length: 4 }, (_, i) => `/images/work/work-${String(i + 1).padStart(2, "0")}.jpg`);
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
@@ -230,15 +230,21 @@ export default async function HomePage({ params }: Props) {
               <h2 className="text-3xl font-bold text-forest">{d.work.title}</h2>
               <p className="mt-3 max-w-2xl text-body">{d.work.body}</p>
             </div>
-            <Link href={`/${lang}/projects`} className="font-semibold text-forest-deep underline-offset-4 hover:underline">
-              {ms ? "Lihat semua hasil kerja" : "See all our work"} →
+            <Link href={`/${lang}/projects`} className="btn btn-outline shrink-0 bg-white">
+              {ms ? "Semua projek" : "All projects"} <span aria-hidden="true">→</span>
             </Link>
           </div>
-          <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
-            {workImages.map((src) => (
-              <Link key={src} href={`/${lang}/projects`} className="group relative block aspect-[4/3] overflow-hidden rounded-xl border border-border bg-white transition duration-300 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none">
-                <Image src={src} alt={d.work.alt} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover transition duration-700 group-hover:scale-105 motion-reduce:transition-none" />
-              </Link>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {projects.slice(0, 3).map((p) => (
+              <ImageCard
+                key={p.image}
+                href={`/${lang}/projects`}
+                image={p.image}
+                alt={p.title[lang]}
+                title={p.title[lang]}
+                body={p.body[lang]}
+                cta={ms ? "Lihat projek" : "View projects"}
+              />
             ))}
           </div>
         </div>
