@@ -45,18 +45,7 @@ export function PageHeader({
       )}
       <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 md:py-16 lg:grid-cols-[1.2fr_0.8fr]">
         <div>
-        <nav aria-label="Breadcrumb" className="text-sm text-body">
-          <ol className="flex flex-wrap items-center gap-2">
-            <li>
-              <Link href={`/${lang}`} className="underline underline-offset-4 hover:text-forest">
-                {lang === "ms" ? "Laman utama" : "Home"}
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li aria-current="page" className="text-charcoal">{crumb}</li>
-          </ol>
-        </nav>
-        <h1 className="mt-4 text-[clamp(2rem,1.5rem+2.5vw,3.25rem)] font-bold leading-tight text-forest">{title}</h1>
+        <h1 className="text-[clamp(2rem,1.5rem+2.5vw,3.25rem)] font-bold leading-tight text-forest">{title}</h1>
         <p className="mt-4 max-w-2xl text-lg text-body">{intro}</p>
         </div>
         <Tilt3D className="h-44 sm:h-56 lg:h-60">
