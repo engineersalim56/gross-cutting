@@ -5,10 +5,12 @@ export function WhatsAppButton({
   label,
   message,
   light = false,
+  icon = true,
 }: {
   label: string;
   message: string;
   light?: boolean;
+  icon?: boolean;
 }) {
   const href = whatsappLink(message);
   if (!href) return null;
@@ -19,7 +21,7 @@ export function WhatsAppButton({
       rel="noopener noreferrer"
       className={`btn ${light ? "btn-outline-light" : "btn-outline"}`}
     >
-      <WhatsAppIcon className="size-5" />
+      {icon && <WhatsAppIcon className="size-5" />}
       {label}
     </a>
   );

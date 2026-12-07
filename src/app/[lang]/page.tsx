@@ -90,7 +90,7 @@ export default async function HomePage({ params }: Props) {
           <p className="fade-up s3 mt-5 max-w-xl text-base text-white/90 md:text-lg">{d.hero.body}</p>
           <div className="fade-up s4 mt-8 flex flex-wrap gap-3">
             <Link href={`/${lang}/quote`} className="btn btn-primary">{d.hero.primary}</Link>
-            <WhatsAppButton label={d.hero.secondary} message={d.whatsappMessage} light />
+            <WhatsAppButton label={d.hero.secondary} message={d.whatsappMessage} light icon={false} />
           </div>
           <ul className="fade-up s5 mt-8 grid max-w-xl gap-x-6 gap-y-2 border-t border-white/20 pt-5 text-sm text-white/90 sm:grid-cols-3">
             {d.hero.points.map((point) => (
