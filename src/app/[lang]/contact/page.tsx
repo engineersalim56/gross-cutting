@@ -24,7 +24,7 @@ export default async function ContactPage({ params }: Props) {
   const hasMethods = Boolean(wa || site.phone || site.email);
   return (
     <>
-      <PageHeader lang={lang} title={c.title} intro={c.intro} crumb={d.nav.contact} path="/contact" />
+      <PageHeader lang={lang} title={c.title} intro={c.intro} crumb={d.nav.contact} path="/contact" banner="/images/team/equipment-wide.jpg" />
 
       <section className="mx-auto grid max-w-6xl gap-10 px-4 py-16 lg:grid-cols-[0.8fr_1.2fr]">
         <div className="space-y-8">

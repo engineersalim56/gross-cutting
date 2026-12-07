@@ -24,6 +24,7 @@ export function PageHeader({
   crumb,
   path,
   image,
+  banner,
 }: {
   lang: Locale;
   title: string;
@@ -31,9 +32,34 @@ export function PageHeader({
   crumb: string;
   path?: string;
   image?: string;
+  /** Full-width photo banner with the text laid over it. */
+  banner?: string;
 }) {
   const mapped = pageImages[path ?? ""] ?? "work-04";
   const src = image ?? (mapped.startsWith("/") ? mapped : `/images/work/${mapped}.jpg`);
+  if (banner) {
+    return (
+      <section className="relative isolate overflow-hidden bg-forest text-white">
+        {path && (
+          <JsonLd
+            data={breadcrumbLd([
+              { name: lang === "ms" ? "Laman utama" : "Home", url: `${site.url}/${lang}` },
+              { name: crumb, url: `${site.url}/${lang}${path}` },
+            ])}
+          />
+        )}
+        <Image src={banner} alt="" fill priority quality={85} sizes="100vw" className="hero-zoom -z-20 object-cover object-[75%_50%]" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-forest/90 via-forest/55 to-transparent" />
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-forest/40 to-transparent" />
+        <div className="mx-auto flex min-h-[22rem] max-w-6xl flex-col justify-center px-4 py-16 md:min-h-[26rem]">
+          <div className="max-w-xl">
+            <h1 className="fade-up s1 text-[clamp(2rem,1.5rem+2.5vw,3.5rem)] font-bold leading-tight">{title}</h1>
+            <p className="fade-up s2 mt-4 text-lg text-white/90">{intro}</p>
+          </div>
+        </div>
+      </section>
+    );
+  }
   return (
     <section className="overflow-hidden border-b border-border bg-sage">
       {path && (
