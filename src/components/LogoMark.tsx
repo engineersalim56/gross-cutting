@@ -7,15 +7,15 @@ export function LogoMark({ className = "size-10" }: { className?: string }) {
   return (
     <svg viewBox="0 0 48 48" className={className} aria-hidden="true" focusable="false">
       <circle cx="24" cy="24" r="24" fill="#a0c46e" />
-      <circle cx="24" cy="24" r="21.4" fill="none" stroke="#1f4539" strokeOpacity=".22" strokeWidth="1.2" />
+      <circle cx="24" cy="24" r="21.4" fill="none" stroke="#244037" strokeOpacity=".22" strokeWidth="1.2" />
       {/* grass blades */}
-      <path d="M24.4 27C23.4 19 24 12 26.6 5.5 27.6 12.6 27.2 20 24.4 27Z" fill="#1f4539" />
+      <path d="M24.4 27C23.4 19 24 12 26.6 5.5 27.6 12.6 27.2 20 24.4 27Z" fill="#244037" />
       <path d="M21.2 27C19.6 21.5 19.6 16.5 20.8 11.5 23.2 16.2 23.4 21.8 21.2 27Z" fill="#2f604a" />
       <path d="M27.2 27C27.6 22 29.2 18 32 14.8 32.4 19.4 30.6 23.8 27.2 27Z" fill="#2f604a" />
       {/* blade disc */}
-      <path d={DISC} fill="#1f4539" />
+      <path d={DISC} fill="#244037" />
       <circle cx="24" cy="32" r="6.2" fill="#a0c46e" />
-      <circle cx="24" cy="32" r="2.2" fill="#1f4539" />
+      <circle cx="24" cy="32" r="2.2" fill="#244037" />
     </svg>
   );
 }
