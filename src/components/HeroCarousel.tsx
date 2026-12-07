@@ -82,7 +82,7 @@ export function HeroCarousel({
           >
             <Image
               src={s.src}
-              alt={i === index ? s.alt : ""}
+              alt={s.alt}
               fill
               priority={i === 0}
               quality={85}

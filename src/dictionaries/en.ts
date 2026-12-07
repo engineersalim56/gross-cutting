@@ -16,7 +16,7 @@ export const en: Dictionary = {
     points: ["Quote after we see your site", "One-time or recurring visits", "Klang Valley service area"],
   },
   services: {
-    title: "Our services",
+    title: "Grass cutting and outdoor cleaning services",
     intro: "Every job is quoted for its real scope, so you pay for the work your property needs.",
     items: [
       {
@@ -56,7 +56,7 @@ export const en: Dictionary = {
     ],
   },
   how: {
-    title: "How it works",
+    title: "How our grass cutting service works",
     steps: [
       { title: "Send your location and photos", body: "Tell us your area and share a few photos of the lawn or outdoor space." },
       { title: "Receive a quotation", body: "We confirm the scope with you and send a quote for the work." },
@@ -65,12 +65,12 @@ export const en: Dictionary = {
     ],
   },
   work: {
-    title: "Recent projects",
+    title: "Recent grass cutting projects",
     body: "Real jobs from our team, shown as taken.",
-    alt: "Grass cutting and outdoor maintenance work by Malaysia Grass Cutting & Cleaning",
+    alt: "Grass cutting and outdoor maintenance work by Malaysia Grass Cutting & Cleaning in Klang Valley",
   },
   areas: {
-    title: "Service areas",
+    title: "Grass cutting service areas in Klang Valley",
     body: "We currently serve these areas in the Klang Valley:",
     outside: "Outside these areas? Message us and we will tell you honestly whether we can help.",
   },

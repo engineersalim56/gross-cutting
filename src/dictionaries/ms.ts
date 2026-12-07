@@ -16,7 +16,7 @@ export const ms: Dictionary = {
     points: ["Harga selepas kami lihat tapak", "Kerja sekali atau berulang", "Kawasan servis Klang Valley"],
   },
   services: {
-    title: "Perkhidmatan kami",
+    title: "Perkhidmatan potong rumput dan pembersihan kawasan luar",
     intro: "Setiap kerja disebut harga mengikut skop sebenar, supaya anda membayar untuk kerja yang diperlukan sahaja.",
     items: [
       {
@@ -56,7 +56,7 @@ export const ms: Dictionary = {
     ],
   },
   how: {
-    title: "Cara kerja",
+    title: "Cara perkhidmatan potong rumput kami berfungsi",
     steps: [
       { title: "Hantar lokasi dan gambar", body: "Beritahu kawasan anda dan kongsi beberapa gambar rumput atau kawasan luar." },
       { title: "Terima sebut harga", body: "Kami sahkan skop kerja bersama anda dan hantar sebut harga." },
@@ -65,12 +65,12 @@ export const ms: Dictionary = {
     ],
   },
   work: {
-    title: "Projek terkini",
+    title: "Projek potong rumput terkini",
     body: "Kerja sebenar daripada pasukan kami. Gambar dipaparkan seperti yang diambil.",
     alt: "Kerja potong rumput dan penyelenggaraan kawasan luar oleh Malaysia Grass Cutting & Cleaning",
   },
   areas: {
-    title: "Kawasan servis",
+    title: "Kawasan perkhidmatan potong rumput di Klang Valley",
     body: "Kami kini memberi perkhidmatan di kawasan Klang Valley berikut:",
     outside: "Di luar kawasan ini? Hubungi kami dan kami akan beritahu dengan jujur sama ada kami boleh membantu.",
   },

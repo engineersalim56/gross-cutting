@@ -103,8 +103,8 @@ export default async function HomePage({ params }: Props) {
         </div>
       </HeroCarousel>
 
-      <section className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-16 lg:grid-cols-[0.8fr_1.2fr] [&>*]:min-w-0">
-        <div>
+      <section className="mx-auto grid max-w-6xl grid-cols-1 items-stretch gap-10 px-4 py-16 lg:grid-cols-[0.62fr_1.38fr] lg:gap-12 [&>*]:min-w-0">
+        <div className="flex flex-col justify-center">
           <p className="text-sm font-semibold text-forest-deep">{ms ? "Rakan penyelenggaraan rumput anda" : "Your grass maintenance partner"}</p>
           <h2 className="mt-3 text-3xl font-bold text-forest md:text-4xl">
             {ms ? "Rumput dan kawasan luar yang kemas, tanpa kerumitan." : "Neat grass and outdoor areas, without the hassle."}
@@ -114,9 +114,9 @@ export default async function HomePage({ params }: Props) {
               ? "Hantar lokasi dan beberapa gambar. Kami sahkan skop kerja, beri sebut harga, dan siapkan kerja seperti dipersetujui."
               : "Send your location and a few photos. We confirm the scope, send a quote, and complete the work as agreed."}
           </p>
-          <ul className="mt-6 grid gap-3 text-sm text-charcoal sm:grid-cols-3">
+          <ul className="mt-6 flex flex-wrap gap-2 text-sm text-charcoal">
             {d.hero.points.map((point) => (
-              <li key={point} className="flex items-start gap-2 rounded-xl border border-border bg-white p-3">
+              <li key={point} className="flex items-center gap-2 rounded-full border border-border bg-white px-3.5 py-2">
                 <span aria-hidden="true" className="mt-1 size-2 shrink-0 rounded-full bg-forest-deep" />
                 {point}
               </li>
@@ -131,9 +131,9 @@ export default async function HomePage({ params }: Props) {
             </Link>
           </div>
         </div>
-        <figure className="overflow-hidden rounded-2xl border border-border bg-white shadow-xl">
-          <div className="relative aspect-[4/3] lg:aspect-[5/4]">
-            <Image src="/images/work/work-10.jpg" alt={d.work.alt} fill sizes="(min-width: 1024px) 700px, 100vw" className="object-cover" />
+        <figure className="flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-xl">
+          <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[24rem] lg:flex-1">
+            <Image src="/images/work/work-10.jpg" alt={ms ? "Dua pekerja memotong rumput di cerun hijau dengan mesin pemotong rumput di Klang Valley" : "Two workers cutting grass on a large green slope with brush cutters in Klang Valley"} fill sizes="(min-width: 1152px) 760px, (min-width: 1024px) 66vw, 100vw" className="object-cover" />
           </div>
           <figcaption className="border-t border-border p-4">
             <p className="text-sm font-semibold text-forest-deep">{ms ? "Kerja sebenar" : "Real jobs"}</p>
@@ -148,9 +148,9 @@ export default async function HomePage({ params }: Props) {
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-charcoal/90 via-charcoal/60 to-transparent" />
           <div className="px-6 py-20 md:px-12 md:py-28">
           <p className="text-sm font-semibold text-lime">{ms ? "Hasil yang kemas" : "A tidy finish"}</p>
-          <p className="mt-3 max-w-2xl font-display text-[clamp(1.9rem,1.2rem+3vw,3.4rem)] font-bold leading-tight">
-            {ms ? "Dipotong, dikemas tepi dan dibersihkan." : "Cut, edged and tidied up."}
-          </p>
+          <h2 className="mt-3 max-w-2xl font-display text-[clamp(1.9rem,1.2rem+3vw,3.4rem)] font-bold leading-tight">
+            {ms ? "Rumput dipotong, tepi dikemas dan kawasan dibersihkan." : "Grass cut, edged and tidied up."}
+          </h2>
           </div>
         </div>
       </section>
