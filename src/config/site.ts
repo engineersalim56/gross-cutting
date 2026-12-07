@@ -3,9 +3,9 @@
 export const site = {
   name: "Malaysia Grass Cutting & Cleaning",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
-  phone: process.env.NEXT_PUBLIC_PHONE ?? "",
+  phone: process.env.NEXT_PUBLIC_PHONE ?? "+92 344 5186406",
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "", // digits only, country code first, e.g. 60123456789
-  email: process.env.NEXT_PUBLIC_EMAIL ?? "",
+  email: process.env.NEXT_PUBLIC_EMAIL ?? "salimoffical526@gmail.com",
   // Service area: confirm with the owner before launch.
   areas: ["Petaling Jaya", "Shah Alam", "Puchong", "Subang Jaya"],
   areaRegion: "Klang Valley, Selangor",
