@@ -54,6 +54,18 @@ export async function POST(request: Request) {
   if (name.length < 2) errors.name = "required";
   if (!/^\+?[0-9 ()-]+$/.test(contact) || digits.length < 8 || digits.length > 15) errors.contact = "invalid";
   if (!service) errors.service = "required";
+
+  // Photos are required: 1 to 5 images sent as data URLs (the form shrinks them first).
+  const rawPhotos = Array.isArray(body.photos) ? body.photos : [];
+  const photos: { name: string; dataUrl: string }[] = [];
+  for (const item of rawPhotos.slice(0, 5)) {
+    const entry = (item ?? {}) as { name?: unknown; dataUrl?: unknown };
+    const dataUrl = typeof entry.dataUrl === "string" ? entry.dataUrl : "";
+    if (/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(dataUrl) && dataUrl.length <= 3_000_000) {
+      photos.push({ name: clean(entry.name, 80) || "photo.jpg", dataUrl });
+    }
+  }
+  if (photos.length < 1 || rawPhotos.length > 5) errors.photos = "required";
   if (body.consent !== true) errors.consent = "required";
 
   if (Object.keys(errors).length > 0) {
@@ -76,6 +88,8 @@ export async function POST(request: Request) {
     size: clean(body.size, 60),
     frequency: clean(body.frequency, 60),
     message: clean(body.message, 1000),
+    photoCount: photos.length,
+    photos,
     consent: true,
   };
 

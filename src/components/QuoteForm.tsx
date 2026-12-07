@@ -1,10 +1,25 @@
 "use client";
 
-import { useEffect, useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import type { Locale } from "@/config/site";
 import type { Dictionary } from "@/dictionaries/types";
 
 type Status = "idle" | "sending" | "success" | "error";
+type Photo = { id: string; name: string; dataUrl: string };
+
+const MAX_PHOTOS = 5;
+
+// Shrinks a photo in the browser (longest side 1280px, JPEG) so several fit in one request.
+async function shrinkPhoto(file: File): Promise<string> {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, 1280 / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  canvas.getContext("2d")?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close?.();
+  return canvas.toDataURL("image/jpeg", 0.78);
+}
 
 export function QuoteForm({ lang, d }: { lang: Locale; d: Dictionary }) {
   const id = useId();
@@ -14,7 +29,14 @@ export function QuoteForm({ lang, d }: { lang: Locale; d: Dictionary }) {
   const [message, setMessage] = useState("");
   const [challenge, setChallenge] = useState({ a: 0, b: 0 });
   const [openedAt, setOpenedAt] = useState(0);
+  const [photos, setPhotos] = useState<Photo[]>([]);
+  const [photoMsg, setPhotoMsg] = useState("");
+  const galleryRef = useRef<HTMLInputElement>(null);
+  const cameraRef = useRef<HTMLInputElement>(null);
   const ms = lang === "ms";
+  const pt = ms
+    ? { label: "Gambar kawasan", help: "Wajib: 1 hingga 5 gambar kawasan yang perlu dipotong atau dibersihkan. Ini membantu kami memberi sebut harga yang tepat.", upload: "Muat naik gambar", camera: "Ambil gambar", remove: "Buang gambar", full: "Maksimum 5 gambar.", bad: "Gambar ini tidak boleh dibaca. Cuba gambar JPG atau PNG.", required: "Sila tambah sekurang-kurangnya satu gambar kawasan.", count: "gambar dipilih" }
+    : { label: "Photos of the area", help: "Required: 1 to 5 photos of the area to be cut or cleaned. They help us give you an accurate quote.", upload: "Upload photos", camera: "Take a photo", remove: "Remove photo", full: "Maximum 5 photos.", bad: "This photo could not be read. Try a JPG or PNG.", required: "Please add at least one photo of the area.", count: "photo(s) added" };
   const ph = ms
     ? { name: "cth. Ahmad Ismail", contact: "cth. 012 345 6789", postcode: "cth. 47400 atau Petaling Jaya", size: "cth. laman depan, kira-kira 20 x 30 kaki", message: "cth. rumput sudah tinggi, ada pagar di sebelah, boleh hantar gambar" }
     : { name: "e.g. Ahmad Ismail", contact: "e.g. 012 345 6789", postcode: "e.g. 47400 or Petaling Jaya", size: "e.g. front lawn, about 20 x 30 ft", message: "e.g. grass is knee-high, fence on one side, I can send photos" };
@@ -36,6 +58,31 @@ export function QuoteForm({ lang, d }: { lang: Locale; d: Dictionary }) {
     }
   }, [id]);
 
+  async function addFiles(event: ChangeEvent<HTMLInputElement>) {
+    const files = Array.from(event.target.files ?? []);
+    event.target.value = "";
+    setPhotoMsg("");
+    const room = MAX_PHOTOS - photos.length;
+    if (files.length > room) setPhotoMsg(pt.full);
+    const added: Photo[] = [];
+    for (const file of files.slice(0, Math.max(room, 0))) {
+      try {
+        if (!file.type.startsWith("image/")) throw new Error("type");
+        added.push({ id: `${Date.now()}-${Math.random().toString(36).slice(2)}`, name: file.name.slice(0, 80) || "photo.jpg", dataUrl: await shrinkPhoto(file) });
+      } catch {
+        setPhotoMsg(pt.bad);
+      }
+    }
+    if (added.length) {
+      setPhotos((prev) => [...prev, ...added].slice(0, MAX_PHOTOS));
+      setFieldErrors((prev) => {
+        const { photos: _drop, ...rest } = prev;
+        void _drop;
+        return rest;
+      });
+    }
+  }
+
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
@@ -48,6 +95,7 @@ export function QuoteForm({ lang, d }: { lang: Locale; d: Dictionary }) {
       size: data.get("size"),
       frequency: data.get("frequency"),
       message: data.get("message"),
+      photos: photos.map(({ name, dataUrl }) => ({ name, dataUrl })),
       consent: data.get("consent") === "on",
       website: data.get("website"),
       human: { a: challenge.a, b: challenge.b, answer: Number(data.get("human")), ms: Date.now() - openedAt },
@@ -59,6 +107,7 @@ export function QuoteForm({ lang, d }: { lang: Locale; d: Dictionary }) {
     if (!/^\+?[0-9 ()-]+$/.test(String(body.contact ?? "")) || String(body.contact).replace(/\D/g, "").length < 8)
       errors.contact = q.invalid;
     if (!body.service) errors.service = q.invalid;
+    if (photos.length < 1) errors.photos = pt.required;
     if (!body.consent) errors.consent = q.invalid;
     if (body.human.answer !== challenge.a + challenge.b) errors.human = q.invalid;
     setFieldErrors(errors);
@@ -81,6 +130,8 @@ export function QuoteForm({ lang, d }: { lang: Locale; d: Dictionary }) {
         setStatus("success");
         setMessage(q.success);
         form.reset();
+        setPhotos([]);
+        setPhotoMsg("");
         setChallenge({ a: 2 + Math.floor(Math.random() * 7), b: 2 + Math.floor(Math.random() * 7) });
         setOpenedAt(Date.now());
         return;
@@ -155,6 +206,46 @@ export function QuoteForm({ lang, d }: { lang: Locale; d: Dictionary }) {
             <option key={option} value={option}>{option}</option>
           ))}
         </select>
+      </div>
+
+      <div className="md:col-span-2" role="group" aria-labelledby={`${id}-photos-label`} aria-describedby={`${id}-photos-help`}>
+        <p id={`${id}-photos-label`} className={label}>
+          {pt.label} <span aria-hidden="true">*</span>
+        </p>
+        <p id={`${id}-photos-help`} className="mt-1 text-sm text-body">{pt.help}</p>
+        <div className="mt-3 flex flex-wrap gap-3">
+          <button type="button" className="btn btn-outline" onClick={() => galleryRef.current?.click()} disabled={photos.length >= MAX_PHOTOS}>
+            {pt.upload}
+          </button>
+          <button type="button" className="btn btn-outline" onClick={() => cameraRef.current?.click()} disabled={photos.length >= MAX_PHOTOS}>
+            {pt.camera}
+          </button>
+        </div>
+        <input ref={galleryRef} type="file" accept="image/*" multiple className="sr-only" tabIndex={-1} aria-hidden="true" onChange={addFiles} />
+        <input ref={cameraRef} type="file" accept="image/*" capture="environment" className="sr-only" tabIndex={-1} aria-hidden="true" onChange={addFiles} />
+        {photos.length > 0 && (
+          <>
+            <p className="mt-3 text-sm font-semibold text-forest" role="status">{photos.length} / {MAX_PHOTOS} {pt.count}</p>
+            <ul className="mt-2 flex flex-wrap gap-3">
+              {photos.map((photo) => (
+                <li key={photo.id} className="relative size-24 overflow-hidden rounded-lg border border-border bg-sage">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={photo.dataUrl} alt="" className="size-full object-cover" />
+                  <button
+                    type="button"
+                    aria-label={`${pt.remove}: ${photo.name}`}
+                    onClick={() => setPhotos((prev) => prev.filter((x) => x.id !== photo.id))}
+                    className="absolute right-1 top-1 inline-flex size-7 items-center justify-center rounded-full bg-charcoal/80 text-sm font-bold text-white hover:bg-charcoal"
+                  >
+                    <span aria-hidden="true">×</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        {photoMsg && <p className="mt-2 text-sm text-red-700" role="alert">{photoMsg}</p>}
+        {fieldErrors.photos && <p className={err}>{pt.required}</p>}
       </div>
 
       <div className="md:col-span-2">

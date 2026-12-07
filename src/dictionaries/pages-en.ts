@@ -18,7 +18,7 @@ export const pagesEn: PageCopy = {
     },
     excluded: {
       title: "What is usually not included",
-      items: ["Felling or pruning of large trees", "Herbicide spraying, unless agreed in writing", "Heavy waste removal or skip hire", "Drain cleaning and specialist cleaning"],
+      items: ["Felling or pruning of large trees", "Herbicide spraying, unless agreed in writing", "Heavy waste removal or skip hire", "Specialist cleaning, unless agreed in writing"],
     },
     recurring: {
       title: "Recurring maintenance",
