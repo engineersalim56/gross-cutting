@@ -32,7 +32,6 @@ export function SiteFooter({ lang, d }: { lang: Locale; d: Dictionary }) {
         <path d="M120 400C90 320 90 230 130 150 160 230 160 320 120 400Z" />
         <path d="M290 400C300 320 330 250 390 200 395 280 360 350 290 400Z" />
       </svg>
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(60%_80%_at_100%_0%,rgba(47,96,74,0.55),transparent_70%)]" />
 
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-16 md:grid-cols-2 lg:grid-cols-[1.25fr_0.8fr_1.1fr_1fr]">
         <div>
