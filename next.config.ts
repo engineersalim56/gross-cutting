@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: "/", destination: "/en", permanent: true },
+      { source: "/", destination: "/ms", permanent: true },
       { source: "/:lang(en|ms)/our-work", destination: "/:lang/projects", permanent: true },
     ];
   },

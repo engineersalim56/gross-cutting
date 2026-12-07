@@ -11,7 +11,7 @@ export const site = {
   areaRegion: "Klang Valley, Selangor",
   country: "MY",
   locales: ["en", "ms"] as const,
-  defaultLocale: "en",
+  defaultLocale: "ms",
 } as const;
 
 // Language-region tags: the site targets Malaysia only.

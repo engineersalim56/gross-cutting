@@ -42,7 +42,7 @@ export function pageMetadata(lang: Locale, path: string, fallbackTitle: string, 
     description,
     alternates: {
       canonical: `/${lang}${path}`,
-      languages: { "en-MY": `/en${path}`, "ms-MY": `/ms${path}`, "x-default": `/en${path}` },
+      languages: { "en-MY": `/en${path}`, "ms-MY": `/ms${path}`, "x-default": `/ms${path}` },
     },
     openGraph: {
       title,
