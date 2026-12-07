@@ -82,7 +82,7 @@ export const en: Dictionary = {
       { q: "How often should grass be cut?", a: "In the Malaysian climate, grass often needs cutting every two to four weeks, faster in the rainy season. We can suggest a schedule once we see your lawn." },
       { q: "Is grass collection included?", a: "Grass collection depends on the job. We confirm whether it is included in your quotation before you approve." },
       { q: "Do you handle overgrown lawns?", a: "Yes. Overgrown grass clearing is a separate service from regular cutting, and we quote it based on what we see on site." },
-      { q: "Which areas do you serve?", a: "We serve the Klang Valley areas listed on this page. Message us if your location is not listed." },
+      { q: "Which areas do you serve?", a: "We serve Petaling Jaya, Shah Alam, Puchong and Subang Jaya in the Klang Valley. Message us if your location is not listed and we will tell you whether we can help." },
       { q: "Can I book regular visits?", a: "Yes. Recurring weekly, fortnightly or monthly visits are available. We agree the frequency and price before the first visit." },
       { q: "What happens when it rains?", a: "We reschedule visits when conditions are unsafe or the grass is too wet to cut properly. We will message you before changing a date." },
       { q: "How do I reschedule?", a: "Message us on WhatsApp or call us as early as you can, and we will find another suitable date." },

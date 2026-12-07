@@ -82,7 +82,7 @@ export const ms: Dictionary = {
       { q: "Berapa kerap rumput perlu dipotong?", a: "Dalam cuaca Malaysia, rumput selalunya perlu dipotong setiap dua hingga empat minggu, dan lebih kerap pada musim hujan. Kami boleh cadangkan jadual selepas melihat rumput anda." },
       { q: "Adakah pengumpulan rumput termasuk?", a: "Pengumpulan rumput bergantung pada kerja. Kami sahkan sama ada ia termasuk dalam sebut harga sebelum anda lulus." },
       { q: "Adakah anda membersihkan rumput yang sangat tinggi?", a: "Ya. Pembersihan rumput tinggi ialah perkhidmatan berasingan daripada potongan biasa, dan kami sebut harganya berdasarkan keadaan di tapak." },
-      { q: "Di mana kawasan servis anda?", a: "Kami memberi perkhidmatan di kawasan Klang Valley yang disenaraikan di halaman ini. Hubungi kami jika lokasi anda tidak disenaraikan." },
+      { q: "Di mana kawasan servis anda?", a: "Kami memberi perkhidmatan di Petaling Jaya, Shah Alam, Puchong dan Subang Jaya di Klang Valley. Hubungi kami jika lokasi anda tidak disenaraikan dan kami akan beritahu sama ada kami boleh membantu." },
       { q: "Bolehkah saya tempah lawatan berkala?", a: "Boleh. Lawatan mingguan, dua minggu atau bulanan boleh diaturkan. Kekerapan dan harga dipersetujui sebelum lawatan pertama." },
       { q: "Apa yang berlaku jika hujan?", a: "Kami menjadualkan semula lawatan apabila keadaan tidak selamat atau rumput terlalu basah untuk dipotong dengan baik. Kami akan hubungi anda sebelum menukar tarikh." },
       { q: "Bagaimana untuk menjadualkan semula?", a: "Hubungi kami melalui WhatsApp atau telefon secepat mungkin, dan kami akan cari tarikh lain yang sesuai." },

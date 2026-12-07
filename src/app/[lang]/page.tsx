@@ -55,7 +55,10 @@ export default async function HomePage({ params }: Props) {
     "@type": "LocalBusiness",
     "@id": `${site.url}/#business`,
     name: site.name,
+    description: d.meta.description,
     url: `${site.url}/${lang}`,
+    image: `${site.url}/images/team/equipment-wide.jpg`,
+    address: { "@type": "PostalAddress", addressRegion: "Selangor", addressCountry: site.country },
     ...(site.phone ? { telephone: site.phone } : {}),
     ...(site.email ? { email: site.email } : {}),
     areaServed: [
@@ -72,6 +75,17 @@ export default async function HomePage({ params }: Props) {
   return (
     <>
       <JsonLd data={localBusiness} />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "@id": `${site.url}/#website`,
+          url: `${site.url}/${lang}`,
+          name: site.name,
+          inLanguage: lang,
+          publisher: { "@id": `${site.url}/#business` },
+        }}
+      />
 
       <HeroCarousel
         slides={slides}
@@ -171,7 +185,7 @@ export default async function HomePage({ params }: Props) {
               key={item.name}
               href={`/${lang}/services`}
               image={serviceImages[i % serviceImages.length]}
-              alt={projects.find((x) => x.image === serviceImages[i % serviceImages.length])?.body[lang] ?? item.name}
+              alt={`${item.name}: ${projects.find((x) => x.image === serviceImages[i % serviceImages.length])?.body[lang] ?? ""}`.replace(/: $/, "")}
               title={item.name}
               body={item.body}
               cta={ms ? "Lihat butiran" : "See details"}

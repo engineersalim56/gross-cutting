@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { isLocale, site } from "@/config/site";
 import { getDictionary } from "@/dictionaries";
 import { pageMetadata, breadcrumbLd } from "@/lib/seo";
+import { projects } from "@/config/projects";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { EquipmentSection } from "@/components/EquipmentSection";
@@ -34,13 +35,27 @@ export default async function ServicesPage({ params }: Props) {
         { name: d.breadcrumbHome, url: `${site.url}/${lang}` },
         { name: d.nav.services, url: `${site.url}/${lang}/services` },
       ])} />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": d.services.items.map((item) => ({
+            "@type": "Service",
+            name: item.name,
+            description: item.body,
+            serviceType: item.name,
+            provider: { "@id": `${site.url}/#business` },
+            areaServed: [...site.areas.map((area) => ({ "@type": "City", name: area })), { "@type": "AdministrativeArea", name: site.areaRegion }],
+            inLanguage: lang,
+          })),
+        }}
+      />
       <PageHeader lang={lang} title={d.servicesPage.title} intro={d.servicesPage.intro} crumb={d.nav.services} />
 
       <section className="mx-auto max-w-6xl space-y-6 px-4 py-16">
         {d.services.items.map((item, i) => (
           <article key={item.name} className="grid overflow-hidden rounded-2xl border border-border bg-white md:grid-cols-[0.8fr_1.2fr]">
             <div className="relative min-h-52 md:min-h-full">
-              <Image src={serviceImages[i % serviceImages.length]} alt={d.work.alt} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
+              <Image src={serviceImages[i % serviceImages.length]} alt={`${item.name}: ${projects.find((x) => x.image === serviceImages[i % serviceImages.length])?.body[lang] ?? ""}`.replace(/: $/, "")} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
             </div>
             <div className="p-6 md:p-8">
               <h2 className="text-2xl font-semibold text-forest">{item.name}</h2>
