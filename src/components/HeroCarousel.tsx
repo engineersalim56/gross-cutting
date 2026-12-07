@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
-export type HeroSlide = { src: string; alt: string; caption: string; illustrative?: boolean };
+export type HeroSlide = { src: string; alt: string; caption: string; illustrative?: boolean; position?: string };
 
 // Full-bleed image carousel with the page copy layered on top.
 // Autoplay pauses on hover/focus and is off for reduced-motion users.
@@ -70,6 +70,7 @@ export function HeroCarousel({
               priority={i === 0}
               quality={85}
               sizes="100vw"
+              style={s.position ? { objectPosition: s.position } : undefined}
               className={`object-cover ${i === index && !reduced ? "hero-zoom" : ""}`}
             />
           </div>
