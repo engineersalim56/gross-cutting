@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { jobs } from "@/config/jobs";
-import { site } from "@/config/site";
+import { site, localeTag } from "@/config/site";
 
 const jobImages = jobs.flatMap((j) => [j.before.src, j.after.src]).map((src) => `${site.url}${src}`);
 
@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...(path === "/projects" ? { images: jobImages } : {}),
       priority: path === "" ? 1 : path === "/quote" ? 0.8 : 0.7,
       alternates: {
-        languages: Object.fromEntries(site.locales.map((l) => [l, `${site.url}/${l}${path}`])),
+        languages: Object.fromEntries(site.locales.map((l) => [localeTag[l], `${site.url}/${l}${path}`])),
       },
     })),
   );

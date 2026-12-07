@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { isLocale, site } from "@/config/site";
+import { isLocale, site, localeTag } from "@/config/site";
 import { getDictionary } from "@/dictionaries";
 import { pageMetadata, breadcrumbLd } from "@/lib/seo";
 import { projects } from "@/config/projects";
@@ -45,7 +45,7 @@ export default async function ServicesPage({ params }: Props) {
             serviceType: item.name,
             provider: { "@id": `${site.url}/#business` },
             areaServed: [...site.areas.map((area) => ({ "@type": "City", name: area })), { "@type": "AdministrativeArea", name: site.areaRegion }],
-            inLanguage: lang,
+            inLanguage: localeTag[lang],
           })),
         }}
       />

@@ -14,6 +14,9 @@ export const site = {
   defaultLocale: "en",
 } as const;
 
+// Language-region tags: the site targets Malaysia only.
+export const localeTag = { en: "en-MY", ms: "ms-MY" } as const;
+
 export type Locale = (typeof site.locales)[number];
 
 export function isLocale(value: string): value is Locale {

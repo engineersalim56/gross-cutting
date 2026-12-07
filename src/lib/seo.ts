@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { site, type Locale } from "@/config/site";
+import { site, localeTag, type Locale } from "@/config/site";
 
 // Hand-written search titles (about 60 characters) and descriptions (about 150 to 160).
 // They replace the shorter on-page headings in <title> and meta description only.
@@ -42,7 +42,7 @@ export function pageMetadata(lang: Locale, path: string, fallbackTitle: string, 
     description,
     alternates: {
       canonical: `/${lang}${path}`,
-      languages: { en: `/en${path}`, ms: `/ms${path}`, "x-default": `/en${path}` },
+      languages: { "en-MY": `/en${path}`, "ms-MY": `/ms${path}`, "x-default": `/en${path}` },
     },
     openGraph: {
       title,

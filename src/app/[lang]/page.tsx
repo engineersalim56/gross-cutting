@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { site, isLocale } from "@/config/site";
+import { site, isLocale, localeTag } from "@/config/site";
 import { getDictionary } from "@/dictionaries";
 import { pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
@@ -82,7 +82,7 @@ export default async function HomePage({ params }: Props) {
           "@id": `${site.url}/#website`,
           url: `${site.url}/${lang}`,
           name: site.name,
-          inLanguage: lang,
+          inLanguage: localeTag[lang],
           publisher: { "@id": `${site.url}/#business` },
         }}
       />

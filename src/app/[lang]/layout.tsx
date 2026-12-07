@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/bricolage-grotesque";
 import "../globals.css";
-import { site, isLocale } from "@/config/site";
+import { site, isLocale, localeTag } from "@/config/site";
 import { getDictionary } from "@/dictionaries";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -24,7 +24,7 @@ export default async function LocaleLayout({
   const d = getDictionary(lang);
 
   return (
-    <html lang={lang} className="h-full antialiased">
+    <html lang={localeTag[lang]} className="h-full antialiased">
       <body className="flex min-h-full flex-col">
         <a
           href="#main"
