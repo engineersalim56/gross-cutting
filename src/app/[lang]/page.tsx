@@ -131,15 +131,15 @@ export default async function HomePage({ params }: Props) {
             </Link>
           </div>
         </div>
-        <div className="relative pb-16 lg:pb-12">
-          <div className="relative aspect-[4/3] lg:min-h-[22rem] overflow-hidden lg:aspect-[5/4] rounded-2xl border border-border shadow-xl">
+        <figure className="overflow-hidden rounded-2xl border border-border bg-white shadow-xl">
+          <div className="relative aspect-[4/3] lg:aspect-[5/4]">
             <Image src="/images/work/work-10.jpg" alt={d.work.alt} fill sizes="(min-width: 1024px) 700px, 100vw" className="object-cover" />
           </div>
-          <div className="absolute bottom-0 right-0 w-[70%] rounded-xl border border-border bg-white p-4 shadow-lg">
+          <figcaption className="border-t border-border p-4">
             <p className="text-sm font-semibold text-forest-deep">{ms ? "Kerja sebenar" : "Real jobs"}</p>
             <p className="mt-1 text-sm text-body">{d.work.body}</p>
-          </div>
-        </div>
+          </figcaption>
+        </figure>
       </section>
 
       <section className="relative isolate overflow-hidden bg-charcoal text-white">
