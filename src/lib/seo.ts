@@ -30,6 +30,8 @@ const seoText: Record<Locale, Record<string, { title: string; description: strin
   },
 };
 
+const shareImageAlt = "Hedge trimmer and push mower on a neatly cut home lawn, Malaysia Grass Cutting & Cleaning in Klang Valley";
+
 // Per-page metadata with canonical and hreflang alternates for both locales.
 export function pageMetadata(lang: Locale, path: string, fallbackTitle: string, fallbackDescription: string): Metadata {
   const title = seoText[lang][path]?.title ?? fallbackTitle;
@@ -49,7 +51,9 @@ export function pageMetadata(lang: Locale, path: string, fallbackTitle: string, 
       siteName: site.name,
       locale: lang === "ms" ? "ms_MY" : "en_MY",
       type: "website",
+      images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630, alt: shareImageAlt }],
     },
+    twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image.jpg"] },
   };
 }
 
