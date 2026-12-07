@@ -58,23 +58,23 @@ export default async function HomePage({ params }: Props) {
 
       <ScrollHero className="relative isolate overflow-hidden bg-forest text-white">
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(60%_70%_at_85%_30%,rgba(160,196,110,0.28),transparent_70%),radial-gradient(50%_60%_at_0%_100%,rgba(47,96,74,0.9),transparent_70%)]" />
-        <div aria-hidden="true" data-speed="0.1" className="absolute -right-24 top-10 -z-10 size-[34rem] rounded-full border border-lime/20" />
+        <div aria-hidden="true" data-speed="0.1" className="drift absolute -right-24 top-10 -z-10 size-[34rem] rounded-full border border-lime/20" />
         <div aria-hidden="true" data-speed="0.18" className="absolute -right-4 top-32 -z-10 size-[22rem] rounded-full border border-lime/30" />
-        <div className="grain relative mx-auto grid min-h-[92svh] max-w-6xl items-center gap-12 px-4 py-20 lg:grid-cols-[1.05fr_0.95fr] lg:py-28">
+        <div className="grain relative mx-auto grid min-h-[80svh] max-w-6xl items-center gap-12 px-4 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
           <div className="hero-copy relative z-10">
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-semibold text-lime">
+            <p className="fade-up s1 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-semibold text-lime">
               <span aria-hidden="true" className="size-1.5 rounded-full bg-lime" />
               {d.hero.eyebrow}
             </p>
-            <h1 className="mt-6 text-[clamp(2.6rem,1.2rem+5vw,5.4rem)] font-extrabold leading-[0.98] tracking-[-0.03em] text-balance">{d.hero.title}</h1>
-            <p className="mt-6 max-w-lg text-lg text-white/85">{d.hero.body}</p>
-            <div className="mt-9 flex flex-wrap gap-3">
+            <h1 className="fade-up s2 mt-5 text-[clamp(2rem,1.3rem+2.4vw,3.4rem)] font-bold leading-[1.1] tracking-[-0.02em] text-balance">{d.hero.title}</h1>
+            <p className="fade-up s3 mt-5 max-w-lg text-base text-white/85 md:text-lg">{d.hero.body}</p>
+            <div className="fade-up s4 mt-8 flex flex-wrap gap-3">
               <Link href={`/${lang}/quote`} className="btn btn-primary">
                 {d.hero.primary}
               </Link>
               <WhatsAppButton label={d.hero.secondary} message={d.whatsappMessage} light />
             </div>
-            <ul className="mt-10 grid gap-2 text-sm text-white/90 sm:grid-cols-3">
+            <ul className="fade-up s5 mt-8 grid gap-2 text-sm text-white/90 sm:grid-cols-3">
               {d.hero.points.map((point) => (
                 <li key={point} className="flex items-center gap-2">
                   <span aria-hidden="true" className="size-2 rounded-full bg-lime" />
