@@ -171,7 +171,7 @@ export default async function HomePage({ params }: Props) {
               key={item.name}
               href={`/${lang}/services`}
               image={serviceImages[i % serviceImages.length]}
-              alt={d.work.alt}
+              alt={projects.find((x) => x.image === serviceImages[i % serviceImages.length])?.body[lang] ?? item.name}
               title={item.name}
               body={item.body}
               cta={ms ? "Lihat butiran" : "See details"}
@@ -244,7 +244,7 @@ export default async function HomePage({ params }: Props) {
                 key={p.image}
                 href={`/${lang}/projects`}
                 image={p.image}
-                alt={p.title[lang]}
+                alt={p.body[lang]}
                 title={p.title[lang]}
                 body={p.body[lang]}
                 cta={ms ? "Lihat projek" : "View projects"}
