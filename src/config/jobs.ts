@@ -30,7 +30,7 @@ export const jobs: Job[] = [
       },
     },
     after: {
-      src: `${dir}backyard-after-grass-cutting-and-clearing-malaysia.webp`,
+      src: `${dir}backyard-after-grass-cutting-and-clearing-malaysia-tidy.webp`,
       alt: {
         en: "Same backyard after grass cutting, with the weeds cut back and the water meter and drain edge visible",
         ms: "Halaman belakang yang sama selepas potong rumput, semak dipotong dan meter air serta tepi longkang kelihatan",
@@ -52,7 +52,7 @@ export const jobs: Job[] = [
       },
     },
     after: {
-      src: `${dir}side-yard-driveway-after-grass-clearing-malaysia.webp`,
+      src: `${dir}side-yard-driveway-after-grass-clearing-malaysia-tidy.webp`,
       alt: {
         en: "Same side yard after grass clearing, with the weeds cut short beside the concrete driveway",
         ms: "Sisi halaman yang sama selepas dibersihkan, rumput liar dipotong rendah di tepi laluan simen",
@@ -74,7 +74,7 @@ export const jobs: Job[] = [
       },
     },
     after: {
-      src: `${dir}roadside-lawn-after-grass-cutting-malaysia.webp`,
+      src: `${dir}roadside-lawn-after-grass-cutting-malaysia-tidy.webp`,
       alt: {
         en: "Same roadside lawn after grass cutting, with the grass cut short and the road edge visible",
         ms: "Halaman tepi jalan yang sama selepas potong rumput, rumput dipotong rendah dan tepi jalan kelihatan",
