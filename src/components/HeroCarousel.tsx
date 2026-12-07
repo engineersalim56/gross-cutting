@@ -22,6 +22,7 @@ export function HeroCarousel({
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
   const root = useRef<HTMLElement>(null);
+  const touch = useRef<{ x: number; y: number } | null>(null);
   const count = slides.length;
 
   const go = useCallback((n: number) => setIndex(((n % count) + count) % count), [count]);
@@ -47,9 +48,25 @@ export function HeroCarousel({
       ref={root}
       aria-roledescription="carousel"
       aria-label={labels.region}
-      className={`relative isolate overflow-hidden bg-charcoal text-white ${className}`}
+      className={`relative isolate overflow-hidden bg-charcoal text-white [touch-action:pan-y] ${className}`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
+      onTouchStart={(e) => {
+        const t = e.touches[0];
+        touch.current = { x: t.clientX, y: t.clientY };
+        setPaused(true);
+      }}
+      onTouchEnd={(e) => {
+        const start = touch.current;
+        touch.current = null;
+        setPaused(false);
+        if (!start) return;
+        const t = e.changedTouches[0];
+        const dx = t.clientX - start.x;
+        const dy = t.clientY - start.y;
+        // Horizontal swipe only; vertical scrolling stays untouched.
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(index + (dx < 0 ? 1 : -1));
+      }}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
