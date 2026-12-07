@@ -35,7 +35,7 @@ export default async function FaqPage({ params }: Props) {
     <>
       <JsonLd data={faqLd} />
       <PageHeader lang={lang} title={d.faqPage.title} intro={d.faqPage.intro} crumb={d.navExtra.faq} />
-      <section className="mx-auto max-w-4xl px-4 py-14">
+      <section className="mx-auto max-w-6xl px-4 py-16">
         <div className="divide-y divide-border border-y border-border">
           {d.faq.items.map((item) => (
             <details key={item.q} className="group py-4">

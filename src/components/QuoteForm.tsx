@@ -12,6 +12,18 @@ export function QuoteForm({ lang, d }: { lang: Locale; d: Dictionary }) {
   const [status, setStatus] = useState<Status>("idle");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [message, setMessage] = useState("");
+  const [challenge, setChallenge] = useState({ a: 0, b: 0 });
+  const [openedAt, setOpenedAt] = useState(0);
+  const ms = lang === "ms";
+  const ph = ms
+    ? { name: "cth. Ahmad Ismail", contact: "cth. 012 345 6789", postcode: "cth. 47400 atau Petaling Jaya", size: "cth. laman depan, kira-kira 20 x 30 kaki", message: "cth. rumput sudah tinggi, ada pagar di sebelah, boleh hantar gambar" }
+    : { name: "e.g. Ahmad Ismail", contact: "e.g. 012 345 6789", postcode: "e.g. 47400 or Petaling Jaya", size: "e.g. front lawn, about 20 x 30 ft", message: "e.g. grass is knee-high, fence on one side, I can send photos" };
+
+  // Simple human check: a small sum, plus a minimum fill-in time. Needs no outside service.
+  useEffect(() => {
+    setChallenge({ a: 2 + Math.floor(Math.random() * 7), b: 2 + Math.floor(Math.random() * 7) });
+    setOpenedAt(Date.now());
+  }, []);
 
   // Pre-fill the message with a plan built on the Plans page, if there is one.
   useEffect(() => {
@@ -38,6 +50,7 @@ export function QuoteForm({ lang, d }: { lang: Locale; d: Dictionary }) {
       message: data.get("message"),
       consent: data.get("consent") === "on",
       website: data.get("website"),
+      human: { a: challenge.a, b: challenge.b, answer: Number(data.get("human")), ms: Date.now() - openedAt },
       locale: lang,
     };
 
@@ -47,6 +60,7 @@ export function QuoteForm({ lang, d }: { lang: Locale; d: Dictionary }) {
       errors.contact = q.invalid;
     if (!body.service) errors.service = q.invalid;
     if (!body.consent) errors.consent = q.invalid;
+    if (body.human.answer !== challenge.a + challenge.b) errors.human = q.invalid;
     setFieldErrors(errors);
     if (Object.keys(errors).length > 0) {
       setStatus("error");
@@ -67,6 +81,8 @@ export function QuoteForm({ lang, d }: { lang: Locale; d: Dictionary }) {
         setStatus("success");
         setMessage(q.success);
         form.reset();
+        setChallenge({ a: 2 + Math.floor(Math.random() * 7), b: 2 + Math.floor(Math.random() * 7) });
+        setOpenedAt(Date.now());
         return;
       }
       if (res.status === 422 && json.fields) {
@@ -95,7 +111,7 @@ export function QuoteForm({ lang, d }: { lang: Locale; d: Dictionary }) {
         <label htmlFor={`${id}-name`} className={label}>
           {q.name} <span aria-hidden="true">*</span>
         </label>
-        <input id={`${id}-name`} name="name" autoComplete="name" required className={field} aria-invalid={!!fieldErrors.name} aria-describedby={fieldErrors.name ? `${id}-name-err` : undefined} />
+        <input id={`${id}-name`} name="name" autoComplete="name" placeholder={ph.name} required className={field} aria-invalid={!!fieldErrors.name} aria-describedby={fieldErrors.name ? `${id}-name-err` : undefined} />
         {fieldErrors.name && <p id={`${id}-name-err`} className={err}>{fieldErrors.name}</p>}
       </div>
 
@@ -103,14 +119,14 @@ export function QuoteForm({ lang, d }: { lang: Locale; d: Dictionary }) {
         <label htmlFor={`${id}-contact`} className={label}>
           {q.contact} <span aria-hidden="true">*</span>
         </label>
-        <input id={`${id}-contact`} name="contact" type="tel" inputMode="tel" autoComplete="tel" required className={field} aria-invalid={!!fieldErrors.contact} aria-describedby={`${id}-contact-help${fieldErrors.contact ? ` ${id}-contact-err` : ""}`} />
+        <input id={`${id}-contact`} name="contact" type="tel" inputMode="tel" autoComplete="tel" placeholder={ph.contact} required className={field} aria-invalid={!!fieldErrors.contact} aria-describedby={`${id}-contact-help${fieldErrors.contact ? ` ${id}-contact-err` : ""}`} />
         <p id={`${id}-contact-help`} className="mt-1 text-sm text-body">{q.whyContact}</p>
         {fieldErrors.contact && <p id={`${id}-contact-err`} className={err}>{fieldErrors.contact}</p>}
       </div>
 
       <div>
         <label htmlFor={`${id}-postcode`} className={label}>{q.postcode}</label>
-        <input id={`${id}-postcode`} name="postcode" autoComplete="postal-code" className={field} />
+        <input id={`${id}-postcode`} name="postcode" autoComplete="postal-code" placeholder={ph.postcode} className={field} />
       </div>
 
       <div>
@@ -128,7 +144,7 @@ export function QuoteForm({ lang, d }: { lang: Locale; d: Dictionary }) {
 
       <div>
         <label htmlFor={`${id}-size`} className={label}>{q.size}</label>
-        <input id={`${id}-size`} name="size" className={field} />
+        <input id={`${id}-size`} name="size" placeholder={ph.size} className={field} />
       </div>
 
       <div>
@@ -143,13 +159,21 @@ export function QuoteForm({ lang, d }: { lang: Locale; d: Dictionary }) {
 
       <div className="md:col-span-2">
         <label htmlFor={`${id}-message`} className={label}>{q.message}</label>
-        <textarea id={`${id}-message`} name="message" rows={4} maxLength={1000} className={field} />
+        <textarea id={`${id}-message`} name="message" rows={4} maxLength={1000} placeholder={ph.message} className={field} />
       </div>
 
       {/* Honeypot: hidden from people and assistive tech, bots tend to fill it in. */}
       <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
         <label htmlFor={`${id}-website`}>{q.honeypot}</label>
         <input id={`${id}-website`} name="website" tabIndex={-1} autoComplete="off" />
+      </div>
+
+      <div className="md:col-span-2">
+        <label htmlFor={`${id}-human`} className={label}>
+          {ms ? "Bukan robot: berapakah" : "Not a robot: what is"} {challenge.a} + {challenge.b}? <span aria-hidden="true">*</span>
+        </label>
+        <input id={`${id}-human`} name="human" type="text" inputMode="numeric" autoComplete="off" placeholder={ms ? "Taip jawapan" : "Type the answer"} className={`${field} max-w-48`} aria-invalid={!!fieldErrors.human} />
+        {fieldErrors.human && <p className={err}>{ms ? "Jawapan tidak betul." : "That answer is not right."}</p>}
       </div>
 
       <div className="md:col-span-2">

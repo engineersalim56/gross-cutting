@@ -23,7 +23,7 @@ export default async function ProjectsPage({ params }: Props) {
   return (
     <>
       <PageHeader lang={lang} title={d.workPage.title} intro={d.workPage.intro} crumb={d.workPage.title} path="/projects" />
-      <section className="mx-auto max-w-6xl px-4 py-14">
+      <section className="mx-auto max-w-6xl px-4 py-16">
         <ProjectsGallery lang={lang} alt={d.work.alt} all={lang === "ms" ? "Semua" : "All"} close={lang === "ms" ? "Tutup" : "Close"} />
       </section>
       <CtaBand lang={lang} d={d} />

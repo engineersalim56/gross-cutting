@@ -7,7 +7,7 @@ import { Reveal } from "./Reveal";
 export function CtaBand({ lang, d }: { lang: Locale; d: Dictionary }) {
   return (
     <section className="bg-forest text-white">
-      <Reveal className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 py-14 md:flex-row md:items-center md:justify-between">
+      <Reveal className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 py-16 md:flex-row md:items-center md:justify-between">
         <div>
           <h2 className="text-3xl font-bold">{d.cta.title}</h2>
           <p className="mt-2 max-w-xl text-white/90">{d.cta.body}</p>

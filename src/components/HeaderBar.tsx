@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { LogoMark } from "./LogoMark";
 
 type Item = { href: string; label: string };
 
@@ -38,11 +39,7 @@ export function HeaderBar({
     <header className="sticky top-3 z-40 mx-3 mt-3 rounded-2xl border border-white/10 bg-forest text-white shadow-[0_14px_40px_-12px_rgba(23,77,60,0.65)] md:mx-auto md:max-w-6xl">
       <div className="flex items-center justify-between gap-3 px-4 py-2.5">
         <Link href={`/${lang}`} aria-label={name} className="flex items-center gap-3">
-          <span aria-hidden="true" className="flex size-10 items-center justify-center rounded-xl bg-lime text-forest">
-            <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M12 21V9M12 13c-3 0-5-2-5-5 3 0 5 2 5 5ZM12 11c0-3 2-5 5-5 0 3-2 5-5 5ZM6 21h12" />
-            </svg>
-          </span>
+          <LogoMark className="size-11" />
           <span>
             <span className="block text-base font-bold leading-tight">Malaysia Grass</span>
             <span className="block text-xs font-medium text-white/70">Cutting &amp; Cleaning</span>

@@ -78,7 +78,7 @@ export default async function PlansPage({ params }: Props) {
       </section>
 
       <section className="border-t border-border bg-cream">
-        <div className="mx-auto max-w-6xl px-4 py-14">
+        <div className="mx-auto max-w-6xl px-4 py-16">
           <h2 className="text-2xl font-bold text-forest">{p.notesTitle}</h2>
           <ul className="mt-5 grid gap-3 md:grid-cols-2">
             {p.notes.map((n) => (

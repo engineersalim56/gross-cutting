@@ -23,7 +23,7 @@ export default async function QuotePage({ params }: Props) {
   return (
     <>
       <PageHeader lang={lang} title={d.quotePage.title} intro={d.quotePage.intro} crumb={d.nav.quote} path="/quote" />
-      <section className="mx-auto max-w-4xl px-4 py-14">
+      <section className="mx-auto max-w-6xl px-4 py-16">
         <p className="mb-6 text-body">{d.quote.body}</p>
         <QuoteForm lang={lang} d={d} />
         <div className="mt-6">

@@ -68,7 +68,7 @@ export default async function AboutPage({ params }: Props) {
       </section>
 
       <section className="border-t border-border bg-cream">
-        <div className="mx-auto max-w-6xl px-4 py-14">
+        <div className="mx-auto max-w-6xl px-4 py-16">
           <h2 className="text-2xl font-bold text-forest">{a.forTitle}</h2>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
             {a.forItems.map((f) => (

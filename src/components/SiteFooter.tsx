@@ -17,7 +17,7 @@ export function SiteFooter({ lang, d }: { lang: Locale; d: Dictionary }) {
   ];
   return (
     <footer id="contact" className="bg-forest text-white">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-3">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 md:grid-cols-3">
         <div>
           <p className="text-lg font-bold">{site.name}</p>
           <p className="mt-2 text-sm text-white/85">{d.footer.tagline}</p>

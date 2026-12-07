@@ -10,6 +10,7 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { CtaBand } from "@/components/CtaBand";
 import { ScrollHero } from "@/components/ScrollHero";
 import { ImageCard } from "@/components/ImageCard";
+import { EquipmentSection } from "@/components/EquipmentSection";
 import { Tilt3D } from "@/components/Tilt3D";
 import { Reveal } from "@/components/Reveal";
 
@@ -192,6 +193,8 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
+      <EquipmentSection lang={lang} />
+
       <section className="bg-forest text-white">
         <div className="mx-auto max-w-6xl px-4 py-16">
           <h2 className="text-3xl font-bold">{d.recurring.title}</h2>
@@ -259,7 +262,7 @@ export default async function HomePage({ params }: Props) {
       </section>
 
       <section className="bg-white">
-        <div className="mx-auto max-w-4xl px-4 py-16">
+        <div className="mx-auto max-w-6xl px-4 py-16">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <h2 className="text-3xl font-bold text-forest">{d.faq.title}</h2>
             <Link href={`/${lang}/faq`} className="font-semibold text-forest-deep underline-offset-4 hover:underline">

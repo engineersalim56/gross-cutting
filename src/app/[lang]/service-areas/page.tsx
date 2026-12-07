@@ -22,7 +22,7 @@ export default async function ServiceAreasPage({ params }: Props) {
   return (
     <>
       <PageHeader lang={lang} title={d.areasPage.title} intro={d.areasPage.intro} crumb={d.areasPage.title} path="/service-areas" />
-      <section className="mx-auto max-w-6xl px-4 py-14">
+      <section className="mx-auto max-w-6xl px-4 py-16">
         <h2 className="text-2xl font-bold text-forest">{d.areas.body}</h2>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 md:grid-cols-3">
           {site.areas.map((area) => (

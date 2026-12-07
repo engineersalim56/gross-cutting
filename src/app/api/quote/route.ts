@@ -32,6 +32,13 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   }
 
+  // Human check: answer must match the sum sent, and the form must have been open for a few seconds.
+  const human = (body.human ?? {}) as { a?: unknown; b?: unknown; answer?: unknown; ms?: unknown };
+  const sumOk = Number.isFinite(Number(human.a)) && Number.isFinite(Number(human.b)) && Number(human.a) + Number(human.b) === Number(human.answer);
+  if (!sumOk || Number(human.ms) < 3000) {
+    return NextResponse.json({ ok: false, error: "human_check", fields: { human: "invalid" } }, { status: 422 });
+  }
+
   const ip = (request.headers.get("x-forwarded-for") ?? "unknown").split(",")[0].trim();
   if (rateLimited(ip)) {
     return NextResponse.json({ ok: false, error: "rate_limited" }, { status: 429 });

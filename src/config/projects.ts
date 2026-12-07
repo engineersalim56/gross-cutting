@@ -19,10 +19,8 @@ export const projects: Project[] = [
   { image: img(4), kind: "roadside" },
   { image: img(7), kind: "field" },
   { image: img(8), kind: "hedge" },
-  { image: img(3), kind: "hedge" },
   { image: img(5), kind: "roadside" },
   { image: img(6), kind: "roadside" },
-  { image: img(2), kind: "hedge" },
 ];
 
 export const kindLabels = {
