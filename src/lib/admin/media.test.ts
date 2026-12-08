@@ -6,7 +6,7 @@ import { join } from "node:path";
 import sharp from "sharp";
 import { openDb } from "./db.ts";
 import { uploadsDir } from "./paths.ts";
-import { sniffMedia, processImage, storeMedia, deleteMedia, resolveUploadPath, UploadError } from "./media.ts";
+import { sniffMedia, processImage, storeMedia, deleteMedia, resolveUploadPath, UploadError, listMedia, updateMediaAlt, setPoster } from "./media.ts";
 
 function fresh() {
   const dir = mkdtempSync(join(tmpdir(), "gcc-m-"));
@@ -101,4 +101,37 @@ test("resolveUploadPath only accepts a single generated file name", () => {
   assert.equal(resolveUploadPath(["0123456789abcdef.svg"]), null);
   assert.equal(resolveUploadPath(["0123456789abcdef.webp", "x"]), null);
   assert.equal(resolveUploadPath(["0123456789abcdef.webp"]), join(uploadsDir(), "0123456789abcdef.webp"));
+});
+
+test("listMedia returns camelCase rows, newest first", async () => {
+  const db = fresh();
+  const a = await storeMedia(db, { bytes: await raw("jpeg"), altEn: "A", altMs: "AM" });
+  const b = await storeMedia(db, { bytes: mp4() });
+  const rows = listMedia(db);
+  assert.deepEqual(rows.map((r) => r.id), [b.id, a.id]);
+  assert.equal(rows[1].altEn, "A");
+  assert.equal(rows[1].altMs, "AM");
+  assert.equal(rows[1].kind, "image");
+  assert.equal(rows[0].posterId, null);
+  assert.equal(typeof rows[1].bytes, "number");
+});
+test("updateMediaAlt changes both alt texts and trims to 200 characters", async () => {
+  const db = fresh();
+  const a = await storeMedia(db, { bytes: await raw("jpeg") });
+  updateMediaAlt(db, a.id, "  New EN ", "x".repeat(300));
+  const row = listMedia(db)[0];
+  assert.equal(row.altEn, "New EN");
+  assert.equal(row.altMs.length, 200);
+});
+test("setPoster accepts an image for a video, rejects other combinations", async () => {
+  const db = fresh();
+  const img = await storeMedia(db, { bytes: await raw("jpeg") });
+  const img2 = await storeMedia(db, { bytes: await raw("png") });
+  const vid = await storeMedia(db, { bytes: mp4() });
+  assert.equal(setPoster(db, vid.id, img.id), true);
+  assert.equal(listMedia(db).find((r) => r.id === vid.id)?.posterId, img.id);
+  assert.equal(setPoster(db, vid.id, vid.id), false);
+  assert.equal(setPoster(db, img2.id, img.id), false);
+  assert.equal(setPoster(db, vid.id, null), true);
+  assert.equal(listMedia(db).find((r) => r.id === vid.id)?.posterId, null);
 });

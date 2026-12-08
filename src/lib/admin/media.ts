@@ -122,3 +122,41 @@ export function mimeFor(file: string): string {
   if (file.endsWith(".webm")) return "video/webm";
   return "application/octet-stream";
 }
+
+export type MediaRow = {
+  id: string;
+  kind: "image" | "video";
+  file: string;
+  width: number | null;
+  height: number | null;
+  bytes: number;
+  altEn: string;
+  altMs: string;
+  posterId: string | null;
+  createdAt: number;
+};
+
+export function listMedia(db: DatabaseSync): MediaRow[] {
+  return db
+    .prepare(
+      "SELECT id, kind, file, width, height, bytes, alt_en AS altEn, alt_ms AS altMs, poster_id AS posterId, created_at AS createdAt FROM media ORDER BY created_at DESC, rowid DESC",
+    )
+    .all()
+    .map((r) => ({ ...r })) as MediaRow[];
+}
+
+export function updateMediaAlt(db: DatabaseSync, id: string, altEn: string, altMs: string): void {
+  db.prepare("UPDATE media SET alt_en = ?, alt_ms = ? WHERE id = ?").run(altEn.trim().slice(0, 200), altMs.trim().slice(0, 200), id);
+}
+
+/** Give a video a poster image (or clear it with null). False when the ids do not fit. */
+export function setPoster(db: DatabaseSync, videoId: string, posterId: string | null): boolean {
+  const video = db.prepare("SELECT kind FROM media WHERE id = ?").get(videoId) as { kind: string } | undefined;
+  if (!video || video.kind !== "video") return false;
+  if (posterId !== null) {
+    const poster = db.prepare("SELECT kind FROM media WHERE id = ?").get(posterId) as { kind: string } | undefined;
+    if (!poster || poster.kind !== "image") return false;
+  }
+  db.prepare("UPDATE media SET poster_id = ? WHERE id = ?").run(posterId, videoId);
+  return true;
+}
