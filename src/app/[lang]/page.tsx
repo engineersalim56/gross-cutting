@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { site, isLocale, localeTag } from "@/config/site";
 import { getDictionary } from "@/dictionaries";
 import { pageMetadata, localBusinessLd } from "@/lib/seo";
@@ -13,6 +14,8 @@ import { FaqSection } from "@/components/FaqSection";
 import { team } from "@/config/team";
 import { projects } from "@/config/projects";
 import { BeforeAfterGrid } from "@/components/BeforeAfter";
+import { LiveBeforeAfter } from "@/components/LiveBeforeAfter";
+import { jobs as seedJobs } from "@/config/jobs";
 import { ImageCard } from "@/components/ImageCard";
 import { EquipmentSection } from "@/components/EquipmentSection";
 import { Reveal } from "@/components/Reveal";
@@ -215,7 +218,9 @@ export default async function HomePage({ params }: Props) {
           </Link>
         </div>
         <div className="mt-8">
-          <BeforeAfterGrid lang={lang} />
+          <Suspense fallback={<BeforeAfterGrid lang={lang} jobs={seedJobs} />}>
+            <LiveBeforeAfter lang={lang} />
+          </Suspense>
         </div>
       </section>
 

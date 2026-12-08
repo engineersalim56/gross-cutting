@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { JOB_PHOTO_SIZE, jobs, type JobPhoto } from "@/config/jobs";
+import { JOB_PHOTO_SIZE, type Job, type JobPhoto } from "@/config/jobs";
 import type { Locale } from "@/config/site";
 
 // Three real before-and-after jobs. Server component, no client JavaScript.
@@ -11,8 +11,8 @@ function Photo({ photo, lang, label, tone }: { photo: JobPhoto; lang: Locale; la
       <Image
         src={photo.src}
         alt={photo.alt[lang]}
-        width={JOB_PHOTO_SIZE}
-        height={JOB_PHOTO_SIZE}
+        width={photo.width ?? JOB_PHOTO_SIZE}
+        height={photo.height ?? JOB_PHOTO_SIZE}
         quality={90}
         sizes="(min-width: 640px) 48vw, 100vw"
         className="h-full w-full object-cover"
@@ -26,7 +26,7 @@ function Photo({ photo, lang, label, tone }: { photo: JobPhoto; lang: Locale; la
   );
 }
 
-export function BeforeAfterGrid({ lang }: { lang: Locale }) {
+export function BeforeAfterGrid({ lang, jobs }: { lang: Locale; jobs: Job[] }) {
   const ms = lang === "ms";
   return (
     <ul className="grid gap-8">
