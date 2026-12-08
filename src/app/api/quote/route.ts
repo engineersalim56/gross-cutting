@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { isLocale } from "@/config/site";
+import { getDb } from "@/lib/admin/db";
+import { markQuoteForwarded, saveQuote } from "@/lib/admin/quotes";
 
 
 // Simple per-IP limit: at most 5 submissions per 10 minutes (resets when the server restarts).
@@ -72,22 +74,36 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "invalid", fields: errors }, { status: 422 });
   }
 
-  const webhook = process.env.QUOTE_WEBHOOK_URL;
-  if (!webhook) {
-    return NextResponse.json({ ok: false, error: "unavailable" }, { status: 503 });
+  const submittedAt = new Date().toISOString();
+  const safeLocale = isLocale(locale) ? locale : "en";
+  const postcode = clean(body.postcode, 40);
+  const size = clean(body.size, 60);
+  const frequency = clean(body.frequency, 60);
+  const message = clean(body.message, 1000);
+
+  // Save first: the request is kept in the admin inbox even if the webhook is missing or down.
+  let quoteId: number;
+  try {
+    quoteId = await saveQuote(getDb(), { locale: safeLocale, name, contact, postcode, service, size, frequency, message, photos });
+  } catch (error) {
+    console.error("quote: could not save", error);
+    return NextResponse.json({ ok: false, error: "unavailable" }, { status: 500 });
   }
+
+  const webhook = process.env.QUOTE_WEBHOOK_URL;
+  if (!webhook) return NextResponse.json({ ok: true });
 
   const payload = {
     source: "website",
-    locale: isLocale(locale) ? locale : "en",
-    submittedAt: new Date().toISOString(),
+    locale: safeLocale,
+    submittedAt,
     name,
     contact,
-    postcode: clean(body.postcode, 40),
+    postcode,
     service,
-    size: clean(body.size, 60),
-    frequency: clean(body.frequency, 60),
-    message: clean(body.message, 1000),
+    size,
+    frequency,
+    message,
     photoCount: photos.length,
     photos,
     consent: true,
@@ -100,11 +116,10 @@ export async function POST(request: Request) {
       body: JSON.stringify(payload),
       signal: AbortSignal.timeout(8000),
     });
-    if (!res.ok) {
-      return NextResponse.json({ ok: false, error: "upstream" }, { status: 502 });
-    }
-  } catch {
-    return NextResponse.json({ ok: false, error: "upstream" }, { status: 502 });
+    if (res.ok) markQuoteForwarded(getDb(), quoteId);
+    else console.error("quote: webhook responded", res.status);
+  } catch (error) {
+    console.error("quote: webhook failed", error);
   }
 
   return NextResponse.json({ ok: true });
