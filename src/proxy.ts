@@ -8,10 +8,9 @@ export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   if (pathname.startsWith("/admin/login")) return NextResponse.next();
   if (request.cookies.has("admin_session")) return NextResponse.next();
-  if (pathname.startsWith("/admin/upload")) {
-    return NextResponse.json({ error: "unauthorized" }, { status: 401 });
-  }
   return NextResponse.redirect(new URL("/admin/login", request.url));
 }
 
-export const config = { matcher: ["/admin/:path*"] };
+// /admin/upload is left out on purpose: the proxy would buffer the whole upload in memory
+// (default cap 10 MB). That route checks the session itself and answers 401.
+export const config = { matcher: ["/admin", "/admin/((?!upload$).*)"] };
