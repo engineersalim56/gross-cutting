@@ -44,10 +44,11 @@ content lives in code (`src/config/jobs.ts`, `projects.ts`, dictionaries) and
 - Sessions: random 32-byte token, only its hash stored in SQLite; `HttpOnly`, `Secure`, `SameSite=Lax` cookie, 7-day expiry, logout deletes it. Login rate limit (per IP and per email) with generic error messages. CSRF: Server Actions' origin check plus SameSite; admin routes `noindex` and disallowed in robots.
 - Auth checked inside every admin page, action and route (not only a proxy/middleware).
 - Uploads: allow JPEG/PNG/WebP, MP4/WebM; content sniffed by magic bytes, not by extension or declared type; random filenames; images resized with `sharp` (max 2000 px, WebP) with EXIF stripped; photos ≤ 15 MB in, videos ≤ 50 MB (configurable). Served by a `/uploads/[...]` route handler with long cache headers and `nosniff`; path traversal blocked.
-- Public rendering: DB read through cached functions tagged `content`; admin saves call `revalidateTag`/`updateTag` so pages refresh without redeploy. Videos use `<video controls preload="none" poster>`; poster is optional, set in admin.
+- Public rendering: DB-backed parts of the public pages read SQLite per request (`connection()` inside a `<Suspense>` boundary whose fallback shows the existing hard-coded items), so admin saves show up immediately with no cache tags and no stale build-time copy. Videos use `<video controls preload="none" poster>`; poster is optional.
 - SEO: gallery items join the sitemap image entries and JSON-LD only with owner-entered fields; no fabricated dates, areas or ratings.
 - Quote inbox: `/api/quote` saves the request and photos to SQLite/`/data` first, then still forwards to `QUOTE_WEBHOOK_URL` if set; a webhook failure never loses the lead. Contact data kept only for follow-up; owner can delete a request.
 - Backups: documented copy of `/data` (Coolify volume backup/scheduled copy). Owner action.
+- Uploads go through a `POST /admin/upload` route handler (no Server Action body-size limit); it checks the session and the `Origin` header.
 - Admin UI: simple, mobile-friendly, English only, matches the site's tokens; accessible forms.
 
 ## Left to the builder
