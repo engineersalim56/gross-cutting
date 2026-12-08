@@ -113,3 +113,8 @@ export function deleteQuote(db: DatabaseSync, id: number): void {
   db.prepare("DELETE FROM quotes WHERE id = ?").run(id);
   for (const m of parseIds(r.photos)) deleteMedia(db, m);
 }
+
+/** How many quotes were saved since `sinceMs` (used as a site-wide cap so spoofed IPs cannot fill the disk). */
+export function countQuotesSince(db: DatabaseSync, sinceMs: number): number {
+  return (db.prepare("SELECT COUNT(*) AS n FROM quotes WHERE created_at >= ?").get(sinceMs) as { n: number }).n;
+}

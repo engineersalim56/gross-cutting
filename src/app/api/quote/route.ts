@@ -1,12 +1,14 @@
 import { NextResponse } from "next/server";
 import { isLocale } from "@/config/site";
 import { getDb } from "@/lib/admin/db";
-import { markQuoteForwarded, saveQuote } from "@/lib/admin/quotes";
+import { countQuotesSince, markQuoteForwarded, saveQuote } from "@/lib/admin/quotes";
 
 
 // Simple per-IP limit: at most 5 submissions per 10 minutes (resets when the server restarts).
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 5;
+// Site-wide cap on saved requests per hour: real traffic is far lower, and it stops a spoofed-IP flood filling the disk.
+const MAX_SAVED_PER_HOUR = 40;
 const hits = new Map<string, number[]>();
 
 function rateLimited(ip: string) {
@@ -80,6 +82,14 @@ export async function POST(request: Request) {
   const size = clean(body.size, 60);
   const frequency = clean(body.frequency, 60);
   const message = clean(body.message, 1000);
+
+  try {
+    if (countQuotesSince(getDb(), Date.now() - 3600_000) >= MAX_SAVED_PER_HOUR) {
+      return NextResponse.json({ ok: false, error: "rate_limited" }, { status: 429 });
+    }
+  } catch (error) {
+    console.error("quote: cap check failed", error);
+  }
 
   // Save first: the request is kept in the admin inbox even if the webhook is missing or down.
   let quoteId: number;

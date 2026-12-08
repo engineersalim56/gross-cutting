@@ -6,7 +6,7 @@ import { join } from "node:path";
 import sharp from "sharp";
 import { openDb } from "./db.ts";
 import { uploadsDir } from "./paths.ts";
-import { deleteQuote, getQuote, listQuotes, markQuoteForwarded, saveQuote, setQuoteStatus } from "./quotes.ts";
+import { countQuotesSince, deleteQuote, getQuote, listQuotes, markQuoteForwarded, saveQuote, setQuoteStatus } from "./quotes.ts";
 import { deleteMedia } from "./media.ts";
 
 function fresh() {
@@ -82,4 +82,14 @@ test("a quote photo cannot be deleted from the media library while its quote exi
   const mediaId = (db.prepare("SELECT id FROM media").get() as { id: string }).id;
   assert.deepEqual(deleteMedia(db, mediaId), { ok: false, reason: "in_use" });
   deleteQuote(db, id);
+});
+
+test("countQuotesSince counts only quotes saved after the given time", async () => {
+  const db = fresh();
+  const p = [{ name: "a.jpg", dataUrl: await jpegUrl() }];
+  await saveQuote(db, { ...base, photos: p });
+  await saveQuote(db, { ...base, photos: p });
+  db.prepare("UPDATE quotes SET created_at = ? WHERE id = 1").run(Date.now() - 2 * 3600_000);
+  assert.equal(countQuotesSince(db, Date.now() - 3600_000), 1);
+  assert.equal(countQuotesSince(db, 0), 2);
 });
