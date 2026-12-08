@@ -40,3 +40,10 @@ Status: draft options, not approved, nothing changed on the site. Items marked O
 
 ## Owners
 Facts and approval: site owner. Copy edits: code (`src/dictionaries`, `src/lib/seo.ts`). Legal wording: owner or counsel. Markdown mirrors: code, after copy is approved.
+
+## Applied 2026-12-08 (owner answers)
+- Pricing is based on the visit details and the photos or videos sent (FAQ cost answer and Services pricing text, EN and MS). The quote form still accepts photos only; videos go by WhatsApp.
+- FAQ frequency: once a week, once every two weeks or once a month (EN and MS). Matches the Plans page options.
+- Owner confirmed: no surprise visits, rain rescheduling, and the four service areas. These claims stay as written.
+- Meta fixes: removed "about a minute" (quote, EN and MS) and "under Malaysian privacy law" (privacy, EN).
+- Still open: confirm all 12 services, photo ownership, Malaysian phone and hours, Malay native review.

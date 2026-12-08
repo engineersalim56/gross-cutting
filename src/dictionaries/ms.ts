@@ -125,9 +125,9 @@ export const ms: Dictionary = {
   faq: {
     title: "Soalan lazim",
     items: [
-      { q: "Berapa kos potong rumput di Malaysia?", a: "Harga bergantung pada saiz kawasan, tahap rumput tinggi dan kekerapan lawatan yang diperlukan. Kami beri sebut harga selepas melihat hartanah anda, supaya anda tidak membayar untuk kerja yang tidak diminta." },
+      { q: "Berapa kos potong rumput di Malaysia?", a: "Harga kami berdasarkan butiran lawatan dan gambar atau video yang anda hantar: saiz kawasan, tahap rumput tinggi dan kekerapan lawatan yang diperlukan. Kami beri sebut harga selepas melihatnya, supaya anda tidak membayar untuk kerja yang tidak diminta." },
       { q: "Bolehkah saya dapat sebut harga melalui gambar?", a: "Boleh. Hantar lokasi dan beberapa gambar rumput atau kawasan luar melalui WhatsApp atau borang sebut harga. Kami mungkin masih perlu sahkan beberapa butiran sebelum sebut harga akhir." },
-      { q: "Berapa kerap rumput perlu dipotong?", a: "Dalam cuaca Malaysia, rumput selalunya perlu dipotong setiap dua hingga empat minggu, dan lebih kerap pada musim hujan. Kami boleh cadangkan jadual selepas melihat rumput anda." },
+      { q: "Berapa kerap rumput perlu dipotong?", a: "Kebanyakan pelanggan memilih sekali seminggu, sekali setiap dua minggu atau sekali sebulan, dan rumput tumbuh lebih cepat pada musim hujan. Kami boleh cadangkan yang sesuai untuk laman anda selepas melihat gambar anda." },
       { q: "Adakah pengumpulan rumput termasuk?", a: "Pengumpulan rumput bergantung pada kerja. Kami sahkan sama ada ia termasuk dalam sebut harga sebelum anda lulus." },
       { q: "Adakah anda membersihkan rumput yang sangat tinggi?", a: "Ya. Pembersihan rumput tinggi ialah perkhidmatan berasingan daripada potongan biasa, dan kami sebut harganya berdasarkan keadaan di tapak." },
       { q: "Di mana kawasan servis anda?", a: "Kami memberi perkhidmatan di Petaling Jaya, Shah Alam, Puchong dan Subang Jaya di Klang Valley. Hubungi kami jika lokasi anda tidak disenaraikan dan kami akan beritahu sama ada kami boleh membantu." },

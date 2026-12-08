@@ -125,9 +125,9 @@ export const en: Dictionary = {
   faq: {
     title: "Frequently asked questions",
     items: [
-      { q: "How much does grass cutting cost in Malaysia?", a: "Pricing depends on the size of the area, how overgrown it is, and how often you need visits. We give a quote after we see your property, so you do not pay for work you did not ask for." },
+      { q: "How much does grass cutting cost in Malaysia?", a: "Our prices are based on your visit details and the photos or videos you send us: the size of the area, how overgrown it is, and how often you need visits. We quote once we have seen them, so you do not pay for work you did not ask for." },
       { q: "Can I get a quotation from photos?", a: "Yes. Send your location and a few photos of the lawn or outdoor area by WhatsApp or the quote form. We may still confirm a few details before we give the final quote." },
-      { q: "How often should grass be cut?", a: "In the Malaysian climate, grass often needs cutting every two to four weeks, faster in the rainy season. We can suggest a schedule once we see your lawn." },
+      { q: "How often should grass be cut?", a: "Most customers choose once a week, once every two weeks or once a month, and the grass grows faster in the rainy season. We can suggest which suits your lawn once we see your photos." },
       { q: "Is grass collection included?", a: "Grass collection depends on the job. We confirm whether it is included in your quotation before you approve." },
       { q: "Do you handle overgrown lawns?", a: "Yes. Overgrown grass clearing is a separate service from regular cutting, and we quote it based on what we see on site." },
       { q: "Which areas do you serve?", a: "We serve Petaling Jaya, Shah Alam, Puchong and Subang Jaya in the Klang Valley. Message us if your location is not listed and we will tell you whether we can help." },

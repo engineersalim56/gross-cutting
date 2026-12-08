@@ -26,7 +26,7 @@ export const pagesMs: PageCopy = {
     },
     pricing: {
       title: "Cara harga ditentukan",
-      body: "Kami tidak menerbitkan harga tetap kerana setiap tapak berbeza. Hantarkan lokasi dan gambar, dan kami akan balas dengan sebut harga untuk hartanah anda.",
+      body: "Kami tidak menerbitkan harga tetap kerana setiap tapak berbeza. Hantarkan lokasi dan gambar (atau video pendek melalui WhatsApp), dan kami akan balas dengan sebut harga untuk hartanah anda.",
     },
   },
   workPage: {

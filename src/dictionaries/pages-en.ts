@@ -26,7 +26,7 @@ export const pagesEn: PageCopy = {
     },
     pricing: {
       title: "How pricing works",
-      body: "We do not publish fixed prices because every site is different. Send your location and photos and we will reply with a quotation for your property.",
+      body: "We do not publish fixed prices because every site is different. Send your location and photos (or a short video on WhatsApp) and we will reply with a quotation for your property.",
     },
   },
   workPage: {
