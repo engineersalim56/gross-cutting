@@ -35,7 +35,7 @@ export const pagesEn: PageCopy = {
   },
   areasPage: {
     title: "Service areas",
-    intro: "We currently serve these areas in the Klang Valley. If your property is outside this list, message us and we will tell you honestly whether we can help.",
+    intro: "We currently serve these areas in the Klang Valley. If your property is outside this list, message us and we will tell you whether we can help.",
   },
   faqPage: {
     title: "Frequently asked questions",

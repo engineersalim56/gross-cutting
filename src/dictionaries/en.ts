@@ -10,7 +10,7 @@ export const en: Dictionary = {
   hero: {
     eyebrow: "Klang Valley · Quote-based pricing",
     title: "Reliable Grass Cutting & Outdoor Cleaning in Klang Valley",
-    body: "Keep your lawn and outdoor areas neat without the hassle. Send us your location and a few photos, and we will reply with a quotation tailored to your property.",
+    body: "Keep your lawn and outdoor areas neat without the hassle. Send us your location and a few photos, and we will reply with a quotation for your property.",
     primary: "Get a quote",
     secondary: "WhatsApp",
     points: ["Quote after we see your site", "One-time or recurring visits", "Klang Valley service area"],
@@ -95,7 +95,7 @@ export const en: Dictionary = {
   },
   recurring: {
     title: "Recurring maintenance: one booking, a tidy property all year",
-    body: "Most grass grows back quickly in the tropics. A fixed routine means you stop arranging every visit and your property stays consistently neat.",
+    body: "Most grass grows back quickly in the tropics. A fixed routine means you stop arranging each visit and the grass never gets away from you.",
     bullets: [
       "Less time spent arranging each visit",
       "Grass kept at a consistent height",
@@ -120,7 +120,7 @@ export const en: Dictionary = {
   areas: {
     title: "Grass cutting service areas in Klang Valley",
     body: "We currently serve these areas in the Klang Valley:",
-    outside: "Outside these areas? Message us and we will tell you honestly whether we can help.",
+    outside: "Outside these areas? Message us and we will tell you whether we can help.",
   },
   faq: {
     title: "Frequently asked questions",
