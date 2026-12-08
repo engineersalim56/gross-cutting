@@ -20,6 +20,19 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Configuration
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Public site URL (canonical links, sitemap) |
+| `NEXT_PUBLIC_WHATSAPP` | WhatsApp number, digits only with country code |
+| `QUOTE_WEBHOOK_URL` | Optional: also send quote requests to this URL |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Owner login for `/admin` (password at least 12 characters) |
+| `DATA_DIR` | Where the SQLite database and uploads live (`/data` in Docker; `.data` locally) |
+| `MAX_VIDEO_MB` | Largest video upload in MB (default 50) |
+
+The admin panel is documented in [docs/admin-setup.md](docs/admin-setup.md). Run the unit tests with `npm test`.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
