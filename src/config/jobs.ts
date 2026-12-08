@@ -1,7 +1,7 @@
 // Real before-and-after photos supplied by the business. Captions and alt text
 // describe only what is visible. Add `area` once the location is confirmed.
 // Files are named for search (descriptive, hyphenated) and are 1080 x 1080.
-export type JobPhoto = { src: string; alt: { en: string; ms: string } };
+export type JobPhoto = { src: string; alt: { en: string; ms: string }; width?: number; height?: number };
 export type Job = {
   id: string;
   title: { en: string; ms: string };

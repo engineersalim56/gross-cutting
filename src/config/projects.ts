@@ -1,7 +1,12 @@
 // Real job photos supplied by the business. Descriptions say only what is visible
 // in each photo; add area or date here once confirmed.
 export type Project = {
+  /** Set for items added in the admin ("db-12"); hard-coded items use `image` as their key. */
+  id?: string;
+  /** Photo, or the cover of a video ("" when a video has no cover). */
   image: string;
+  /** Present when this item is a video added in the admin. */
+  video?: { src: string; poster?: string };
   title: { en: string; ms: string };
   body: { en: string; ms: string };
   /** Area in the Klang Valley, e.g. "Shah Alam". Optional, hidden until set. */
