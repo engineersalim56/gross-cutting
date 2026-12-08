@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale, site, localeTag } from "@/config/site";
 import { getDictionary } from "@/dictionaries";
-import { pageMetadata, breadcrumbLd } from "@/lib/seo";
+import { pageMetadata, breadcrumbLd, localBusinessLd } from "@/lib/seo";
 import { projects } from "@/config/projects";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
@@ -35,6 +35,7 @@ export default async function ServicesPage({ params }: Props) {
         { name: d.breadcrumbHome, url: `${site.url}/${lang}` },
         { name: d.nav.services, url: `${site.url}/${lang}/services` },
       ])} />
+      <JsonLd data={localBusinessLd(lang)} />
       <JsonLd
         data={{
           "@context": "https://schema.org",

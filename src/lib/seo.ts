@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { site, localeTag, type Locale } from "@/config/site";
+import { getDictionary } from "@/dictionaries";
 
 // Hand-written search titles (about 60 characters) and descriptions (about 150 to 160).
 // They replace the shorter on-page headings in <title> and meta description only.
@@ -62,5 +63,32 @@ export function breadcrumbLd(items: { name: string; url: string }[]) {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: items.map((item, i) => ({ "@type": "ListItem", position: i + 1, name: item.name, item: item.url })),
+  };
+}
+
+// One business entity for the whole site. The @id and url are the same on every page and language,
+// so search engines see a single business; only the description follows the page language.
+export function localBusinessLd(lang: Locale) {
+  const d = getDictionary(lang);
+  return {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": `${site.url}/#business`,
+    name: site.name,
+    description: d.meta.description,
+    url: `${site.url}/${site.defaultLocale}`,
+    image: `${site.url}/images/team/equipment-wide.jpg`,
+    address: { "@type": "PostalAddress", addressRegion: "Selangor", addressCountry: site.country },
+    ...(site.phone ? { telephone: site.phone } : {}),
+    ...(site.email ? { email: site.email } : {}),
+    areaServed: [
+      ...site.areas.map((area) => ({ "@type": "City", name: area })),
+      { "@type": "AdministrativeArea", name: site.areaRegion },
+    ],
+    knowsLanguage: ["en", "ms"],
+    makesOffer: d.services.items.map((item) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: item.name, description: item.body },
+    })),
   };
 }

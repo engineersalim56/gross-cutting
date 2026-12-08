@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { site, isLocale, localeTag } from "@/config/site";
 import { getDictionary } from "@/dictionaries";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, localBusinessLd } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { CtaBand } from "@/components/CtaBand";
 import { HeroCarousel, type HeroSlide } from "@/components/HeroCarousel";
@@ -49,27 +49,7 @@ export default async function HomePage({ params }: Props) {
     real("10"),
   ];
 
-  const localBusiness = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "@id": `${site.url}/#business`,
-    name: site.name,
-    description: d.meta.description,
-    url: `${site.url}/${lang}`,
-    image: `${site.url}/images/team/equipment-wide.jpg`,
-    address: { "@type": "PostalAddress", addressRegion: "Selangor", addressCountry: site.country },
-    ...(site.phone ? { telephone: site.phone } : {}),
-    ...(site.email ? { email: site.email } : {}),
-    areaServed: [
-      ...site.areas.map((area) => ({ "@type": "City", name: area })),
-      { "@type": "AdministrativeArea", name: site.areaRegion },
-    ],
-    knowsLanguage: ["en", "ms"],
-    makesOffer: d.services.items.map((item) => ({
-      "@type": "Offer",
-      itemOffered: { "@type": "Service", name: item.name, description: item.body },
-    })),
-  };
+  const localBusiness = localBusinessLd(lang);
 
   return (
     <>
