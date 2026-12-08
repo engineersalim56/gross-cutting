@@ -13,6 +13,8 @@ export function GET() {
 - Overgrown grass clearing: long grass and lalang on vacant lots, side areas and under-maintained land.
 - Recurring maintenance: scheduled weekly, fortnightly or monthly visits, agreed with the customer before the first visit.
 - Outdoor area cleaning: tidying and clearing outdoor areas after cutting.
+- Home garden and compound grass cutting, plant, hedge and shrub trimming, leaf blowing, leaf gathering.
+- Fish pond and fish farm surroundings, streets and paths in housing estates, drain and ditch edges, roadside, riverside and shop-front areas (work around the area; no work inside water).
 
 ## Service area
 Petaling Jaya, Shah Alam, Puchong and Subang Jaya (Klang Valley, Selangor). Customers outside these areas can message us to ask whether we can help.
@@ -33,10 +35,12 @@ Send your location and a few photos by WhatsApp or the quote form. We confirm th
 ## Halaman (Bahasa Malaysia)
 - [Laman utama](${u}/ms)
 - [Perkhidmatan](${u}/ms/services)
+- [Pelan: sekali atau berulang](${u}/ms/plans)
 - [Projek](${u}/ms/projects)
 - [Kawasan perkhidmatan](${u}/ms/service-areas)
 - [Soalan lazim](${u}/ms/faq)
 - [Minta sebut harga](${u}/ms/quote)
+- [Hubungi kami](${u}/ms/contact)
 
 ## Machine-readable
 - [XML sitemap](${u}/sitemap.xml)

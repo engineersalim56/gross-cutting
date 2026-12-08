@@ -12,9 +12,22 @@ const nextConfig: NextConfig = {
     qualities: [75, 80, 85, 90],
     minimumCacheTTL: 2592000,
   },
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Strict-Transport-Security", value: "max-age=31536000" },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
-      { source: "/", destination: "/ms", permanent: true },
+      { source: "/", destination: "/ms", permanent: false },
       { source: "/:lang(en|ms)/our-work", destination: "/:lang/projects", permanent: true },
     ];
   },
