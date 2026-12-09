@@ -17,7 +17,7 @@ export function EquipmentSection({ lang }: { lang: Locale }) {
       ];
   return (
     <section className="px-5 py-5 md:px-20">
-      <div className="mx-auto max-w-[120rem] rounded-3xl bg-sage p-5 ">
+      <div className="mx-auto max-w-[120rem] rounded-3xl bg-sage p-6 md:p-10">
         <h2 className="text-3xl font-bold text-forest">{ms ? "Peralatan untuk setiap kerja" : "The right tool for each job"}</h2>
         <p className="mt-3 max-w-2xl text-body">
           {ms

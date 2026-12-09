@@ -99,7 +99,7 @@ export default async function HomePage({ params }: Props) {
         </div>
       </HeroCarousel>
 
-      <section className="mx-auto grid max-w-[120rem] grid-cols-1 items-stretch gap-10 px-5 md:px-20 py-5 lg:grid-cols-[0.62fr_1.38fr] lg:gap-12 [&>*]:min-w-0">
+      <section className="mx-auto grid max-w-[120rem] grid-cols-1 items-stretch gap-10 px-5 md:px-20 py-5 lg:grid-cols-2 lg:gap-12 [&>*]:min-w-0">
         <div className="flex flex-col justify-center">
           <p className="text-sm font-semibold text-forest-deep">{ms ? "Rakan penyelenggaraan rumput anda" : "Your grass maintenance partner"}</p>
           <h2 className="mt-3 text-3xl font-bold text-forest md:text-4xl">
@@ -142,7 +142,7 @@ export default async function HomePage({ params }: Props) {
         <div className="relative isolate mx-auto max-w-[120rem] overflow-hidden rounded-3xl bg-charcoal text-white">
           <Image src="/images/work/work-08.jpg" alt="" fill sizes="(min-width: 1152px) 1152px, 100vw" className="-z-10 object-cover opacity-45" />
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-charcoal/90 via-charcoal/60 to-transparent" />
-          <div className="px-5 py-20 md:py-28">
+          <div className="px-6 py-16 md:px-10 md:py-24">
           <p className="text-sm font-semibold text-lime">{ms ? "Hasil yang kemas" : "A tidy finish"}</p>
           <h2 className="mt-3 max-w-2xl font-display text-[clamp(1.9rem,1.2rem+3vw,3.4rem)] font-bold leading-tight">
             {ms ? "Rumput dipotong, tepi dikemas dan kawasan dibersihkan." : "Grass cut, edged and tidied up."}
@@ -179,7 +179,7 @@ export default async function HomePage({ params }: Props) {
       <EquipmentSection lang={lang} />
 
       <section className="px-5 py-5 md:px-20">
-        <div className="mx-auto max-w-[120rem] rounded-3xl bg-forest p-5 text-white ">
+        <div className="mx-auto max-w-[120rem] rounded-3xl bg-forest p-6 text-white md:p-10">
           <h2 className="text-3xl font-bold">{d.recurring.title}</h2>
           <p className="mt-4 max-w-2xl text-white/90">{d.recurring.body}</p>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -226,7 +226,7 @@ export default async function HomePage({ params }: Props) {
       </section>
 
       <section className="px-5 py-5 md:px-20">
-        <div className="mx-auto max-w-[120rem] rounded-3xl bg-sage p-5 ">
+        <div className="mx-auto max-w-[120rem] rounded-3xl bg-sage p-6 md:p-10">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <h2 className="text-3xl font-bold text-forest">{d.work.title}</h2>
