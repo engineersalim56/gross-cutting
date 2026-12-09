@@ -13,6 +13,7 @@ import { Testimonials } from "@/components/Testimonials";
 import { FaqSection } from "@/components/FaqSection";
 import { team } from "@/config/team";
 import { projects } from "@/config/projects";
+import { serviceImages } from "@/config/service-images";
 import { BeforeAfterGrid } from "@/components/BeforeAfter";
 import { LiveBeforeAfter } from "@/components/LiveBeforeAfter";
 import { jobs as seedJobs } from "@/config/jobs";
@@ -22,7 +23,6 @@ import { Reveal } from "@/components/Reveal";
 
 type Props = { params: Promise<{ lang: string }> };
 
-const serviceImages = ["09", "01", "07", "04"].map((n) => `/images/work/work-${n}.jpg`);
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;

@@ -6,12 +6,12 @@ import { isLocale, site, localeTag } from "@/config/site";
 import { getDictionary } from "@/dictionaries";
 import { pageMetadata, breadcrumbLd, localBusinessLd } from "@/lib/seo";
 import { projects } from "@/config/projects";
+import { serviceImages } from "@/config/service-images";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { EquipmentSection } from "@/components/EquipmentSection";
 import { CtaBand } from "@/components/CtaBand";
 
-const serviceImages = ["09", "01", "07", "04"].map((n) => `/images/work/work-${n}.jpg`);
 
 type Props = { params: Promise<{ lang: string }> };
 
