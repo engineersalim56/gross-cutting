@@ -18,6 +18,16 @@ const img = (n: number) => `/images/work/work-${String(n).padStart(2, "0")}.jpg`
 
 export const projects: Project[] = [
   {
+    image: "/images/jobs/side-path-after-grass-cutting-malaysia.webp", kind: "field",
+    title: { en: "Side path after grass cutting", ms: "Laluan tepi selepas potong rumput" },
+    body: { en: "A narrow side path beside a fence and kerb, with the grass cut short.", ms: "Laluan sempit di tepi pagar dan batu tepi, rumput dipotong rendah." },
+  },
+  {
+    image: "/images/jobs/side-yard-with-grass-piles-after-cutting-malaysia.webp", kind: "field",
+    title: { en: "Side yard with cut grass piled for removal", ms: "Sisi halaman dengan rumput dipotong ditimbun untuk dibuang" },
+    body: { en: "A side yard beside a white wall after cutting, with piles of cut grass on the cleared ground.", ms: "Sisi halaman di tepi dinding putih selepas dipotong, dengan timbunan rumput di atas tanah yang telah dibersihkan." },
+  },
+  {
     image: img(10), kind: "slope",
     title: { en: "Slope and embankment cutting", ms: "Potong rumput cerun dan tebing" },
     body: { en: "Two workers cutting grass across a large green embankment with brush cutters.", ms: "Dua pekerja memotong rumput di tebing hijau yang luas menggunakan mesin pemotong." },
