@@ -156,7 +156,7 @@ export default async function HomePage({ params }: Props) {
             <h2 className="text-3xl font-bold text-forest">{d.services.title}</h2>
             <p className="mt-3 max-w-2xl text-body">{d.services.intro}</p>
           </div>
-          <Link href={`/${lang}/services`} className="font-semibold text-forest-deep underline-offset-4 hover:underline">
+          <Link href={`/${lang}/services`} className="inline-flex min-h-11 items-center font-semibold text-forest-deep underline-offset-4 hover:underline">
             {ms ? "Lihat semua perkhidmatan" : "See all services"} →
           </Link>
         </div>
@@ -257,7 +257,7 @@ export default async function HomePage({ params }: Props) {
             <h2 className="text-3xl font-bold text-forest">{d.areas.title}</h2>
             <p className="mt-3 text-body">{d.areas.body}</p>
           </div>
-          <Link href={`/${lang}/service-areas`} className="font-semibold text-forest-deep underline-offset-4 hover:underline">
+          <Link href={`/${lang}/service-areas`} className="inline-flex min-h-11 items-center font-semibold text-forest-deep underline-offset-4 hover:underline">
             {ms ? "Lihat kawasan servis" : "See service areas"} →
           </Link>
         </div>

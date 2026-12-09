@@ -18,6 +18,7 @@ export function SiteHeader({ lang, d }: { lang: Locale; d: Dictionary }) {
       other={lang === "en" ? "ms" : "en"}
       items={items}
       quote={d.nav.quote}
+      quoteShort={d.hero.primary}
       quoteHref={`/${lang}/quote`}
       langLabel={d.langSwitch}
       menuLabel={d.menu}

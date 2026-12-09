@@ -18,7 +18,7 @@ function Photo({ photo, lang, label, tone }: { photo: JobPhoto; lang: Locale; la
         className="h-full w-full object-cover"
       />
       <span
-        className={`absolute left-2 top-2 rounded-full px-3 py-1 text-xs font-semibold shadow-sm ${tone === "after" ? "bg-lime text-charcoal" : "bg-white/95 text-forest"}`}
+        className={`absolute left-2 top-2 rounded-full px-3.5 py-1.5 text-sm font-semibold shadow-sm ${tone === "after" ? "bg-lime text-charcoal" : "bg-white/95 text-forest"}`}
       >
         {label}
       </span>

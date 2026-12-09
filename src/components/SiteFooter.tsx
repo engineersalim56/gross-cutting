@@ -22,7 +22,7 @@ export function SiteFooter({ lang, d }: { lang: Locale; d: Dictionary }) {
   ];
   const wa = whatsappLink(d.whatsappMessage);
   const head = "text-base font-semibold text-white";
-  const link = "text-white/75 transition hover:text-lime";
+  const link = "inline-block py-2.5 text-white/75 transition hover:text-lime";
 
   return (
     <footer id="contact" className="relative isolate mt-16 overflow-hidden bg-forest text-white">
@@ -42,7 +42,7 @@ export function SiteFooter({ lang, d }: { lang: Locale; d: Dictionary }) {
 
         <nav aria-label={ms ? "Pautan pantas" : "Quick links"}>
           <p className={head}>{ms ? "Pautan pantas" : "Quick links"}</p>
-          <ul className="mt-5 space-y-3">
+          <ul className="mt-3 space-y-0">
             {quick.map((l) => (
               <li key={l.href}><Link href={l.href} className={link}>{l.label}</Link></li>
             ))}
@@ -51,7 +51,7 @@ export function SiteFooter({ lang, d }: { lang: Locale; d: Dictionary }) {
 
         <div>
           <p className={head}>{d.footer.contact}</p>
-          <ul className="mt-5 space-y-4 text-white/85">
+          <ul className="mt-5 space-y-2 text-white/85">
             <li className="flex gap-3">
               <svg {...svgProps} className={icon}><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
               <span>{site.areas.join(", ")}, {site.areaRegion}</span>
@@ -59,13 +59,13 @@ export function SiteFooter({ lang, d }: { lang: Locale; d: Dictionary }) {
             {site.phone && (
               <li className="flex gap-3">
                 <svg {...svgProps} className={icon}><path d="M5 4h4l2 5-2.5 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" /></svg>
-                <a className="hover:text-lime" href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a>
+                <a className="inline-block py-2 hover:text-lime" href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a>
               </li>
             )}
             {site.email && (
               <li className="flex gap-3">
                 <svg {...svgProps} className={icon}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
-                <a className="hover:text-lime" href={`mailto:${site.email}`}>{site.email}</a>
+                <a className="inline-block py-2 hover:text-lime break-all" href={`mailto:${site.email}`}>{site.email}</a>
               </li>
             )}
             {wa && (
@@ -93,7 +93,7 @@ export function SiteFooter({ lang, d }: { lang: Locale; d: Dictionary }) {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-5 pb-24 text-sm text-white/65 sm:pb-5">
           <p>© {site.name}. {d.footer.rights}</p>
           <div className="flex items-center gap-5">
-            <Link href={`/${lang}/privacy`} className="hover:text-lime">{d.footer.privacy}</Link>
+            <Link href={`/${lang}/privacy`} className="inline-block py-3 hover:text-lime">{d.footer.privacy}</Link>
             <a href="#" aria-label={ms ? "Kembali ke atas" : "Back to top"} className="hidden size-11 items-center justify-center rounded-lg bg-lime text-charcoal transition hover:-translate-y-0.5 sm:flex">
               <svg {...svgProps} className="size-5"><path d="M6 15l6-6 6 6" /></svg>
             </a>

@@ -21,7 +21,7 @@ export function LogoMark({ className = "size-10" }: { className?: string }) {
 }
 
 // Logo lockup: mark + wordmark. Use `tone="light"` on dark backgrounds.
-export function Logo({ tone = "light", size = "size-11" }: { tone?: "light" | "dark"; size?: string }) {
+export function Logo({ tone = "light", size = "size-11", compact = false }: { tone?: "light" | "dark"; size?: string; compact?: boolean }) {
   const main = tone === "light" ? "text-white" : "text-forest";
   const sub = tone === "light" ? "text-lime" : "text-forest-deep";
   return (
@@ -29,7 +29,7 @@ export function Logo({ tone = "light", size = "size-11" }: { tone?: "light" | "d
       <LogoMark className={size} />
       <span className="leading-none">
         <span className={`block text-[1.05rem] font-extrabold tracking-tight ${main}`}>Malaysia Grass</span>
-        <span className={`mt-1 block text-[0.7rem] font-semibold tracking-[0.14em] ${sub}`}>CUTTING &amp; CLEANING</span>
+        <span className={`mt-1 ${compact ? "hidden min-[420px]:block" : "block"} whitespace-nowrap text-xs font-semibold tracking-[0.14em] ${sub}`}>CUTTING &amp; CLEANING</span>
       </span>
     </span>
   );

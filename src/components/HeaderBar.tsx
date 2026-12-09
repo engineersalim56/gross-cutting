@@ -12,6 +12,7 @@ export function HeaderBar({
   other,
   items,
   quote,
+  quoteShort,
   quoteHref,
   langLabel,
   menuLabel,
@@ -22,6 +23,7 @@ export function HeaderBar({
   other: string;
   items: Item[];
   quote: string;
+  quoteShort: string;
   quoteHref: string;
   langLabel: string;
   menuLabel: string;
@@ -38,8 +40,8 @@ export function HeaderBar({
   return (
     <header className="sticky top-0 z-40 w-full border-b border-white/10 bg-forest text-white shadow-[0_8px_30px_-12px_rgba(31,69,57,0.55)]">
       <div className="flex w-full items-center justify-between gap-3 px-4 py-2.5 sm:px-6 lg:px-10">
-        <Link href={`/${lang}`} aria-label={name} className="flex items-center gap-3">
-          <Logo tone="light" />
+        <Link href={`/${lang}`} aria-label={name} className="flex min-w-0 items-center gap-3">
+          <Logo tone="light" compact />
         </Link>
 
         <nav aria-label={lang === "ms" ? "Navigasi utama" : "Main navigation"} className="hidden items-center gap-1 lg:flex">
@@ -59,8 +61,9 @@ export function HeaderBar({
           <Link href={otherHref} hrefLang={other} className="hidden rounded-full border border-white/30 px-3 py-2 text-sm font-semibold text-white hover:bg-white/10 md:inline">
             {langLabel}
           </Link>
-          <Link href={quoteHref} className="btn btn-primary">
-            {quote}
+          <Link href={quoteHref} className="btn btn-primary whitespace-nowrap">
+            <span className="sm:hidden">{quoteShort}</span>
+            <span className="hidden sm:inline">{quote}</span>
           </Link>
           <button
             type="button"
@@ -68,7 +71,7 @@ export function HeaderBar({
             aria-controls="mobile-menu"
             aria-label={open ? closeLabel : menuLabel}
             onClick={() => setOpen((v) => !v)}
-            className="flex size-12 items-center justify-center rounded-full border border-white/30 hover:bg-white/10 lg:hidden"
+            className="flex size-12 shrink-0 items-center justify-center rounded-full border border-white/30 hover:bg-white/10 lg:hidden"
           >
             <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
               {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}

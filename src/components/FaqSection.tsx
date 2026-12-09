@@ -59,7 +59,7 @@ export function FaqSection({
           <svg viewBox="0 0 24 24" className="pointer-events-none absolute right-3 top-1/2 size-5 -translate-y-1/2 text-forest" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
         </div>
         {moreLabel && (
-          <Link href={`/${lang}/faq`} className="mt-6 inline-block font-semibold text-forest-deep underline-offset-4 hover:underline">
+          <Link href={`/${lang}/faq`} className="mt-4 inline-flex min-h-11 items-center font-semibold text-forest-deep underline-offset-4 hover:underline">
             {moreLabel} →
           </Link>
         )}
