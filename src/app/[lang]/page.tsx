@@ -18,6 +18,7 @@ import { BeforeAfterGrid } from "@/components/BeforeAfter";
 import { LiveBeforeAfter } from "@/components/LiveBeforeAfter";
 import { jobs as seedJobs } from "@/config/jobs";
 import { ImageCard } from "@/components/ImageCard";
+import { PlacesSection } from "@/components/PlacesSection";
 import { EquipmentSection } from "@/components/EquipmentSection";
 import { Reveal } from "@/components/Reveal";
 
@@ -250,6 +251,8 @@ export default async function HomePage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      <PlacesSection lang={lang} />
 
       <section className="mx-auto max-w-[120rem] px-5 md:px-20 py-5">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">

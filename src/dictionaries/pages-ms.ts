@@ -18,7 +18,7 @@ export const pagesMs: PageCopy = {
     },
     excluded: {
       title: "Biasanya tidak termasuk",
-      items: ["Tebang atau pangkas pokok besar", "Semburan racun rumput, melainkan dipersetujui secara bertulis", "Buang sampah berat atau sewa skip", "Pembersihan khusus, melainkan dipersetujui secara bertulis"],
+      items: ["Kerja pokok di luar skop yang dipersetujui dalam sebut harga", "Semburan racun rumput, melainkan dipersetujui secara bertulis", "Buang sampah berat atau sewa skip", "Pembersihan khusus, melainkan dipersetujui secara bertulis"],
     },
     recurring: {
       title: "Penyelenggaraan berulang",
