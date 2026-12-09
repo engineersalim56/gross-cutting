@@ -25,9 +25,9 @@ export function Logo({ tone = "light", size = "size-11", compact = false }: { to
   const main = tone === "light" ? "text-white" : "text-forest";
   const sub = tone === "light" ? "text-lime" : "text-forest-deep";
   return (
-    <span className="flex items-center gap-3">
-      <LogoMark className={size} />
-      <span className="leading-none">
+    <span className="flex min-w-0 items-center gap-3">
+      <LogoMark className={`${size} shrink-0`} />
+      <span className={`min-w-0 leading-none ${compact ? "max-[340px]:sr-only" : ""}`}>
         <span className={`block text-[1.05rem] font-extrabold tracking-tight ${main}`}>Malaysia Grass</span>
         <span className={`mt-1 ${compact ? "hidden min-[420px]:block" : "block"} whitespace-nowrap text-xs font-semibold tracking-[0.14em] ${sub}`}>CUTTING &amp; CLEANING</span>
       </span>
