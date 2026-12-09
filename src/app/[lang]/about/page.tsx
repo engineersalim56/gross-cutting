@@ -35,8 +35,8 @@ export default async function AboutPage({ params }: Props) {
             ))}
           </div>
         </Reveal>
-        <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-3xl border-4 border-white shadow-xl">
-          <Image src="/images/work/work-02.jpg" alt={d.work.alt} fill quality={90} sizes="(min-width: 768px) 384px, 90vw" className="object-cover" />
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border-4 border-white shadow-xl">
+          <Image src="/images/work/work-08.jpg" alt={d.work.alt} fill quality={90} sizes="(min-width: 768px) 50vw, 90vw" className="object-cover" />
         </div>
       </section>
 
