@@ -82,6 +82,9 @@ export default async function ServicesPage({ params }: Props) {
                   <ul className="mt-2 flex gap-3">
                     {serviceExamples[i].map((n) => (
                       <li key={n} className="relative aspect-[3/2] w-28 overflow-hidden rounded-lg border border-border sm:w-36">
+                        {slugForIndex(i) && (
+                          <Link href={`/${lang}/services/${slugForIndex(i)}`} aria-label={`${ms ? "Lihat butiran" : "See details"}: ${item.name}`} className="absolute inset-0 z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-deep" />
+                        )}
                         <Image src={`/images/places/${n}.webp`} alt={ms ? "Contoh kawasan untuk perkhidmatan ini" : "Example of a place for this service"} fill sizes="144px" className="object-cover transition duration-500 hover:scale-105 motion-reduce:transition-none motion-reduce:hover:scale-100" />
                       </li>
                     ))}
