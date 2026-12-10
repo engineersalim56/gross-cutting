@@ -1,3 +1,8 @@
+import Image from "next/image";
+
+const LOGO_W = 726;
+const LOGO_H = 292;
+
 // Brand mark: a toothed saw blade with grass blades rising out of it,
 // on a lime badge. Works on dark and light backgrounds.
 const DISC =
@@ -20,16 +25,14 @@ export function LogoMark({ className = "size-10" }: { className?: string }) {
   );
 }
 
-// Logo lockup: mark + wordmark. Use `tone="light"` on dark backgrounds.
-export function Logo({ tone = "light", size = "size-11", compact = false }: { tone?: "light" | "dark"; size?: string; compact?: boolean }) {
-  const main = tone === "light" ? "text-white" : "text-forest";
-  const sub = tone === "light" ? "text-lime" : "text-forest-deep";
+// Logo lockup: the supplied wordmark (black on white) sits in a white badge so it stays
+// readable on the dark green header and footer. `tone`, `size` and `compact` are kept
+// so existing callers keep working.
+export function Logo(_props: { tone?: "light" | "dark"; size?: string; compact?: boolean }) {
   return (
-    <span className="flex min-w-0 items-center gap-3">
-      <LogoMark className={`${size} shrink-0`} />
-      <span className={`min-w-0 leading-none ${compact ? "max-[340px]:sr-only" : ""}`}>
-        <span className={`block text-[1.05rem] font-extrabold tracking-tight ${main}`}>Malaysia Grass</span>
-        <span className={`mt-1 ${compact ? "hidden min-[420px]:block" : "block"} whitespace-nowrap text-xs font-semibold tracking-[0.14em] ${sub}`}>CUTTING &amp; CLEANING</span>
+    <span className="flex min-w-0 items-center">
+      <span className="rounded-xl bg-white px-3 py-1.5 shadow-sm ring-1 ring-black/5">
+        <Image src="/images/brand/logo.webp" alt="Malaysia Grass Cutting & Cleaning" width={LOGO_W} height={LOGO_H} priority className="h-9 w-auto sm:h-10" />
       </span>
     </span>
   );
