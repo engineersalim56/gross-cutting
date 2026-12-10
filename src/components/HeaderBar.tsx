@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Logo } from "./LogoMark";
 
-type Item = { href: string; label: string };
+type Item = { href: string; label: string; children?: { href: string; label: string }[] };
 
 export function HeaderBar({
   lang,
@@ -32,7 +32,31 @@ export function HeaderBar({
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  useEffect(() => setOpen(false), [pathname]);
+  const [sub, setSub] = useState(false); // desktop dropdown
+  const [subMobile, setSubMobile] = useState(false); // mobile accordion
+  const subRef = useRef<HTMLLIElement>(null);
+  useEffect(() => {
+    setOpen(false);
+    setSub(false);
+  }, [pathname]);
+  useEffect(() => {
+    if (!sub) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSub(false);
+        subRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
+      }
+    };
+    const onDown = (e: MouseEvent) => {
+      if (subRef.current && !subRef.current.contains(e.target as Node)) setSub(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onDown);
+    };
+  }, [sub]);
 
   const active = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   const otherHref = pathname.replace(new RegExp(`^/${lang}`), `/${other}`);
@@ -44,17 +68,71 @@ export function HeaderBar({
           <Logo tone="light" compact />
         </Link>
 
-        <nav aria-label={lang === "ms" ? "Navigasi utama" : "Main navigation"} className="hidden items-center gap-1 lg:flex">
-          {items.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={active(item.href) ? "page" : undefined}
-              className={`rounded-full px-4 py-2 text-sm font-semibold transition ${active(item.href) ? "bg-lime text-charcoal" : "text-white/90 hover:bg-white/10 hover:text-white"}`}
-            >
-              {item.label}
-            </Link>
-          ))}
+        <nav aria-label={lang === "ms" ? "Navigasi utama" : "Main navigation"} className="hidden lg:block">
+          <ul className="flex items-center gap-1">
+            {items.map((item) =>
+              item.children ? (
+                <li
+                  key={item.href}
+                  ref={subRef}
+                  className="relative"
+                  onMouseEnter={() => setSub(true)}
+                  onMouseLeave={() => setSub(false)}
+                  onBlur={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget as Node)) setSub(false);
+                  }}
+                >
+                  <div className={`flex items-center rounded-full ${active(item.href) ? "bg-lime text-charcoal" : "text-white/90 hover:bg-white/10 hover:text-white"}`}>
+                    <Link href={item.href} aria-current={pathname === item.href ? "page" : undefined} className="py-2 pl-4 pr-1 text-sm font-semibold">
+                      {item.label}
+                    </Link>
+                    <button
+                      type="button"
+                      aria-expanded={sub}
+                      aria-controls="services-menu"
+                      aria-label={`${item.label}: ${lang === "ms" ? "buka senarai" : "open list"}`}
+                      onClick={() => setSub((v) => !v)}
+                      className="flex size-9 items-center justify-center rounded-full"
+                    >
+                      <svg viewBox="0 0 24 24" className={`size-4 transition-transform motion-reduce:transition-none ${sub ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+                    </button>
+                  </div>
+                  {sub && (
+                    <div id="services-menu" className="absolute left-1/2 top-full z-50 w-[44rem] -translate-x-1/2 pt-2">
+                      <ul className="grid grid-cols-2 gap-x-2 gap-y-0.5 rounded-2xl border border-border bg-white p-3 text-charcoal shadow-[0_24px_60px_-20px_rgba(15,40,30,0.5)]">
+                        <li className="col-span-2">
+                          <Link href={item.href} className="flex min-h-10 items-center rounded-lg px-3 text-sm font-bold text-forest hover:bg-sage">
+                            {lang === "ms" ? "Semua perkhidmatan" : "All services"} →
+                          </Link>
+                        </li>
+                        {item.children.map((c) => (
+                          <li key={c.href}>
+                            <Link
+                              href={c.href}
+                              aria-current={pathname === c.href ? "page" : undefined}
+                              className={`flex min-h-10 items-center rounded-lg px-3 text-sm font-medium hover:bg-sage ${pathname === c.href ? "bg-sage text-forest" : ""}`}
+                            >
+                              {c.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </li>
+              ) : (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={active(item.href) ? "page" : undefined}
+                    className={`block rounded-full px-4 py-2 text-sm font-semibold transition ${active(item.href) ? "bg-lime text-charcoal" : "text-white/90 hover:bg-white/10 hover:text-white"}`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ),
+            )}
+          </ul>
         </nav>
 
         <div className="flex items-center gap-2">
@@ -83,17 +161,46 @@ export function HeaderBar({
       {open && (
         <nav id="mobile-menu" aria-label={lang === "ms" ? "Menu mudah alih" : "Mobile menu"} className="fixed inset-x-0 top-[65px] z-40 h-[calc(100svh-65px)] overflow-y-auto bg-forest p-4 lg:hidden">
           <ul className="grid gap-1">
-            {items.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  aria-current={active(item.href) ? "page" : undefined}
-                  className={`flex min-h-12 items-center rounded-xl px-4 font-semibold ${active(item.href) ? "bg-lime text-charcoal" : "text-white hover:bg-white/10"}`}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+            {items.map((item) =>
+              item.children ? (
+                <li key={item.href}>
+                  <div className={`flex items-center rounded-xl ${active(item.href) ? "bg-lime text-charcoal" : "text-white"}`}>
+                    <Link href={item.href} className="flex min-h-12 flex-1 items-center px-4 font-semibold">{item.label}</Link>
+                    <button
+                      type="button"
+                      aria-expanded={subMobile}
+                      aria-controls="services-mobile"
+                      aria-label={`${item.label}: ${lang === "ms" ? "buka senarai" : "open list"}`}
+                      onClick={() => setSubMobile((v) => !v)}
+                      className="flex size-12 items-center justify-center"
+                    >
+                      <svg viewBox="0 0 24 24" className={`size-5 transition-transform motion-reduce:transition-none ${subMobile ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+                    </button>
+                  </div>
+                  {subMobile && (
+                    <ul id="services-mobile" className="mt-1 grid gap-0.5 border-l border-white/20 pl-3 ml-4">
+                      {item.children.map((c) => (
+                        <li key={c.href}>
+                          <Link href={c.href} aria-current={pathname === c.href ? "page" : undefined} className={`flex min-h-11 items-center rounded-lg px-3 text-sm ${pathname === c.href ? "bg-white/15 font-semibold text-white" : "text-white/90 hover:bg-white/10"}`}>
+                            {c.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ) : (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={active(item.href) ? "page" : undefined}
+                    className={`flex min-h-12 items-center rounded-xl px-4 font-semibold ${active(item.href) ? "bg-lime text-charcoal" : "text-white hover:bg-white/10"}`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ),
+            )}
             <li>
               <Link href={otherHref} hrefLang={other} className="flex min-h-12 items-center rounded-xl px-4 font-semibold text-white/80 hover:bg-white/10">
                 {langLabel}

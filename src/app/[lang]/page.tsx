@@ -17,6 +17,7 @@ import { serviceImages } from "@/config/service-images";
 import { BeforeAfterGrid } from "@/components/BeforeAfter";
 import { LiveBeforeAfter } from "@/components/LiveBeforeAfter";
 import { jobs as seedJobs } from "@/config/jobs";
+import { slugForIndex } from "@/config/service-pages";
 import { ImageCard } from "@/components/ImageCard";
 import { PlacesSection } from "@/components/PlacesSection";
 import { EquipmentSection } from "@/components/EquipmentSection";
@@ -165,7 +166,9 @@ export default async function HomePage({ params }: Props) {
           {d.services.items.map((item, i) => (
             <ImageCard
               key={item.name}
-              href={`/${lang}/services`}
+              button
+              href={slugForIndex(i) ? `/${lang}/services/${slugForIndex(i)}` : `/${lang}/services`}
+              badge={serviceImages[i % serviceImages.length].startsWith("/images/places/") ? (ms ? "Imej contoh" : "Example image") : undefined}
               image={serviceImages[i % serviceImages.length]}
               alt={`${item.name}: ${projects.find((x) => x.image === serviceImages[i % serviceImages.length])?.body[lang] ?? ""}`.replace(/: $/, "")}
               title={item.name}

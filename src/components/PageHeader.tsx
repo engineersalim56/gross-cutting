@@ -24,6 +24,8 @@ export function PageHeader({
   crumb,
   path,
   image,
+  imageAlt,
+  imageBadge,
   banner,
 }: {
   lang: Locale;
@@ -32,6 +34,10 @@ export function PageHeader({
   crumb: string;
   path?: string;
   image?: string;
+  /** Alt text for the header photo. Empty (decorative) when omitted. */
+  imageAlt?: string;
+  /** Small label over the photo, e.g. "Example image". */
+  imageBadge?: string;
   /** Full-width photo banner with the text laid over it. */
   banner?: string;
 }) {
@@ -78,8 +84,9 @@ export function PageHeader({
         <Tilt3D className="h-56 sm:h-72 lg:h-[26rem]">
           <div data-depth style={{ ["--z" as string]: "70px" }} className="hero-rise absolute inset-0 w-full">
             <div className="relative h-full overflow-hidden rounded-3xl border-4 border-white shadow-[0_30px_60px_-20px_rgba(31,69,57,0.55)]">
-              <Image src={src} alt="" fill priority sizes="(min-width: 1024px) 50vw, 100vw" quality={88} className="hero-zoom object-cover" />
+              <Image src={src} alt={imageAlt ?? ""} fill priority sizes="(min-width: 1024px) 50vw, 100vw" quality={88} className="hero-zoom object-cover" />
               <span className="photo-shine" />
+              {imageBadge && <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-forest shadow-sm backdrop-blur">{imageBadge}</span>}
             </div>
           </div>
         </Tilt3D>

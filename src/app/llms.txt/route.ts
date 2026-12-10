@@ -1,9 +1,12 @@
 import { site } from "@/config/site";
+import { servicePages } from "@/config/service-pages";
+import { getDictionary } from "@/dictionaries";
 
 // Plain-text summary for people and tools that read it. It is not a ranking factor and is
 // not required by any search engine. Keep every statement in step with the visible pages.
 export function GET() {
   const u = site.url;
+  const list = (l: "en" | "ms") => servicePages.map((p) => `- [${getDictionary(l).services.items[p.index].name}](${u}/${l}/services/${p.slug})`).join("\n");
   const body = `# ${site.name}
 
 > Grass cutting, overgrown grass clearing and outdoor cleaning for homes, vacant lots and small businesses in the Klang Valley, Selangor, Malaysia. Prices are quoted after we see the property; we do not publish fixed prices.
@@ -25,6 +28,7 @@ Send your location and a few photos by WhatsApp or the quote form. We confirm th
 ## Pages (English)
 - [Home](${u}/en)
 - [Services](${u}/en/services)
+${list("en")}
 - [Plans: one-time and recurring](${u}/en/plans)
 - [Projects and before/after photos](${u}/en/projects)
 - [Service areas](${u}/en/service-areas)
@@ -35,6 +39,7 @@ Send your location and a few photos by WhatsApp or the quote form. We confirm th
 ## Halaman (Bahasa Malaysia)
 - [Laman utama](${u}/ms)
 - [Perkhidmatan](${u}/ms/services)
+${list("ms")}
 - [Pelan: sekali atau berulang](${u}/ms/plans)
 - [Projek](${u}/ms/projects)
 - [Kawasan perkhidmatan](${u}/ms/service-areas)

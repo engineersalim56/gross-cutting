@@ -4,7 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale, site, localeTag } from "@/config/site";
 import { getDictionary } from "@/dictionaries";
-import { pageMetadata, breadcrumbLd, localBusinessLd } from "@/lib/seo";
+import { pageMetadata, breadcrumbLd, localBusinessLd, serviceId } from "@/lib/seo";
+import { slugForIndex } from "@/config/service-pages";
 import { projects } from "@/config/projects";
 import { serviceImages, serviceExamples } from "@/config/service-images";
 import { JsonLd } from "@/components/JsonLd";
@@ -39,8 +40,9 @@ export default async function ServicesPage({ params }: Props) {
       <JsonLd
         data={{
           "@context": "https://schema.org",
-          "@graph": d.services.items.map((item) => ({
+          "@graph": d.services.items.map((item, i) => ({
             "@type": "Service",
+            ...(slugForIndex(i) ? { "@id": serviceId(lang, slugForIndex(i)!), url: `${site.url}/${lang}/services/${slugForIndex(i)}` } : {}),
             name: item.name,
             description: item.body,
             serviceType: item.name,
@@ -54,8 +56,8 @@ export default async function ServicesPage({ params }: Props) {
 
       <section className="mx-auto max-w-[120rem] space-y-6 px-5 md:px-20 py-5">
         {d.services.items.map((item, i) => (
-          <article key={item.name} className="grid overflow-hidden rounded-2xl border border-border bg-white md:grid-cols-[0.8fr_1.2fr]">
-            <div className="relative min-h-52 md:min-h-full">
+          <article key={item.name} className={`grid overflow-hidden rounded-2xl border border-border bg-white ${i % 2 === 0 ? "md:grid-cols-[0.8fr_1.2fr]" : "md:grid-cols-[1.2fr_0.8fr]"}`}>
+            <div className={`relative min-h-52 md:min-h-full ${i % 2 === 0 ? "" : "md:order-2"}`}>
               <Image src={serviceImages[i % serviceImages.length]} alt={`${item.name}: ${projects.find((x) => x.image === serviceImages[i % serviceImages.length])?.body[lang] ?? ""}`.replace(/: $/, "")} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
               {serviceImages[i % serviceImages.length].startsWith("/images/places/") && (
                 <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-forest shadow-sm backdrop-blur">{ms ? "Imej contoh" : "Example image"}</span>
@@ -86,9 +88,16 @@ export default async function ServicesPage({ params }: Props) {
                   </ul>
                 </div>
               )}
-              <Link href={`/${lang}/quote`} className="btn btn-primary mt-6">
-                {d.nav.quote}
-              </Link>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link href={`/${lang}/quote`} className="btn btn-primary">
+                  {d.nav.quote}
+                </Link>
+                {slugForIndex(i) && (
+                  <Link href={`/${lang}/services/${slugForIndex(i)}`} className="btn btn-outline" aria-label={`${ms ? "Lihat butiran" : "See details"}: ${item.name}`}>
+                    {ms ? "Lihat butiran" : "See details"} <span aria-hidden="true">→</span>
+                  </Link>
+                )}
+              </div>
             </div>
           </article>
         ))}

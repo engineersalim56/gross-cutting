@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 import { getJobs, getProjects } from "@/lib/content-server";
 import { site, localeTag } from "@/config/site";
+import { serviceSlugs } from "@/config/service-pages";
 
-const paths = ["", "/about", "/services", "/plans", "/contact", "/projects", "/service-areas", "/faq", "/quote", "/privacy"];
+const paths = ["", "/about", "/services", ...serviceSlugs.map((s) => `/services/${s}`), "/plans", "/contact", "/projects", "/service-areas", "/faq", "/quote", "/privacy"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [jobs, projects] = await Promise.all([getJobs(), getProjects()]);
@@ -17,7 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${site.url}/${lang}${path}`,
       changeFrequency: "monthly" as const,
       ...(path === "/projects" ? { images } : {}),
-      priority: path === "" ? 1 : path === "/quote" ? 0.8 : 0.7,
+      priority: path === "" ? 1 : path === "/quote" ? 0.8 : path.startsWith("/services/") ? 0.6 : 0.7,
       alternates: {
         languages: Object.fromEntries(site.locales.map((l) => [localeTag[l], `${site.url}/${l}${path}`])),
       },

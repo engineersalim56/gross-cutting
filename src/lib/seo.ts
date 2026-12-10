@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { site, localeTag, type Locale } from "@/config/site";
 import { getDictionary } from "@/dictionaries";
+import { servicePages, getServicePage } from "@/config/service-pages";
 
 // Hand-written search titles (about 60 characters) and descriptions (about 150 to 160).
 // They replace the shorter on-page headings in <title> and meta description only.
@@ -86,9 +87,46 @@ export function localBusinessLd(lang: Locale) {
       { "@type": "AdministrativeArea", name: site.areaRegion },
     ],
     knowsLanguage: ["en", "ms"],
-    makesOffer: d.services.items.map((item) => ({
-      "@type": "Offer",
-      itemOffered: { "@type": "Service", name: item.name, description: item.body },
-    })),
+    makesOffer: d.services.items.map((item, i) => {
+      const page = servicePages.find((p) => p.index === i);
+      return {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          ...(page ? { "@id": serviceId(lang, page.slug), url: `${site.url}/${lang}/services/${page.slug}` } : {}),
+          name: item.name,
+          description: item.body,
+        },
+      };
+    }),
+  };
+}
+
+// One Service entity per service page and language. The same @id is used on the service page
+// and in the LocalBusiness `makesOffer` list, so each service is described once. No price,
+// rating or offer terms are published because none are fixed: prices are quoted per job.
+export function serviceId(lang: Locale, slug: string) {
+  return `${site.url}/${lang}/services/${slug}#service`;
+}
+
+export function serviceLd(lang: Locale, slug: string) {
+  const page = getServicePage(slug);
+  if (!page) return null;
+  const d = getDictionary(lang);
+  const item = d.services.items[page.index];
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": serviceId(lang, slug),
+    url: `${site.url}/${lang}/services/${slug}`,
+    name: item.name,
+    serviceType: item.name,
+    description: page[lang].lead,
+    provider: { "@id": `${site.url}/#business` },
+    areaServed: [
+      ...site.areas.map((area) => ({ "@type": "City", name: area })),
+      { "@type": "AdministrativeArea", name: site.areaRegion },
+    ],
+    inLanguage: localeTag[lang],
   };
 }
