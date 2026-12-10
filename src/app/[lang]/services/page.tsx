@@ -56,9 +56,9 @@ export default async function ServicesPage({ params }: Props) {
 
       <section className="mx-auto max-w-[120rem] space-y-6 px-5 md:px-20 py-5">
         {d.services.items.map((item, i) => (
-          <article key={item.name} className={`grid overflow-hidden rounded-2xl border border-border bg-white ${i % 2 === 0 ? "md:grid-cols-[0.8fr_1.2fr]" : "md:grid-cols-[1.2fr_0.8fr]"}`}>
+          <article key={item.name} className={`grid overflow-hidden rounded-2xl border border-border bg-white md:grid-cols-2`}>
             <div className={`relative min-h-52 md:min-h-full ${i % 2 === 0 ? "" : "md:order-2"}`}>
-              <Image src={serviceImages[i % serviceImages.length]} alt={`${item.name}: ${projects.find((x) => x.image === serviceImages[i % serviceImages.length])?.body[lang] ?? ""}`.replace(/: $/, "")} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
+              <Image src={serviceImages[i % serviceImages.length]} alt={`${item.name}: ${projects.find((x) => x.image === serviceImages[i % serviceImages.length])?.body[lang] ?? ""}`.replace(/: $/, "")} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
               {serviceImages[i % serviceImages.length].startsWith("/images/places/") && (
                 <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-forest shadow-sm backdrop-blur">{ms ? "Imej contoh" : "Example image"}</span>
               )}
