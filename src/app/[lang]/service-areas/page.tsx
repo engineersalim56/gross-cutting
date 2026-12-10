@@ -4,6 +4,7 @@ import { isLocale, site } from "@/config/site";
 import { getDictionary } from "@/dictionaries";
 import { pageMetadata } from "@/lib/seo";
 import { PageHeader } from "@/components/PageHeader";
+import { ExamplesSection } from "@/components/ExamplesSection";
 import { PlacesSection } from "@/components/PlacesSection";
 import { CtaBand } from "@/components/CtaBand";
 
@@ -33,6 +34,7 @@ export default async function ServiceAreasPage({ params }: Props) {
         <p className="mt-8 max-w-2xl text-body">{d.areas.outside}</p>
       </section>
       <PlacesSection lang={lang} />
+      <ExamplesSection lang={lang} />
       <CtaBand lang={lang} d={d} />
     </>
   );

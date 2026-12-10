@@ -70,15 +70,15 @@ export function PageHeader({
           ])}
         />
       )}
-      <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 md:py-16 lg:grid-cols-[1.2fr_0.8fr]">
+      <div className="mx-auto grid max-w-[120rem] items-center gap-8 px-5 py-12 md:px-20 md:py-16 lg:grid-cols-2 lg:gap-12">
         <div>
         <h1 className="text-[clamp(2rem,1.5rem+2.5vw,3.25rem)] font-bold leading-tight text-forest">{title}</h1>
         <p className="mt-4 max-w-2xl text-lg text-body">{intro}</p>
         </div>
-        <Tilt3D className="h-44 sm:h-56 lg:h-60">
-          <div data-depth style={{ ["--z" as string]: "70px" }} className="hero-rise absolute inset-y-0 right-0 w-full lg:w-[78%]">
+        <Tilt3D className="h-56 sm:h-72 lg:h-[26rem]">
+          <div data-depth style={{ ["--z" as string]: "70px" }} className="hero-rise absolute inset-0 w-full">
             <div className="relative h-full overflow-hidden rounded-3xl border-4 border-white shadow-[0_30px_60px_-20px_rgba(31,69,57,0.55)]">
-              <Image src={src} alt="" fill priority sizes="360px" quality={85} className="object-cover" />
+              <Image src={src} alt="" fill priority sizes="(min-width: 1024px) 50vw, 100vw" quality={88} className="hero-zoom object-cover" />
               <span className="photo-shine" />
             </div>
           </div>
