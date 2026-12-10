@@ -7,7 +7,7 @@ import type { Locale } from "@/config/site";
 
 type Kind = NonNullable<Project["kind"]>;
 
-export function ProjectsGallery({ lang, alt, all, close, projects }: { lang: Locale; alt: string; all: string; close: string; projects: Project[] }) {
+export function ProjectsGallery({ lang, alt, all, close, projects, hideFilter = false }: { lang: Locale; alt: string; all: string; close: string; projects: Project[]; hideFilter?: boolean }) {
   const [kind, setKind] = useState<Kind | "all">("all");
   const [open, setOpen] = useState<Project | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -25,7 +25,7 @@ export function ProjectsGallery({ lang, alt, all, close, projects }: { lang: Loc
 
   return (
     <>
-      <div role="group" aria-label={lang === "ms" ? "Tapis projek" : "Filter projects"} className="flex flex-wrap gap-2">
+      {!hideFilter && <div role="group" aria-label={lang === "ms" ? "Tapis projek" : "Filter projects"} className="flex flex-wrap gap-2">
         <button type="button" aria-pressed={kind === "all"} onClick={() => setKind("all")} className={chip(kind === "all")}>
           {all} ({projects.length})
         </button>
@@ -34,7 +34,7 @@ export function ProjectsGallery({ lang, alt, all, close, projects }: { lang: Loc
             {labels[k]} ({projects.filter((p) => p.kind === k).length})
           </button>
         ))}
-      </div>
+      </div>}
 
       <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((p) => (

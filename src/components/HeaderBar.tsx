@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "./LogoMark";
 
-type Item = { href: string; label: string; children?: { href: string; label: string }[] };
+type Item = { href: string; label: string; allLabel?: string; children?: { href: string; label: string }[] };
 
 export function HeaderBar({
   lang,
@@ -32,23 +32,23 @@ export function HeaderBar({
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [sub, setSub] = useState(false); // desktop dropdown
-  const [subMobile, setSubMobile] = useState(false); // mobile accordion
-  const subRef = useRef<HTMLLIElement>(null);
+  const [sub, setSub] = useState<string | null>(null); // desktop dropdown: href of the open item
+  const [subMobile, setSubMobile] = useState<string | null>(null); // mobile accordion
+  const subRef = useRef<HTMLUListElement>(null);
   useEffect(() => {
     setOpen(false);
-    setSub(false);
+    setSub(null);
   }, [pathname]);
   useEffect(() => {
     if (!sub) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setSub(false);
-        subRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
+        subRef.current?.querySelector<HTMLButtonElement>(`button[aria-expanded="true"]`)?.focus();
+        setSub(null);
       }
     };
     const onDown = (e: MouseEvent) => {
-      if (subRef.current && !subRef.current.contains(e.target as Node)) setSub(false);
+      if (subRef.current && !subRef.current.contains(e.target as Node)) setSub(null);
     };
     document.addEventListener("keydown", onKey);
     document.addEventListener("mousedown", onDown);
@@ -69,17 +69,16 @@ export function HeaderBar({
         </Link>
 
         <nav aria-label={lang === "ms" ? "Navigasi utama" : "Main navigation"} className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+          <ul ref={subRef} className="flex items-center gap-1">
             {items.map((item) =>
               item.children ? (
                 <li
                   key={item.href}
-                  ref={subRef}
                   className="relative"
-                  onMouseEnter={() => setSub(true)}
-                  onMouseLeave={() => setSub(false)}
+                  onMouseEnter={() => setSub(item.href)}
+                  onMouseLeave={() => setSub(null)}
                   onBlur={(e) => {
-                    if (!e.currentTarget.contains(e.relatedTarget as Node)) setSub(false);
+                    if (!e.currentTarget.contains(e.relatedTarget as Node)) setSub(null);
                   }}
                 >
                   <div className={`flex items-center rounded-full ${active(item.href) ? "bg-lime text-charcoal" : "text-white/90 hover:bg-white/10 hover:text-white"}`}>
@@ -88,21 +87,21 @@ export function HeaderBar({
                     </Link>
                     <button
                       type="button"
-                      aria-expanded={sub}
-                      aria-controls="services-menu"
+                      aria-expanded={sub === item.href}
+                      aria-controls={`menu-${item.href}`}
                       aria-label={`${item.label}: ${lang === "ms" ? "buka senarai" : "open list"}`}
-                      onClick={() => setSub((v) => !v)}
+                      onClick={() => setSub((v) => (v === item.href ? null : item.href))}
                       className="flex size-9 items-center justify-center rounded-full"
                     >
-                      <svg viewBox="0 0 24 24" className={`size-4 transition-transform motion-reduce:transition-none ${sub ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+                      <svg viewBox="0 0 24 24" className={`size-4 transition-transform motion-reduce:transition-none ${sub === item.href ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
                     </button>
                   </div>
-                  {sub && (
-                    <div id="services-menu" className="absolute left-1/2 top-full z-50 w-[44rem] -translate-x-1/2 pt-2">
-                      <ul className="grid grid-cols-2 gap-x-2 gap-y-0.5 rounded-2xl border border-border bg-white p-3 text-charcoal shadow-[0_24px_60px_-20px_rgba(15,40,30,0.5)]">
-                        <li className="col-span-2">
+                  {sub === item.href && (
+                    <div id={`menu-${item.href}`} className={`absolute left-1/2 top-full z-50 -translate-x-1/2 pt-2 ${item.children.length > 6 ? "w-[44rem]" : "w-72"}`}>
+                      <ul className={`grid gap-x-2 gap-y-0.5 ${item.children.length > 6 ? "grid-cols-2" : "grid-cols-1"} rounded-2xl border border-border bg-white p-3 text-charcoal shadow-[0_24px_60px_-20px_rgba(15,40,30,0.5)]`}>
+                        <li className="col-span-full">
                           <Link href={item.href} className="flex min-h-10 items-center rounded-lg px-3 text-sm font-bold text-forest hover:bg-sage">
-                            {lang === "ms" ? "Semua perkhidmatan" : "All services"} →
+                            {item.allLabel ?? item.label} →
                           </Link>
                         </li>
                         {item.children.map((c) => (
@@ -168,17 +167,17 @@ export function HeaderBar({
                     <Link href={item.href} className="flex min-h-12 flex-1 items-center px-4 font-semibold">{item.label}</Link>
                     <button
                       type="button"
-                      aria-expanded={subMobile}
-                      aria-controls="services-mobile"
+                      aria-expanded={subMobile === item.href}
+                      aria-controls={`mobile-${item.href}`}
                       aria-label={`${item.label}: ${lang === "ms" ? "buka senarai" : "open list"}`}
-                      onClick={() => setSubMobile((v) => !v)}
+                      onClick={() => setSubMobile((v) => (v === item.href ? null : item.href))}
                       className="flex size-12 items-center justify-center"
                     >
-                      <svg viewBox="0 0 24 24" className={`size-5 transition-transform motion-reduce:transition-none ${subMobile ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+                      <svg viewBox="0 0 24 24" className={`size-5 transition-transform motion-reduce:transition-none ${subMobile === item.href ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
                     </button>
                   </div>
-                  {subMobile && (
-                    <ul id="services-mobile" className="mt-1 grid gap-0.5 border-l border-white/20 pl-3 ml-4">
+                  {subMobile === item.href && (
+                    <ul id={`mobile-${item.href}`} className="mt-1 grid gap-0.5 border-l border-white/20 pl-3 ml-4">
                       {item.children.map((c) => (
                         <li key={c.href}>
                           <Link href={c.href} aria-current={pathname === c.href ? "page" : undefined} className={`flex min-h-11 items-center rounded-lg px-3 text-sm ${pathname === c.href ? "bg-white/15 font-semibold text-white" : "text-white/90 hover:bg-white/10"}`}>
