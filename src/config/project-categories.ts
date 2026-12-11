@@ -7,6 +7,8 @@ import type { Project } from "@/config/projects";
 export type ProjectCategory = {
   slug: string;
   kind: Project["kind"];
+  /** Two real job photos for the page-header slideshow; they must show this kind of work. */
+  images: string[];
   /** Related service pages, by slug. */
   services: string[];
   en: { title: string; seoTitle: string; seoDescription: string; lead: string };
@@ -16,6 +18,7 @@ export type ProjectCategory = {
 export const projectCategories: ProjectCategory[] = [
   {
     slug: "hedges-and-shrubs",
+    images: ["/images/work/work-01.jpg", "/images/work/work-09.jpg"],
     kind: "hedge",
     services: ["hedge-shrub-trimming", "home-garden-grass-cutting", "tree-cutting-trimming"],
     en: {
@@ -33,6 +36,7 @@ export const projectCategories: ProjectCategory[] = [
   },
   {
     slug: "slopes-and-embankments",
+    images: ["/images/work/work-08.jpg", "/images/work/work-10.jpg"],
     kind: "slope",
     services: ["overgrown-grass-clearing", "roadside-riverside-shopfront-grass-cutting", "recurring-grass-maintenance"],
     en: {
@@ -50,6 +54,7 @@ export const projectCategories: ProjectCategory[] = [
   },
   {
     slug: "roadsides-and-streets",
+    images: ["/images/work/work-04.jpg", "/images/work/work-05.jpg"],
     kind: "roadside",
     services: ["street-housing-estate-grass-cutting", "roadside-riverside-shopfront-grass-cutting", "hedge-shrub-trimming"],
     en: {
@@ -67,6 +72,7 @@ export const projectCategories: ProjectCategory[] = [
   },
   {
     slug: "open-grass-and-fields",
+    images: ["/images/jobs/mowing-and-brush-cutting-beside-fence-malaysia.webp", "/images/jobs/leaf-blowing-after-grass-cutting-home-compound-malaysia.webp"],
     kind: "field",
     services: ["lawn-mowing-edging", "overgrown-grass-clearing", "leaf-blowing-cleaning"],
     en: {

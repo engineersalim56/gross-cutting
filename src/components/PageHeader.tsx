@@ -1,9 +1,9 @@
 import Image from "next/image";
-import Link from "next/link";
 import { site, type Locale } from "@/config/site";
 import { breadcrumbLd } from "@/lib/seo";
 import { JsonLd } from "./JsonLd";
 import { Tilt3D } from "./Tilt3D";
+import { ImageCarousel, type Slide } from "./ImageCarousel";
 
 const pageImages: Record<string, string> = {
   "/about": "/images/team/crew-hedge.jpg",
@@ -26,6 +26,7 @@ export function PageHeader({
   image,
   imageAlt,
   imageBadge,
+  slides,
   banner,
 }: {
   lang: Locale;
@@ -38,6 +39,8 @@ export function PageHeader({
   imageAlt?: string;
   /** Small label over the photo, e.g. "Example image". */
   imageBadge?: string;
+  /** Two or more photos shown as a slideshow in place of `image`. */
+  slides?: Slide[];
   /** Full-width photo banner with the text laid over it. */
   banner?: string;
 }) {
@@ -84,9 +87,15 @@ export function PageHeader({
         <Tilt3D className="h-56 sm:h-72 lg:h-[26rem]">
           <div data-depth style={{ ["--z" as string]: "70px" }} className="hero-rise absolute inset-0 w-full">
             <div className="relative h-full overflow-hidden rounded-3xl border-4 border-white shadow-[0_30px_60px_-20px_rgba(31,69,57,0.55)]">
-              <Image src={src} alt={imageAlt ?? ""} fill priority sizes="(min-width: 1024px) 50vw, 100vw" quality={88} className="hero-zoom object-cover" />
-              <span className="photo-shine" />
-              {imageBadge && <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-forest shadow-sm backdrop-blur">{imageBadge}</span>}
+              {slides && slides.length > 1 ? (
+                <ImageCarousel slides={slides} label={title} prev={lang === "ms" ? "Gambar sebelumnya" : "Previous photo"} next={lang === "ms" ? "Gambar seterusnya" : "Next photo"} goTo={lang === "ms" ? "Pergi ke gambar" : "Go to photo"} />
+              ) : (
+                <>
+                  <Image src={src} alt={imageAlt ?? ""} fill priority sizes="(min-width: 1024px) 50vw, 100vw" quality={88} className="hero-zoom object-cover" />
+                  <span className="photo-shine" />
+                </>
+              )}
+              {!(slides && slides.length > 1) && imageBadge && <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-forest shadow-sm backdrop-blur">{imageBadge}</span>}
             </div>
           </div>
         </Tilt3D>

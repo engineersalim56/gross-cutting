@@ -5,14 +5,14 @@ import { isLocale, site } from "@/config/site";
 import { getDictionary } from "@/dictionaries";
 import { pageMetadata, breadcrumbLd, localBusinessLd, serviceLd } from "@/lib/seo";
 import { servicePages, getServicePage, servicePath } from "@/config/service-pages";
-import { serviceImages, serviceExamples } from "@/config/service-images";
+import { serviceSlides } from "@/config/service-images";
+import { projectCategories } from "@/config/project-categories";
+import { RelatedServices } from "@/components/RelatedServices";
 import { projects } from "@/config/projects";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
-import { ImageCard } from "@/components/ImageCard";
 import { CtaBand } from "@/components/CtaBand";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
-import Image from "next/image";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
 
@@ -36,11 +36,16 @@ export default async function ServicePage({ params }: Props) {
   const ms = lang === "ms";
   const item = d.services.items[page.index];
   const copy = page[lang];
-  const image = serviceImages[page.index % serviceImages.length];
-  const isExample = image.startsWith("/images/places/");
-  const jobNote = projects.find((x) => x.image === image)?.body[lang] ?? "";
-  const imageAlt = jobNote ? `${item.name}: ${jobNote}` : item.name;
-  const examples = serviceExamples[page.index] ?? [];
+  const slideSrcs = serviceSlides[page.index % serviceSlides.length];
+  const slides = slideSrcs.map((src) => {
+    const isExample = src.startsWith("/images/places/");
+    const jobNote = projects.find((x) => x.image === src)?.body[lang] ?? "";
+    return {
+      src,
+      alt: isExample ? (ms ? `Contoh kawasan untuk ${item.name}` : `Example of a place for ${item.name}`) : jobNote ? `${item.name}: ${jobNote}` : item.name,
+      badge: isExample ? (ms ? "Imej contoh" : "Example image") : undefined,
+    };
+  });
 
   const related = page.related
     .map((s) => getServicePage(s))
@@ -124,9 +129,10 @@ export default async function ServicePage({ params }: Props) {
         title={item.name}
         intro={copy.lead}
         crumb={item.name}
-        image={image}
-        imageAlt={imageAlt}
-        imageBadge={isExample ? L.example : undefined}
+        image={slides[0].src}
+        imageAlt={slides[0].alt}
+        imageBadge={slides[0].badge}
+        slides={slides}
       />
 
       <nav aria-label={ms ? "Jejak halaman" : "Breadcrumb"} className="mx-auto max-w-[120rem] px-5 pt-6 md:px-20">
@@ -184,20 +190,6 @@ export default async function ServicePage({ params }: Props) {
         </aside>
       </section>
 
-      {examples.length > 0 && (
-        <section className="mx-auto max-w-[120rem] px-5 pb-2 md:px-20">
-          <h2 className="text-xl font-bold text-forest">{L.examplesTitle}</h2>
-          <ul className="mt-3 flex flex-wrap gap-3">
-            {examples.map((n) => (
-              <li key={n} className="relative aspect-[3/2] w-40 overflow-hidden rounded-lg border border-border sm:w-52">
-                <Image src={`/images/places/${n}.webp`} alt={ms ? `Contoh kawasan untuk ${item.name}` : `Example of a place for ${item.name}`} fill sizes="208px" className="object-cover" />
-                <span className="absolute left-2 top-2 rounded-full bg-white/90 px-2 py-0.5 text-[0.7rem] font-semibold text-forest">{L.example}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
       <section className="bg-white">
         <div className="mx-auto max-w-[120rem] px-5 py-10 md:px-20">
           <h2 className="text-2xl font-bold text-forest">{L.howTitle}</h2>
@@ -243,33 +235,15 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[120rem] px-5 pb-5 md:px-20">
-        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-          <h2 className="text-2xl font-bold text-forest">{L.relatedTitle}</h2>
-          <Link href={`/${lang}/services`} className="inline-flex min-h-11 items-center font-semibold text-forest-deep underline-offset-4 hover:underline">
-            {L.allServices} →
-          </Link>
-        </div>
-        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {related.map((r) => {
-            const rImg = serviceImages[r.index % serviceImages.length];
-            const rItem = d.services.items[r.index];
-            return (
-              <ImageCard
-                key={r.slug}
-                button
-                href={servicePath(lang, r.slug)}
-                image={rImg}
-                alt={rItem.name}
-                badge={rImg.startsWith("/images/places/") ? L.example : undefined}
-                title={rItem.name}
-                body={rItem.body}
-                cta={L.viewService}
-              />
-            );
-          })}
-        </div>
-      </section>
+      <RelatedServices
+        lang={lang}
+        title={L.relatedTitle}
+        intro={ms ? "Layari perkhidmatan lain yang sering diminta bersama perkhidmatan ini." : "Browse other services often requested together with this one."}
+        items={related.map((r) => ({ slug: r.slug, name: d.services.items[r.index].name, body: d.services.items[r.index].body }))}
+        allProjectsHref={`/${lang}/projects`}
+        allProjectsLabel={ms ? "Semua projek" : "All projects"}
+        chips={projectCategories.filter((c) => c.services.includes(slug)).map((c) => ({ href: `/${lang}/projects/${c.slug}`, label: c[lang].title }))}
+      />
 
       <CtaBand lang={lang} d={d} />
     </>

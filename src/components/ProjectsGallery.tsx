@@ -36,15 +36,23 @@ export function ProjectsGallery({ lang, alt, all, close, projects, hideFilter = 
         ))}
       </div>}
 
-      <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {shown.map((p) => (
-          <li key={p.id ?? p.image}>
+      <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-6">
+        {shown.map((p, idx) => {
+          // Cards share every row equally: a lone last card spans the row, and two last cards split it,
+          // so no row ends with an empty slot (2 columns on small screens, 3 on large).
+          const n = shown.length;
+          const rem3 = n % 3;
+          const wide3 = idx >= n - rem3 && rem3 > 0;
+          const lg = !wide3 ? "lg:col-span-2" : rem3 === 1 ? "lg:col-span-6" : "lg:col-span-3";
+          const sm = n % 2 === 1 && idx === n - 1 ? "sm:col-span-2" : "";
+          return (
+          <li key={p.id ?? p.image} className={`${sm} ${lg}`}>
             <button
               type="button"
               onClick={() => show(p)}
               className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-border bg-white text-left shadow-[0_1px_2px_rgba(31,69,57,0.06)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(31,69,57,0.35)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
-              <span className="relative block aspect-[4/3] overflow-hidden bg-sage">
+              <span className={`relative block aspect-[4/3] overflow-hidden bg-sage ${wide3 ? (rem3 === 1 ? "lg:aspect-[16/6]" : "lg:aspect-[16/9]") : ""} ${sm ? "sm:aspect-[16/9]" : ""}`}>
                 {p.video && !p.image ? (
                   <video src={`${p.video.src}#t=0.1`} preload="metadata" muted playsInline aria-label={p.title[lang]} className="absolute inset-0 h-full w-full bg-charcoal object-cover" />
                 ) : (
@@ -65,7 +73,8 @@ export function ProjectsGallery({ lang, alt, all, close, projects, hideFilter = 
               </span>
             </button>
           </li>
-        ))}
+          );
+        })}
       </ul>
 
       <dialog

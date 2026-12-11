@@ -11,6 +11,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { CtaBand } from "@/components/CtaBand";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { RelatedServices } from "@/components/RelatedServices";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
 
@@ -75,23 +76,18 @@ export default async function AreaPage({ params }: Props) {
         </div>
       </section>
 
+      <RelatedServices
+        lang={lang}
+        title={ms ? `Perkhidmatan yang paling kerap diminta di ${area.name}` : `Services most often asked for in ${area.name}`}
+        intro={ms ? "Pilih perkhidmatan untuk melihat apa yang termasuk dan apa yang tidak." : "Open a service to see what is included and what is not."}
+        items={area.featured.map((slugF, i) => {
+          const sp = servicePages.find((p) => p.slug === slugF)!;
+          return { slug: slugF, name: names[sp.index].name, body: x.reasons[i] };
+        })}
+      />
+
       <section className="bg-white">
         <div className="mx-auto max-w-[120rem] px-5 py-10 md:px-20">
-          <h2 className="text-2xl font-bold text-forest">{ms ? `Perkhidmatan yang paling kerap diminta di ${area.name}` : `Services most often asked for in ${area.name}`}</h2>
-          <ul className="mt-5 grid gap-4 md:grid-cols-3">
-            {area.featured.map((slugF, i) => {
-              const sp = servicePages.find((p) => p.slug === slugF)!;
-              return (
-                <li key={slugF} className="flex flex-col rounded-2xl border border-border bg-warm p-5">
-                  <h3 className="font-semibold text-charcoal">{names[sp.index].name}</h3>
-                  <p className="mt-2 flex-1 text-body">{x.reasons[i]}</p>
-                  <Link href={`/${lang}/services/${slugF}`} className="mt-4 inline-flex min-h-11 items-center font-semibold text-forest-deep underline-offset-4 hover:underline">
-                    {ms ? "Lihat butiran" : "See details"} →
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {([[area.before, photoAlt.before, ms ? "Sebelum" : "Before"], [area.after, photoAlt.after, ms ? "Selepas" : "After"]] as const).map(([src, alt, tag]) => (
               <figure key={tag} className="overflow-hidden rounded-2xl border border-border">

@@ -4,21 +4,30 @@
 const work = (n: string) => `/images/work/work-${n}.jpg`;
 const job = (name: string) => `/images/jobs/${name}.webp`;
 
-export const serviceImages = [
-  job("mowing-and-brush-cutting-beside-fence-malaysia"), // Lawn mowing and edging
-  work("07"), // Overgrown grass clearing
-  job("front-yard-lawn-after-grass-cutting-malaysia"), // Recurring maintenance
-  job("side-yard-with-grass-piles-after-cutting-malaysia"), // Outdoor area cleaning
-  job("lawn-by-steps-after-grass-cutting-malaysia"), // Home garden and compound grass cutting
-  work("01"), // Plant, hedge and shrub trimming
-  job("leaf-blowing-after-grass-cutting-home-compound-malaysia"), // Leaf blowing and leaf cleaning
-  job("side-path-after-grass-cutting-malaysia"), // Leaf gathering and collection
-  job("lawn-beside-drain-after-grass-cutting-malaysia"), // Fish pond and fish farm area upkeep
-  work("04"), // Streets, paths and housing estate areas
-  work("06"), // Drain, ditch and canal-side clearing
-  job("vacant-lot-after-clearing-malaysia"), // Roadside, riverside and shop-front areas
-  "/images/places/tree-trimming-by-fence-example.webp", // Tree cutting: EXAMPLE image (no real tree-cutting photo yet); replace when supplied
+const place = (name: string) => `/images/places/${name}-example.webp`;
+
+/** Two slides per service for the page-header slideshow, in the same order as `services.items`.
+ *  Every slide is chosen to show the kind of place or work the service is about. Real job photos
+ *  are used where we have a fitting one; otherwise an "Example image" (illustrated, labelled on the
+ *  page). There is no pond photo yet, so the pond service shows real waterside grass jobs. */
+export const serviceSlides: string[][] = [
+  [job("mowing-and-brush-cutting-beside-fence-malaysia"), place("home-front-lawn-mowing")], // Lawn mowing and edging
+  [work("07"), job("tall-grass-along-fence-before-grass-cutting-malaysia")], // Overgrown grass clearing
+  [job("side-yard-driveway-after-grass-clearing-malaysia-tidy"), place("warehouse-office-grounds")], // Recurring maintenance
+  [job("side-yard-with-grass-piles-after-cutting-malaysia"), place("hospital-grounds-after")], // Outdoor area cleaning
+  [job("roadside-lawn-after-grass-cutting-malaysia-tidy"), place("home-yard-after")], // Home garden and compound
+  [work("01"), work("09")], // Plant, hedge and shrub trimming
+  [job("leaf-blowing-after-grass-cutting-home-compound-malaysia"), place("kids-playground-park")], // Leaf blowing and cleaning
+  [job("side-path-after-grass-cutting-malaysia"), place("school-grounds-aerial")], // Leaf gathering and collection
+  [job("lawn-beside-drain-after-grass-cutting-malaysia"), work("10")], // Fish pond and fish farm area upkeep (waterside grass jobs)
+  [work("04"), place("playground-and-field-aerial")], // Streets, paths and housing estate areas
+  [place("roadside-drain-verge"), work("05")], // Drain, ditch and canal-side clearing
+  [place("shop-front-tree-trimming"), place("roadside-drain-verge")], // Roadside, riverside and shop-front areas
+  [place("tree-trimming-by-fence"), place("shop-front-tree-trimming")], // Tree cutting (example images: no real tree photo yet)
 ];
+
+/** First slide of each service: used by the home and services-list cards. */
+export const serviceImages = serviceSlides.map((s) => s[0]);
 
 /** Example (illustrated) images shown as small thumbnails under a service, by service index.
  *  They are labelled "Example image" on the page and are not our own jobs. */

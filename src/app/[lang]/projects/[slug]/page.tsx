@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { isLocale, site, type Locale } from "@/config/site";
@@ -12,6 +11,7 @@ import { getProjects } from "@/lib/content-server";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { CtaBand } from "@/components/CtaBand";
+import { RelatedServices } from "@/components/RelatedServices";
 import { ProjectsGallery } from "@/components/ProjectsGallery";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
@@ -63,37 +63,21 @@ export default async function ProjectCategoryPage({ params }: Props) {
         ])}
       />
       <JsonLd data={localBusinessLd(lang)} />
-      <PageHeader lang={lang} title={c.title} intro={c.lead} crumb={c.title} />
+      <PageHeader lang={lang} title={c.title} intro={c.lead} crumb={c.title} image={cat.images[0]} imageAlt={c.title} slides={cat.images.map((src, k) => ({ src, alt: `${c.title} (${k + 1})` }))} />
 
       <Suspense fallback={<Photos lang={lang} kind={cat.kind} projects={seedProjects} />}>
         <LivePhotos lang={lang} kind={cat.kind} />
       </Suspense>
 
-      <section className="bg-white">
-        <div className="mx-auto max-w-[120rem] px-5 py-10 md:px-20">
-          <h2 className="text-2xl font-bold text-forest">{ms ? "Perkhidmatan berkaitan" : "Related services"}</h2>
-          <ul className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((p) => (
-              <li key={p.slug}>
-                <Link href={`/${lang}/services/${p.slug}`} className="flex min-h-12 items-center justify-between gap-3 rounded-xl border border-border bg-warm px-4 py-3 font-medium text-charcoal transition hover:border-forest-deep/50 hover:bg-sage/50">
-                  {d.services.items[p.index].name}
-                  <span aria-hidden="true" className="text-forest-deep">→</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-6 flex flex-wrap gap-4">
-            <Link href={`/${lang}/projects`} className="inline-flex min-h-11 items-center font-semibold text-forest-deep underline-offset-4 hover:underline">
-              {ms ? "Semua projek" : "All projects"} →
-            </Link>
-            {projectCategories.filter((x) => x.slug !== slug).map((x) => (
-              <Link key={x.slug} href={`/${lang}/projects/${x.slug}`} className="inline-flex min-h-11 items-center font-semibold text-forest-deep underline-offset-4 hover:underline">
-                {x[lang].title} →
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      <RelatedServices
+        lang={lang}
+        title={ms ? "Perkhidmatan berkaitan" : "Related services"}
+        intro={ms ? "Perkhidmatan yang berkaitan dengan jenis kerja di atas." : "Services that go with the kind of work shown above."}
+        items={related.map((p) => ({ slug: p.slug, name: d.services.items[p.index].name, body: d.services.items[p.index].body }))}
+        allProjectsHref={`/${lang}/projects`}
+        allProjectsLabel={ms ? "Semua projek" : "All projects"}
+        chips={projectCategories.filter((x) => x.slug !== slug).map((x) => ({ href: `/${lang}/projects/${x.slug}`, label: x[lang].title }))}
+      />
 
       <CtaBand lang={lang} d={d} />
     </>
