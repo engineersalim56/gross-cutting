@@ -1,6 +1,6 @@
 import type { Locale } from "@/config/site";
 import type { Dictionary } from "@/dictionaries/types";
-import { site } from "@/config/site";
+import { site, phoneHref } from "@/config/site";
 import { servicePages } from "@/config/service-pages";
 import { areaPages } from "@/config/area-pages";
 import { projectCategories } from "@/config/project-categories";
@@ -42,6 +42,11 @@ export function SiteHeader({ lang, d }: { lang: Locale; d: Dictionary }) {
       menuLabel={d.menu}
       closeLabel={lang === "ms" ? "Tutup menu" : "Close menu"}
       name={site.name}
+      phone={site.phone}
+      phoneHref={phoneHref()}
+      whatsapp={site.whatsapp}
+      callLabel={lang === "ms" ? "Hubungi" : "Call us"}
+      waLabel={lang === "ms" ? "WhatsApp kami" : "Chat on WhatsApp"}
     />
   );
 }

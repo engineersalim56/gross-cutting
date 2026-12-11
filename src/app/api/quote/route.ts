@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { isLocale } from "@/config/site";
+import { isLocale, site } from "@/config/site";
 import { getDb } from "@/lib/admin/db";
 import { countQuotesSince, markQuoteForwarded, saveQuote } from "@/lib/admin/quotes";
 
@@ -59,7 +59,7 @@ export async function POST(request: Request) {
   if (!/^\+?[0-9 ()-]+$/.test(contact) || digits.length < 8 || digits.length > 15) errors.contact = "invalid";
   if (!service) errors.service = "required";
 
-  // Photos are required: 1 to 5 images sent as data URLs (the form shrinks them first).
+  // Photos are optional: up to 5 images sent as data URLs (the form shrinks them first).
   const rawPhotos = Array.isArray(body.photos) ? body.photos : [];
   const photos: { name: string; dataUrl: string }[] = [];
   for (const item of rawPhotos.slice(0, 5)) {
@@ -69,7 +69,7 @@ export async function POST(request: Request) {
       photos.push({ name: clean(entry.name, 80) || "photo.jpg", dataUrl });
     }
   }
-  if (photos.length < 1 || rawPhotos.length > 5) errors.photos = "required";
+  if (rawPhotos.length > 5 || (rawPhotos.length > 0 && photos.length < 1)) errors.photos = "invalid";
   if (body.consent !== true) errors.consent = "required";
 
   if (Object.keys(errors).length > 0) {
@@ -77,7 +77,7 @@ export async function POST(request: Request) {
   }
 
   const submittedAt = new Date().toISOString();
-  const safeLocale = isLocale(locale) ? locale : "en";
+  const safeLocale = isLocale(locale) ? locale : site.defaultLocale;
   const postcode = clean(body.postcode, 40);
   const size = clean(body.size, 60);
   const frequency = clean(body.frequency, 60);

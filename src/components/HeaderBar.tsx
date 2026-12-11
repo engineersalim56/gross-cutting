@@ -4,6 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "./LogoMark";
+import { WhatsAppIcon } from "./WhatsAppIcon";
+import { whatsappMessageFor } from "@/config/whatsapp-messages";
+import type { Locale } from "@/config/site";
 
 type Item = { href: string; label: string; allLabel?: string; children?: { href: string; label: string }[] };
 
@@ -18,6 +21,11 @@ export function HeaderBar({
   menuLabel,
   closeLabel,
   name,
+  phone,
+  phoneHref,
+  whatsapp,
+  callLabel,
+  waLabel,
 }: {
   lang: string;
   other: string;
@@ -29,6 +37,12 @@ export function HeaderBar({
   menuLabel: string;
   closeLabel: string;
   name: string;
+  /** Phone number as shown, its tel: link, and the WhatsApp number (digits). Empty hides that button. */
+  phone: string;
+  phoneHref: string;
+  whatsapp: string;
+  callLabel: string;
+  waLabel: string;
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -59,6 +73,7 @@ export function HeaderBar({
   }, [sub]);
 
   const active = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const waHref = whatsapp ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(whatsappMessageFor(lang as Locale, pathname))}` : "";
   const otherHref = pathname.replace(new RegExp(`^/${lang}`), `/${other}`);
 
   return (
@@ -135,6 +150,18 @@ export function HeaderBar({
         </nav>
 
         <div className="flex items-center gap-2">
+          {phoneHref && (
+            <a href={phoneHref} aria-label={`${callLabel}: ${phone}`} className="hidden items-center gap-2 rounded-full border border-white/30 px-3 text-sm font-semibold text-white hover:bg-white/10 sm:inline-flex sm:size-11 sm:justify-center xl:size-auto xl:min-h-11 xl:justify-start">
+              <svg viewBox="0 0 24 24" className="size-5 shrink-0" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" /></svg>
+              <span className="hidden xl:inline">{phone}</span>
+            </a>
+          )}
+          {waHref && (
+            <a href={waHref} target="_blank" rel="noopener noreferrer" aria-label={waLabel} className="hidden size-11 items-center justify-center rounded-full bg-[#349359] text-white hover:bg-[#287948] sm:inline-flex 2xl:w-auto 2xl:gap-2 2xl:px-4">
+              <WhatsAppIcon className="size-6" />
+              <span className="hidden text-sm font-semibold 2xl:inline">WhatsApp</span>
+            </a>
+          )}
           <Link href={otherHref} hrefLang={other} className="hidden rounded-full border border-white/30 px-3 py-2 text-sm font-semibold text-white hover:bg-white/10 md:inline">
             {langLabel}
           </Link>
@@ -160,6 +187,22 @@ export function HeaderBar({
       {open && (
         <nav id="mobile-menu" aria-label={lang === "ms" ? "Menu mudah alih" : "Mobile menu"} className="fixed inset-x-0 top-[65px] z-40 h-[calc(100svh-65px)] overflow-y-auto bg-forest p-4 lg:hidden">
           <ul className="grid gap-1">
+            {(phoneHref || waHref) && (
+              <li className="grid grid-cols-2 gap-2 pb-2">
+                {phoneHref && (
+                  <a href={phoneHref} className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/30 px-3 font-semibold text-white hover:bg-white/10">
+                    <svg viewBox="0 0 24 24" className="size-5" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" /></svg>
+                    {callLabel}
+                  </a>
+                )}
+                {waHref && (
+                  <a href={waHref} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#349359] px-3 font-semibold text-white hover:bg-[#287948]">
+                    <WhatsAppIcon className="size-5" />
+                    WhatsApp
+                  </a>
+                )}
+              </li>
+            )}
             {items.map((item) =>
               item.children ? (
                 <li key={item.href}>

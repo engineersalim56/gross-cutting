@@ -35,8 +35,8 @@ export function QuoteForm({ lang, d }: { lang: Locale; d: Dictionary }) {
   const cameraRef = useRef<HTMLInputElement>(null);
   const ms = lang === "ms";
   const pt = ms
-    ? { label: "Gambar kawasan", help: "Wajib: 1 hingga 5 gambar kawasan yang perlu dipotong atau dibersihkan. Ini membantu kami memberi sebut harga yang tepat.", upload: "Muat naik gambar", camera: "Ambil gambar", remove: "Buang gambar", full: "Maksimum 5 gambar.", bad: "Gambar ini tidak boleh dibaca. Cuba gambar JPG atau PNG.", required: "Sila tambah sekurang-kurangnya satu gambar kawasan.", count: "gambar dipilih" }
-    : { label: "Photos of the area", help: "Required: 1 to 5 photos of the area to be cut or cleaned. They help us give you an accurate quote.", upload: "Upload photos", camera: "Take a photo", remove: "Remove photo", full: "Maximum 5 photos.", bad: "This photo could not be read. Try a JPG or PNG.", required: "Please add at least one photo of the area.", count: "photo(s) added" };
+    ? { label: "Gambar kawasan", help: "Pilihan: sehingga 5 gambar kawasan yang perlu dipotong atau dibersihkan. Gambar membantu kami memberi sebut harga yang lebih tepat, tetapi anda boleh menghantar borang tanpa gambar.", upload: "Muat naik gambar", camera: "Ambil gambar", remove: "Buang gambar", full: "Maksimum 5 gambar.", bad: "Gambar ini tidak boleh dibaca. Cuba gambar JPG atau PNG.", required: "Sila tambah sekurang-kurangnya satu gambar kawasan.", count: "gambar dipilih" }
+    : { label: "Photos of the area", help: "Optional: up to 5 photos of the area to be cut or cleaned. Photos help us give a more accurate quote, but you can send the form without them.", upload: "Upload photos", camera: "Take a photo", remove: "Remove photo", full: "Maximum 5 photos.", bad: "This photo could not be read. Try a JPG or PNG.", required: "Please add at least one photo of the area.", count: "photo(s) added" };
   const ph = ms
     ? { name: "cth. Ahmad Ismail", contact: "cth. 012 345 6789", postcode: "cth. 47400 atau Petaling Jaya", size: "cth. laman depan, kira-kira 20 x 30 kaki", message: "cth. rumput sudah tinggi, ada pagar di sebelah, boleh hantar gambar" }
     : { name: "e.g. Ahmad Ismail", contact: "e.g. 012 345 6789", postcode: "e.g. 47400 or Petaling Jaya", size: "e.g. front lawn, about 20 x 30 ft", message: "e.g. grass is knee-high, fence on one side, I can send photos" };
@@ -107,7 +107,6 @@ export function QuoteForm({ lang, d }: { lang: Locale; d: Dictionary }) {
     if (!/^\+?[0-9 ()-]+$/.test(String(body.contact ?? "")) || String(body.contact).replace(/\D/g, "").length < 8)
       errors.contact = q.invalid;
     if (!body.service) errors.service = q.invalid;
-    if (photos.length < 1) errors.photos = pt.required;
     if (!body.consent) errors.consent = q.invalid;
     if (body.human.answer !== challenge.a + challenge.b) errors.human = q.invalid;
     setFieldErrors(errors);
@@ -210,7 +209,7 @@ export function QuoteForm({ lang, d }: { lang: Locale; d: Dictionary }) {
 
       <div className="md:col-span-2" role="group" aria-labelledby={`${id}-photos-label`} aria-describedby={`${id}-photos-help`}>
         <p id={`${id}-photos-label`} className={label}>
-          {pt.label} <span aria-hidden="true">*</span>
+          {pt.label} <span className="font-normal text-body">({ms ? "pilihan" : "optional"})</span>
         </p>
         <p id={`${id}-photos-help`} className="mt-1 text-sm text-body">{pt.help}</p>
         <div className="mt-3 flex flex-wrap gap-3">
@@ -245,7 +244,7 @@ export function QuoteForm({ lang, d }: { lang: Locale; d: Dictionary }) {
           </>
         )}
         {photoMsg && <p className="mt-2 text-sm text-red-700" role="alert">{photoMsg}</p>}
-        {fieldErrors.photos && <p className={err}>{pt.required}</p>}
+        {fieldErrors.photos && <p className={err}>{pt.bad}</p>}
       </div>
 
       <div className="md:col-span-2">

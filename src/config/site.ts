@@ -4,7 +4,9 @@ export const site = {
   name: "Malaysia Grass Cutting & Cleaning",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
   phone: process.env.NEXT_PUBLIC_PHONE ?? "+92 344 5186406",
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "", // digits only, country code first, e.g. 60123456789
+  // Temporary: the same number is used for calls and WhatsApp until the Malaysian number is ready.
+  // Replace both with NEXT_PUBLIC_PHONE / NEXT_PUBLIC_WHATSAPP (digits only, country code first, e.g. 60123456789).
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "923445186406",
   email: process.env.NEXT_PUBLIC_EMAIL ?? "salimoffical526@gmail.com",
   // Service area: confirm with the owner before launch.
   areas: ["Petaling Jaya", "Shah Alam", "Puchong", "Subang Jaya"],
@@ -26,4 +28,10 @@ export function isLocale(value: string): value is Locale {
 export function whatsappLink(message: string) {
   if (!site.whatsapp) return "";
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
+}
+
+/** tel: link for the displayed phone number, or "" when none is set. */
+export function phoneHref() {
+  const digits = site.phone.replace(/[^\d+]/g, "");
+  return digits ? `tel:${digits}` : "";
 }
