@@ -47,7 +47,6 @@ export default async function HomePage({ params }: Props) {
     real("04"),
     { src: team.mower, alt: ms ? "Dua pekerja dengan mesin rumput tolak dan trimmer di laman rumah" : "Two crew members with a push mower and a string trimmer on a home lawn", caption: ms ? "Mesin rumput tolak dan trimmer untuk laman rumah" : "Push mower and trimmer for home lawns" },
     real("08"),
-    real("06"),
     real("10"),
   ];
 
@@ -217,8 +216,8 @@ export default async function HomePage({ params }: Props) {
           </Link>
         </div>
         <div className="mt-8">
-          <Suspense fallback={<BeforeAfterGrid lang={lang} jobs={seedJobs.slice(0, 3)} />}>
-            <LiveBeforeAfter lang={lang} limit={3} />
+          <Suspense fallback={<BeforeAfterGrid lang={lang} jobs={seedJobs.slice(2, 5)} />}>
+            <LiveBeforeAfter lang={lang} start={2} limit={3} />
           </Suspense>
         </div>
       </section>
