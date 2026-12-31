@@ -2,14 +2,14 @@ import type { BaseDictionary as Dictionary } from "./types";
 
 export const en: Dictionary = {
   meta: {
-    title: "Grass Cutting & Outdoor Cleaning in Klang Valley | Malaysia Grass Cutting & Cleaning",
+    title: "Grass Cutting Service in Klang Valley & Outdoor Cleaning | Malaysia Grass Cutting",
     description:
-      "Reliable grass cutting, overgrown lawn clearing and outdoor cleaning in Klang Valley. Request a quote by WhatsApp or form. Recurring monthly maintenance available.",
+      "Grass cutting service in Klang Valley for homes, shops, offices and overgrown land. Free quote by WhatsApp. Monthly lawn maintenance available.",
   },
   nav: { services: "Services", areas: "Service areas", work: "Projects", about: "How it works", contact: "Contact", quote: "Get a quote" },
   hero: {
     eyebrow: "Klang Valley · Quote-based pricing",
-    title: "Reliable Grass Cutting & Outdoor Cleaning in Klang Valley",
+    title: "Reliable Grass Cutting Service & Outdoor Cleaning in Klang Valley",
     body: "Keep your lawn and outdoor areas neat without the hassle. Send us your location and a few photos, and we will reply with a quotation for your property.",
     primary: "Get a quote",
     secondary: "WhatsApp",

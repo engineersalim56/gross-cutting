@@ -2,21 +2,21 @@ import type { BaseDictionary as Dictionary } from "./types";
 
 export const ms: Dictionary = {
   meta: {
-    title: "Potong Rumput & Pembersihan Kawasan Luar di Klang Valley | Malaysia Grass Cutting & Cleaning",
+    title: "Servis Potong Rumput Klang Valley & Pembersihan Kawasan Luar | Malaysia Grass Cutting",
     description:
-      "Perkhidmatan potong rumput, pembersihan rumput tinggi dan kawasan luar di Klang Valley. Minta sebut harga melalui WhatsApp atau borang. Penyelenggaraan bulanan berulang tersedia.",
+      "Servis potong rumput di Klang Valley: rumah, kedai, pejabat dan kawasan semak. Sebut harga percuma melalui WhatsApp. Penyelenggaraan rumput bulanan tersedia.",
   },
   nav: { services: "Perkhidmatan", areas: "Kawasan servis", work: "Projek", about: "Cara kerja", contact: "Hubungi", quote: "Minta sebut harga" },
   hero: {
     eyebrow: "Klang Valley · Harga mengikut sebut harga",
-    title: "Potong Rumput & Pembersihan Kawasan Luar yang Boleh Dipercayai di Klang Valley",
+    title: "Servis Potong Rumput & Pembersihan Kawasan Luar yang Boleh Dipercayai di Klang Valley",
     body: "Kekalkan rumput dan kawasan luar anda kemas tanpa perlu risau. Hantarkan lokasi dan beberapa gambar, dan kami akan balas dengan sebut harga yang sesuai untuk hartanah anda.",
     primary: "Sebut harga",
     secondary: "WhatsApp",
     points: ["Harga selepas kami lihat tapak", "Kerja sekali atau berulang", "Kawasan servis Klang Valley"],
   },
   services: {
-    title: "Perkhidmatan potong rumput dan pembersihan kawasan luar",
+    title: "Servis potong rumput dan pembersihan kawasan luar",
     intro: "Setiap kerja disebut harga mengikut skop sebenar, supaya anda membayar untuk kerja yang diperlukan sahaja.",
     items: [
       {
