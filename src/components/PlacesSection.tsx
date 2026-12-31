@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { placeCards, placesCopy } from "@/config/places";
 import type { Locale } from "@/config/site";
 import { Reveal } from "./Reveal";
@@ -31,6 +32,9 @@ export function PlacesSection({ lang }: { lang: Locale }) {
                 <div className="flex flex-1 flex-col p-6">
                   <h3 className="text-lg font-semibold leading-snug text-forest">{card.title[lang]}</h3>
                   <p className="mt-2 text-body">{card.body[lang]}</p>
+                  <Link href={`/${lang}/services/${card.service}`} className="mt-auto inline-flex min-h-11 items-center pt-3 font-semibold text-forest-deep underline-offset-4 hover:underline">
+                    {lang === "ms" ? "Lihat perkhidmatan" : "See the service"} →
+                  </Link>
                 </div>
               </article>
             </Reveal>

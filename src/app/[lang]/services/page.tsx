@@ -11,6 +11,7 @@ import { serviceImages, serviceExamples } from "@/config/service-images";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { EquipmentSection } from "@/components/EquipmentSection";
+import { PlacesSection } from "@/components/PlacesSection";
 import { CtaBand } from "@/components/CtaBand";
 
 
@@ -106,6 +107,7 @@ export default async function ServicesPage({ params }: Props) {
         ))}
       </section>
 
+      <PlacesSection lang={lang} />
       <EquipmentSection lang={lang} />
 
       <section className="bg-white">

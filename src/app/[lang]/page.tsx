@@ -19,8 +19,6 @@ import { LiveBeforeAfter } from "@/components/LiveBeforeAfter";
 import { jobs as seedJobs } from "@/config/jobs";
 import { slugForIndex } from "@/config/service-pages";
 import { ImageCard } from "@/components/ImageCard";
-import { PlacesSection } from "@/components/PlacesSection";
-import { EquipmentSection } from "@/components/EquipmentSection";
 import { Reveal } from "@/components/Reveal";
 
 type Props = { params: Promise<{ lang: string }> };
@@ -179,7 +177,6 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
-      <EquipmentSection lang={lang} />
 
       <section className="px-5 py-5 md:px-20">
         <div className="mx-auto max-w-[120rem] rounded-3xl bg-forest p-6 text-white md:p-10">
@@ -255,7 +252,6 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
-      <PlacesSection lang={lang} />
 
       <section className="mx-auto max-w-[120rem] px-5 md:px-20 py-5">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">

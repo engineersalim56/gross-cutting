@@ -6,6 +6,8 @@ const img = (name: string) => `/images/places/${name}.webp`;
 
 export type PlaceCard = {
   image: string;
+  /** Service page slug this kind of place links to (internal linking). */
+  service: string;
   title: { en: string; ms: string };
   body: { en: string; ms: string };
   alt: { en: string; ms: string };
@@ -14,6 +16,7 @@ export type PlaceCard = {
 export const placeCards: PlaceCard[] = [
   {
     image: img("home-front-lawn-mowing-example"),
+    service: "home-garden-grass-cutting",
     title: { en: "Homes: front, side and back", ms: "Rumah: hadapan, sisi dan belakang" },
     body: {
       en: "Front lawns, side paths and back gardens cut, edged and tidied, so the whole house looks cared for.",
@@ -23,6 +26,7 @@ export const placeCards: PlaceCard[] = [
   },
   {
     image: img("shop-front-tree-trimming-example"),
+    service: "roadside-riverside-shopfront-grass-cutting",
     title: { en: "Shops and shop fronts", ms: "Kedai dan hadapan kedai" },
     body: {
       en: "Front, side and back lanes of shop lots kept neat, with overhanging branches trimmed and cuttings cleared.",
@@ -32,6 +36,7 @@ export const placeCards: PlaceCard[] = [
   },
   {
     image: img("warehouse-office-grounds-example"),
+    service: "lawn-mowing-edging",
     title: { en: "Offices, companies and warehouses", ms: "Pejabat, syarikat dan gudang" },
     body: {
       en: "Small and large grounds around offices, factories and warehouses, cut on a regular schedule.",
@@ -41,6 +46,7 @@ export const placeCards: PlaceCard[] = [
   },
   {
     image: img("school-grounds-aerial-example"),
+    service: "recurring-grass-maintenance",
     title: { en: "Schools and kindergartens", ms: "Sekolah dan tadika" },
     body: {
       en: "School fields, paths and borders cut and cleared, planned around school hours and safety.",
@@ -50,6 +56,7 @@ export const placeCards: PlaceCard[] = [
   },
   {
     image: img("hospital-grounds-after-example"),
+    service: "recurring-grass-maintenance",
     title: { en: "Hospitals and clinics", ms: "Hospital dan klinik" },
     body: {
       en: "Entrances, paths and landscaped areas kept tidy and clear, with work agreed around patients and traffic.",
@@ -59,6 +66,7 @@ export const placeCards: PlaceCard[] = [
   },
   {
     image: img("kids-playground-park-example"),
+    service: "lawn-mowing-edging",
     title: { en: "Kids' playgrounds and parks", ms: "Taman permainan kanak-kanak dan taman" },
     body: {
       en: "Grass around play areas cut short and swept of leaves and cuttings, so children play on clean ground.",
@@ -68,6 +76,7 @@ export const placeCards: PlaceCard[] = [
   },
   {
     image: img("sports-field-mowing-example"),
+    service: "lawn-mowing-edging",
     title: { en: "Sports fields and game grounds", ms: "Padang sukan dan gelanggang permainan" },
     body: {
       en: "Playing fields of any type cut evenly and edged along the lines and fences.",
@@ -77,6 +86,7 @@ export const placeCards: PlaceCard[] = [
   },
   {
     image: img("tree-trimming-by-fence-example"),
+    service: "tree-cutting-trimming",
     title: { en: "Tree cutting and trimming", ms: "Potong dan pangkas pokok" },
     body: {
       en: "Branches and shrubs cut back along fences, driveways and streets, with the cuttings cleared away. Tree size and access are confirmed in your quote.",
@@ -86,6 +96,7 @@ export const placeCards: PlaceCard[] = [
   },
   {
     image: img("roadside-drain-verge-example"),
+    service: "drain-ditch-canal-clearing",
     title: { en: "Roadsides, drains and vacant land", ms: "Tepi jalan, longkang dan tanah kosong" },
     body: {
       en: "Overgrown verges, drain edges and vacant lots cut back and raked clear. Work near traffic is agreed after we see the site.",
