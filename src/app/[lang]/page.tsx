@@ -15,6 +15,7 @@ import { projects } from "@/config/projects";
 import { serviceImages } from "@/config/service-images";
 import { BeforeAfterGrid } from "@/components/BeforeAfter";
 import { LiveBeforeAfter } from "@/components/LiveBeforeAfter";
+import { team } from "@/config/team";
 import { jobs as seedJobs } from "@/config/jobs";
 import { slugForIndex } from "@/config/service-pages";
 import { ImageCard } from "@/components/ImageCard";
@@ -42,7 +43,9 @@ export default async function HomePage({ params }: Props) {
     return { src, alt: p?.title[lang] ?? d.work.alt, caption: p?.title[lang] ?? d.work.alt };
   };
   const slides: HeroSlide[] = [
+    { src: team.equipment, position: "78% 50%", alt: ms ? "Pemangkas pagar dan mesin rumput di laman rumah yang kemas" : "A hedge trimmer and a push mower on a neatly striped home lawn", caption: ms ? "Peralatan moden untuk laman yang kemas" : "Modern equipment for a neat lawn" },
     real("04"),
+    { src: team.mower, alt: ms ? "Dua pekerja dengan mesin rumput tolak dan trimmer di laman rumah" : "Two crew members with a push mower and a string trimmer on a home lawn", caption: ms ? "Mesin rumput tolak dan trimmer untuk laman rumah" : "Push mower and trimmer for home lawns" },
     real("08"),
     real("06"),
     real("10"),
