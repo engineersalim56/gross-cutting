@@ -11,7 +11,6 @@ import { CtaBand } from "@/components/CtaBand";
 import { HeroCarousel, type HeroSlide } from "@/components/HeroCarousel";
 import { Testimonials } from "@/components/Testimonials";
 import { FaqSection } from "@/components/FaqSection";
-import { team } from "@/config/team";
 import { projects } from "@/config/projects";
 import { serviceImages } from "@/config/service-images";
 import { BeforeAfterGrid } from "@/components/BeforeAfter";
@@ -43,10 +42,7 @@ export default async function HomePage({ params }: Props) {
     return { src, alt: p?.title[lang] ?? d.work.alt, caption: p?.title[lang] ?? d.work.alt };
   };
   const slides: HeroSlide[] = [
-    { src: team.equipment, position: "78% 50%", alt: ms ? "Pemangkas pagar dan mesin rumput di laman rumah yang kemas" : "A hedge trimmer and a push mower on a neatly striped home lawn", caption: ms ? "Peralatan moden untuk laman yang kemas" : "Modern equipment for a neat lawn" },
-    { src: team.hedge, alt: ms ? "Dua pekerja berpakaian seragam hijau memangkas pagar dan rumput di kawasan perumahan" : "Two crew members in green uniforms trimming a hedge beside a lawn", caption: ms ? "Pemangkasan pagar dan tepi dengan mesin moden" : "Hedge and edge trimming with modern tools" },
     real("04"),
-    { src: team.mower, alt: ms ? "Dua pekerja dengan mesin rumput tolak dan trimmer di laman rumah" : "Two crew members with a push mower and a string trimmer on a home lawn", caption: ms ? "Mesin rumput tolak dan trimmer untuk laman rumah" : "Push mower and trimmer for home lawns" },
     real("08"),
     real("06"),
     real("10"),
@@ -219,8 +215,8 @@ export default async function HomePage({ params }: Props) {
           </Link>
         </div>
         <div className="mt-8">
-          <Suspense fallback={<BeforeAfterGrid lang={lang} jobs={seedJobs} />}>
-            <LiveBeforeAfter lang={lang} />
+          <Suspense fallback={<BeforeAfterGrid lang={lang} jobs={seedJobs.slice(0, 3)} />}>
+            <LiveBeforeAfter lang={lang} limit={3} />
           </Suspense>
         </div>
       </section>
