@@ -43,7 +43,7 @@ export default async function ServicePage({ params }: Props) {
     return {
       src,
       alt: isExample ? (ms ? `Contoh kawasan untuk ${item.name}` : `Example of a place for ${item.name}`) : jobNote ? `${item.name}: ${jobNote}` : item.name,
-      badge: isExample ? (ms ? "Imej contoh" : "Example image") : undefined,
+      badge: undefined,
     };
   });
 

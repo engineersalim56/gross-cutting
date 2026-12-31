@@ -1,4 +1,4 @@
-import { examplePairs, exampleCopy, placesCopy } from "@/config/places";
+import { examplePairs, exampleCopy } from "@/config/places";
 import type { Locale } from "@/config/site";
 import { CompareSlider } from "./CompareSlider";
 import { Reveal } from "./Reveal";
@@ -13,7 +13,6 @@ export function ExamplesSection({ lang }: { lang: Locale }) {
             <h2 className="text-3xl font-bold text-forest md:text-4xl">{c.title}</h2>
             <p className="mt-3 max-w-3xl text-body">{c.intro}</p>
           </div>
-          <span className="rounded-full border border-forest/20 bg-white px-3 py-1 text-xs font-semibold text-forest">{placesCopy[lang].example}</span>
         </div>
         <ul className="mt-8 grid gap-6 md:grid-cols-3">
           {examplePairs.map((p, i) => (
