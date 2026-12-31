@@ -165,7 +165,6 @@ export default async function HomePage({ params }: Props) {
               key={item.name}
               button
               href={slugForIndex(i) ? `/${lang}/services/${slugForIndex(i)}` : `/${lang}/services`}
-              badge={serviceImages[i % serviceImages.length].startsWith("/images/places/") ? (ms ? "Imej contoh" : "Example image") : undefined}
               image={serviceImages[i % serviceImages.length]}
               alt={`${item.name}: ${projects.find((x) => x.image === serviceImages[i % serviceImages.length])?.body[lang] ?? ""}`.replace(/: $/, "")}
               title={item.name}
