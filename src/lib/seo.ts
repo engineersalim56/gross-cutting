@@ -7,7 +7,7 @@ import { servicePages, getServicePage } from "@/config/service-pages";
 // They replace the shorter on-page headings in <title> and meta description only.
 const seoText: Record<Locale, Record<string, { title: string; description: string }>> = {
   en: {
-    "": { title: "Grass Cutting Klang Valley | Malaysia Grass Cutting", description: "Reliable grass cutting, overgrown lawn clearing and outdoor cleaning in Petaling Jaya, Shah Alam, Puchong and Subang Jaya. Request a quote by WhatsApp or form." },
+    "": { title: "Grass Cutting Service Klang Valley | Malaysia Grass Cutting", description: "Grass cutting service in Petaling Jaya, Shah Alam, Puchong and Subang Jaya for homes, shops, offices and overgrown land. Free quote by WhatsApp." },
     "/about": { title: "About Us | Malaysia Grass Cutting & Cleaning", description: "Grass cutting and outdoor cleaning for Klang Valley homes, vacant lots and small businesses. Clear quotes, agreed schedules and a tidy finish every visit." },
     "/services": { title: "Grass Cutting & Lawn Services | Klang Valley", description: "Lawn mowing, edging, overgrown grass and lalang clearing, vacant lot upkeep and recurring maintenance. See what is included, then request a quote." },
     "/plans": { title: "Grass Cutting Plans: Weekly, Monthly or One-time", description: "Choose a one-time cut or a weekly, fortnightly or monthly grass cutting plan. Build your own plan and send it to us for a quote by WhatsApp or form." },
@@ -19,9 +19,9 @@ const seoText: Record<Locale, Record<string, { title: string; description: strin
     "/privacy": { title: "Privacy Notice | Malaysia Grass Cutting", description: "What personal details you send us through the quote form, why we ask for them, and how we use and protect them." },
   },
   ms: {
-    "": { title: "Potong Rumput Klang Valley | Malaysia Grass Cutting", description: "Potong rumput, pembersihan kawasan semak dan penyelenggaraan laman di Petaling Jaya, Shah Alam, Puchong dan Subang Jaya. Minta sebut harga melalui WhatsApp." },
+    "": { title: "Servis Potong Rumput Klang Valley | Malaysia Grass Cutting", description: "Servis potong rumput di Petaling Jaya, Shah Alam, Puchong dan Subang Jaya untuk rumah, kedai, pejabat dan kawasan semak. Sebut harga percuma melalui WhatsApp." },
     "/about": { title: "Tentang Kami | Malaysia Grass Cutting & Cleaning", description: "Potong rumput dan pembersihan kawasan luar untuk rumah, tanah kosong dan perniagaan kecil di Klang Valley. Sebut harga jelas dan hasil yang kemas." },
-    "/services": { title: "Perkhidmatan Potong Rumput | Klang Valley", description: "Potong rumput, kemas tepi, bersihkan kawasan semak dan lalang, tanah kosong dan pelan berulang. Lihat apa yang termasuk, kemudian minta sebut harga." },
+    "/services": { title: "Servis Potong Rumput & Pembersihan | Klang Valley", description: "Potong rumput, kemas tepi, bersihkan kawasan semak dan lalang, tanah kosong dan pelan berulang. Lihat apa yang termasuk, kemudian minta sebut harga." },
     "/plans": { title: "Pelan Potong Rumput: Mingguan, Bulanan, Sekali", description: "Pilih sekali potong atau pelan mingguan, dua minggu atau bulanan. Bina pelan anda sendiri dan hantar kepada kami untuk sebut harga melalui WhatsApp." },
     "/projects": { title: "Projek Kami | Potong Rumput Klang Valley", description: "Lihat gambar sebenar kerja potong rumput, kemas tepi dan pembersihan kawasan luar di Klang Valley. Hantar lokasi anda untuk mendapatkan sebut harga." },
     "/service-areas": { title: "Kawasan Perkhidmatan | Potong Rumput Klang Valley", description: "Kami meliputi Petaling Jaya, Shah Alam, Puchong dan Subang Jaya. Tidak pasti kami sampai ke kawasan anda? Hantar lokasi dan kami jawab dengan jujur." },
