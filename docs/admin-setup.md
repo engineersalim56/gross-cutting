@@ -11,7 +11,9 @@ The admin lives at `/admin` on the same site (https://grasscutandclean.com/admin
    - Optional: `MAX_VIDEO_MB` (default 50) to change the largest video allowed.
    - Already used by the site: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_WHATSAPP`, `QUOTE_WEBHOOK_URL`.
 3. **Redeploy.** The owner account is created on first start.
-4. Open `/admin`, log in with the email and password above.
+4. Open `/admin`. Your browser shows its own small sign-in box: enter the email and password above.
+
+Sign-in uses the browser's own prompt, not a page with a password form, because Google Safe Browsing flagged the old login page as "Deceptive pages". To sign out fully, use Sign out and then close the browser, since the browser remembers the prompt until it is closed.
 
 ## Changing the password
 
