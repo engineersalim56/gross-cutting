@@ -1,11 +1,13 @@
 import { site } from "@/config/site";
 import { servicePages } from "@/config/service-pages";
 import { getDictionary } from "@/dictionaries";
+import { blogPosts } from "@/config/blog";
 
 // Plain-text summary for people and tools that read it. It is not a ranking factor and is
 // not required by any search engine. Keep every statement in step with the visible pages.
 export function GET() {
   const u = site.url;
+  const posts = (l: "en" | "ms") => blogPosts.map((p) => `- [${p[l].title}](${u}/${l}/blog/${p.slug})`).join("\n");
   const list = (l: "en" | "ms") => servicePages.map((p) => `- [${getDictionary(l).services.items[p.index].name}](${u}/${l}/services/${p.slug})`).join("\n");
   const body = `# ${site.name}
 
@@ -33,6 +35,8 @@ ${list("en")}
 - [Projects and before/after photos](${u}/en/projects)
 - [Service areas](${u}/en/service-areas)
 - [FAQ](${u}/en/faq)
+- [Blog](${u}/en/blog)
+${posts("en")}
 - [Request a quote](${u}/en/quote)
 - [Contact](${u}/en/contact)
 
@@ -44,6 +48,8 @@ ${list("ms")}
 - [Projek](${u}/ms/projects)
 - [Kawasan perkhidmatan](${u}/ms/service-areas)
 - [Soalan lazim](${u}/ms/faq)
+- [Blog](${u}/ms/blog)
+${posts("ms")}
 - [Minta sebut harga](${u}/ms/quote)
 - [Hubungi kami](${u}/ms/contact)
 

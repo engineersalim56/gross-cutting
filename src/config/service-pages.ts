@@ -40,7 +40,7 @@ export const servicePages: ServicePage[] = [
     index: 0,
     related: ["home-garden-grass-cutting", "recurring-grass-maintenance", "leaf-blowing-cleaning"],
     en: {
-      seoTitle: "Lawn Mowing & Edging in Klang Valley | Malaysia Grass Cutting",
+      seoTitle: "Lawn Mowing Service & Edging | Klang Valley",
       seoDescription: "Regular lawn mowing with edges trimmed along paths and walls for homes and compounds in Petaling Jaya, Shah Alam, Puchong and Subang Jaya. Send photos for a quote.",
       lead: "Lawn mowing and edging is the regular cutting of a residential lawn or compound, with the edges trimmed neatly along paths and walls. It suits homeowners and landlords who want a tidy lawn without arranging every cut themselves.",
       includes: [
@@ -62,7 +62,7 @@ export const servicePages: ServicePage[] = [
       ],
     },
     ms: {
-      seoTitle: "Potong Rumput & Kemas Tepi di Klang Valley | Malaysia Grass Cutting",
+      seoTitle: "Tukang Potong Rumput Rumah & Kemas Tepi | Klang Valley",
       seoDescription: "Potong rumput berkala dengan tepi dikemas di sepanjang laluan dan dinding untuk rumah di Petaling Jaya, Shah Alam, Puchong dan Subang Jaya. Hantar gambar untuk sebut harga.",
       lead: "Potong rumput dan kemas tepi ialah kerja memotong rumput laman atau kawasan rumah secara berkala, dengan tepi dikemas di sepanjang laluan dan dinding. Sesuai untuk pemilik rumah dan tuan tanah yang mahukan laman kemas tanpa perlu mengatur setiap lawatan.",
       includes: [
@@ -89,7 +89,7 @@ export const servicePages: ServicePage[] = [
     index: 1,
     related: ["recurring-grass-maintenance", "roadside-riverside-shopfront-grass-cutting", "drain-ditch-canal-clearing"],
     en: {
-      seoTitle: "Overgrown Grass & Lalang Clearing | Klang Valley",
+      seoTitle: "Overgrown Grass Clearing & Lalang | Klang Valley",
       seoDescription: "Clearing of long, neglected grass and lalang on vacant lots, side areas and under-maintained land in the Klang Valley. Send photos of the land to get a quote.",
       lead: "Overgrown grass clearing is the cutting back of long, neglected grass and lalang on vacant lots, side areas and under-maintained land. It is a separate service from regular mowing because the work depends on what is actually on the site.",
       includes: [
@@ -111,7 +111,7 @@ export const servicePages: ServicePage[] = [
       ],
     },
     ms: {
-      seoTitle: "Pembersihan Rumput Tinggi & Lalang | Klang Valley",
+      seoTitle: "Tebas Rumput Semak & Lalang | Klang Valley",
       seoDescription: "Pembersihan rumput dan lalang yang panjang dan terbiar di tanah kosong, kawasan tepi dan tanah kurang diselenggara di Klang Valley. Hantar gambar tanah untuk sebut harga.",
       lead: "Pembersihan rumput tinggi ialah kerja memotong rumput dan lalang yang panjang dan terbiar di tanah kosong, kawasan tepi dan tanah yang kurang diselenggara. Ia perkhidmatan berasingan daripada potong rumput biasa kerana kerja bergantung pada keadaan sebenar tapak.",
       includes: [
@@ -138,7 +138,7 @@ export const servicePages: ServicePage[] = [
     index: 2,
     related: ["lawn-mowing-edging", "street-housing-estate-grass-cutting", "roadside-riverside-shopfront-grass-cutting"],
     en: {
-      seoTitle: "Recurring Grass Cutting: Weekly, Fortnightly, Monthly",
+      seoTitle: "Lawn Care Service: Weekly, Fortnightly, Monthly",
       seoDescription: "Scheduled weekly, fortnightly or monthly grass cutting for homes, offices, shop lots and estates in the Klang Valley. Frequency and price agreed before the first visit.",
       lead: "Recurring maintenance is a scheduled weekly, fortnightly or monthly visit so the grass never gets out of hand. Frequency and price are agreed before the first visit, which suits property managers, housing estates, offices, shop lots and homeowners who want a predictable routine.",
       includes: [
@@ -160,7 +160,7 @@ export const servicePages: ServicePage[] = [
       ],
     },
     ms: {
-      seoTitle: "Potong Rumput Berkala: Mingguan, Dua Minggu, Bulanan",
+      seoTitle: "Servis Potong Rumput Bulanan & Berkala | Klang Valley",
       seoDescription: "Potong rumput berjadual setiap minggu, dua minggu atau bulan untuk rumah, pejabat, kedai dan taman perumahan di Klang Valley. Kekerapan dan harga dipersetujui sebelum lawatan pertama.",
       lead: "Penyelenggaraan berkala ialah lawatan berjadual setiap minggu, dua minggu atau bulan supaya rumput tidak menjadi semak. Kekerapan dan harga dipersetujui sebelum lawatan pertama; sesuai untuk pengurus hartanah, taman perumahan, pejabat, kedai dan pemilik rumah yang mahukan rutin yang boleh dijangka.",
       includes: [
@@ -187,7 +187,7 @@ export const servicePages: ServicePage[] = [
     index: 3,
     related: ["leaf-blowing-cleaning", "leaf-gathering-collection", "roadside-riverside-shopfront-grass-cutting"],
     en: {
-      seoTitle: "Outdoor Area Cleaning for Compounds & Shop Fronts",
+      seoTitle: "Backyard & Outdoor Area Cleaning | Klang Valley",
       seoDescription: "Tidying and clearing of outdoor areas after grass cutting, so compounds, shop lots and commercial frontages in the Klang Valley look finished. Send photos for a quote.",
       lead: "Outdoor area cleaning is the tidying and clearing of an outdoor area after cutting, so the property looks finished. It is meant for compounds, shop lots and commercial frontages.",
       includes: [
@@ -207,7 +207,7 @@ export const servicePages: ServicePage[] = [
       ],
     },
     ms: {
-      seoTitle: "Pembersihan Kawasan Luar untuk Kawasan Rumah & Kedai",
+      seoTitle: "Pembersihan Kawasan Luar Rumah & Kedai | Klang Valley",
       seoDescription: "Mengemas dan membersihkan kawasan luar selepas potong rumput supaya kawasan rumah, kedai dan hadapan premis di Klang Valley kelihatan siap. Hantar gambar untuk sebut harga.",
       lead: "Pembersihan kawasan luar ialah kerja mengemas dan membersihkan kawasan luar selepas pemotongan supaya hartanah kelihatan siap. Ia untuk kawasan rumah, kedai dan hadapan premis perniagaan.",
       includes: [
@@ -232,7 +232,7 @@ export const servicePages: ServicePage[] = [
     index: 4,
     related: ["lawn-mowing-edging", "hedge-shrub-trimming", "leaf-gathering-collection"],
     en: {
-      seoTitle: "Home Garden & Compound Grass Cutting | Klang Valley",
+      seoTitle: "Garden Grass Cutting for Homes | Klang Valley",
       seoDescription: "Grass cutting inside your home garden or compound: the lawn, around plants and along fences and paths. For homeowners and tenants in the Klang Valley. Get a quote.",
       lead: "Home garden and compound grass cutting covers the grass inside your own garden or compound: the lawn, around plants, and along fences and paths. It is for homeowners and tenants who want the garden kept neat.",
       includes: [
@@ -254,7 +254,7 @@ export const servicePages: ServicePage[] = [
       ],
     },
     ms: {
-      seoTitle: "Potong Rumput Halaman & Kawasan Rumah | Klang Valley",
+      seoTitle: "Potong Rumput Halaman Rumah | Klang Valley",
       seoDescription: "Potong rumput di dalam halaman atau kawasan rumah anda: laman, sekeliling tumbuhan dan di sepanjang pagar dan laluan. Untuk pemilik rumah dan penyewa di Klang Valley.",
       lead: "Potong rumput halaman dan kawasan rumah merangkumi rumput di dalam taman atau kawasan rumah anda sendiri: laman, sekeliling tumbuhan, dan di sepanjang pagar dan laluan. Sesuai untuk pemilik rumah dan penyewa yang mahu taman sentiasa kemas.",
       includes: [
@@ -281,7 +281,7 @@ export const servicePages: ServicePage[] = [
     index: 5,
     related: ["tree-cutting-trimming", "home-garden-grass-cutting", "leaf-gathering-collection"],
     en: {
-      seoTitle: "Hedge, Shrub & Plant Trimming | Klang Valley Gardens",
+      seoTitle: "Hedge Trimming Service & Shrubs | Klang Valley",
       seoDescription: "Trimming of garden plants, hedges and shrubs so gardens stay neat and paths stay clear. For homes, housing estates and commercial frontages in the Klang Valley.",
       lead: "Plant, hedge and shrub trimming keeps garden plants, hedges and shrubs neat and the paths around them clear. It suits home gardens, housing estates and commercial frontages. Cutting back trees is a separate service.",
       includes: [
@@ -301,7 +301,7 @@ export const servicePages: ServicePage[] = [
       ],
     },
     ms: {
-      seoTitle: "Pangkas Pagar, Pokok Renek & Tumbuhan | Klang Valley",
+      seoTitle: "Trim Pokok Renek & Pagar Hidup | Klang Valley",
       seoDescription: "Memangkas tumbuhan taman, pagar dan pokok renek supaya taman kemas dan laluan bersih. Untuk rumah, taman perumahan dan hadapan premis perniagaan di Klang Valley.",
       lead: "Pangkas pokok, pagar dan pokok renek menjadikan tumbuhan taman, pagar dan pokok renek sentiasa kemas dan laluan di sekelilingnya bersih. Sesuai untuk taman rumah, taman perumahan dan hadapan premis perniagaan. Pemotongan pokok ialah perkhidmatan berasingan.",
       includes: [
@@ -463,7 +463,7 @@ export const servicePages: ServicePage[] = [
     index: 9,
     related: ["recurring-grass-maintenance", "roadside-riverside-shopfront-grass-cutting", "drain-ditch-canal-clearing"],
     en: {
-      seoTitle: "Street & Housing Estate Grass Cutting | Klang Valley",
+      seoTitle: "Housing Estate Grass Cutting & Streets | Klang Valley",
       seoDescription: "Grass cutting and cleaning along streets, footpaths and common areas in housing estates in the Klang Valley, for residents' associations and property managers.",
       lead: "Streets, paths and housing estate area maintenance is grass cutting and cleaning along streets, footpaths and common areas in housing societies and colonies. It is for residents' associations, management offices and property managers.",
       includes: [
@@ -483,7 +483,7 @@ export const servicePages: ServicePage[] = [
       ],
     },
     ms: {
-      seoTitle: "Potong Rumput Jalan & Taman Perumahan | Klang Valley",
+      seoTitle: "Potong Rumput Taman Perumahan & Jalan | Klang Valley",
       seoDescription: "Potong rumput dan pembersihan di sepanjang jalan, laluan pejalan kaki dan kawasan bersama di taman perumahan di Klang Valley, untuk persatuan penduduk dan pengurus hartanah.",
       lead: "Penyelenggaraan jalan, laluan dan kawasan taman perumahan ialah kerja memotong rumput dan membersihkan di sepanjang jalan, laluan pejalan kaki dan kawasan bersama di taman perumahan dan koloni. Untuk persatuan penduduk, pejabat pengurusan dan pengurus hartanah.",
       includes: [
@@ -508,7 +508,7 @@ export const servicePages: ServicePage[] = [
     index: 10,
     related: ["roadside-riverside-shopfront-grass-cutting", "overgrown-grass-clearing", "fish-pond-area-upkeep"],
     en: {
-      seoTitle: "Drain, Ditch & Canal-side Clearing | Klang Valley",
+      seoTitle: "Drain Cleaning Service & Ditch Clearing | Klang Valley",
       seoDescription: "Clearing grass and weeds along drains, ditches and canal edges so water can flow and the area stays tidy. For homes, estates, shops and landowners in the Klang Valley.",
       lead: "Drain, ditch and canal-side clearing removes grass and weeds along drains, ditches and canal edges so water can flow and the area stays tidy. It suits homes, estates, shops and landowners with drains or small waterways on their land.",
       includes: [
@@ -529,7 +529,7 @@ export const servicePages: ServicePage[] = [
       ],
     },
     ms: {
-      seoTitle: "Bersihkan Longkang, Parit & Tepi Saliran | Klang Valley",
+      seoTitle: "Cuci Longkang & Parit | Klang Valley",
       seoDescription: "Membersihkan rumput dan rumpai di sepanjang longkang, parit dan tepi saliran supaya air mengalir dan kawasan kemas. Untuk rumah, taman perumahan, kedai dan pemilik tanah di Klang Valley.",
       lead: "Pembersihan longkang, parit dan tepi saliran membuang rumput dan rumpai di sepanjang longkang, parit dan tepi saliran supaya air boleh mengalir dan kawasan kekal kemas. Sesuai untuk rumah, taman perumahan, kedai dan pemilik tanah yang mempunyai longkang atau laluan air kecil.",
       includes: [
@@ -555,7 +555,7 @@ export const servicePages: ServicePage[] = [
     index: 11,
     related: ["drain-ditch-canal-clearing", "street-housing-estate-grass-cutting", "outdoor-area-cleaning"],
     en: {
-      seoTitle: "Roadside, Riverside & Shop-front Grass Cutting",
+      seoTitle: "Roadside & Commercial Grass Cutting | Klang Valley",
       seoDescription: "Grass cutting and tidying along roadsides and river banks, and in front of shops and commercial premises in the Klang Valley. Work near traffic or water is confirmed on site.",
       lead: "Roadside, riverside and shop-front maintenance is grass cutting and tidying along roadsides and river banks, and in front of shops and commercial premises. It suits shop owners, businesses, landowners and property managers.",
       includes: [
@@ -576,7 +576,7 @@ export const servicePages: ServicePage[] = [
       ],
     },
     ms: {
-      seoTitle: "Potong Rumput Tepi Jalan, Tepi Sungai & Hadapan Kedai",
+      seoTitle: "Potong Rumput Tepi Jalan, Sungai & Kedai | Klang Valley",
       seoDescription: "Potong rumput dan mengemas di tepi jalan dan tebing sungai, serta di hadapan kedai dan premis perniagaan di Klang Valley. Kerja berhampiran lalu lintas atau air disahkan di tapak.",
       lead: "Penyelenggaraan tepi jalan, tepi sungai dan hadapan kedai ialah kerja memotong rumput dan mengemas di tepi jalan dan tebing sungai, serta di hadapan kedai dan premis perniagaan. Sesuai untuk pemilik kedai, perniagaan, pemilik tanah dan pengurus hartanah.",
       includes: [
@@ -602,7 +602,7 @@ export const servicePages: ServicePage[] = [
     index: 12,
     related: ["hedge-shrub-trimming", "leaf-gathering-collection", "outdoor-area-cleaning"],
     en: {
-      seoTitle: "Tree Cutting & Tree Trimming | Klang Valley",
+      seoTitle: "Tree Cutting Service & Tree Trimming | Klang Valley",
       seoDescription: "Cutting back and trimming trees and branches in gardens, compounds, school grounds and commercial premises in the Klang Valley. Send photos so we can confirm size, access and safety.",
       lead: "Tree cutting and tree trimming is the cutting back and trimming of trees and branches in gardens, compounds, school grounds and commercial premises. Tree size, access and safety are confirmed after we see photos or the site; scope and price are agreed in your quote.",
       includes: [
@@ -623,7 +623,7 @@ export const servicePages: ServicePage[] = [
       ],
     },
     ms: {
-      seoTitle: "Potong & Pangkas Pokok | Klang Valley",
+      seoTitle: "Potong Pokok & Pangkas Pokok | Klang Valley",
       seoDescription: "Memotong dan memangkas pokok serta dahan di taman, kawasan rumah, kawasan sekolah dan premis perniagaan di Klang Valley. Hantar gambar supaya kami sahkan saiz, akses dan keselamatan.",
       lead: "Potong dan pangkas pokok ialah kerja memotong dan memangkas pokok serta dahan di taman, kawasan rumah, kawasan sekolah dan premis perniagaan. Saiz pokok, akses dan keselamatan disahkan selepas kami melihat gambar atau tapak; skop dan harga dipersetujui dalam sebut harga.",
       includes: [

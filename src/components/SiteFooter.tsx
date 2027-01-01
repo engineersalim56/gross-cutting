@@ -17,6 +17,7 @@ export function SiteFooter({ lang, d }: { lang: Locale; d: Dictionary }) {
     { href: `/${lang}/plans`, label: d.navMore.plans },
     { href: `/${lang}/service-areas`, label: d.nav.areas },
     { href: `/${lang}/faq`, label: d.navExtra.faq },
+    { href: `/${lang}/blog`, label: "Blog" },
     { href: `/${lang}/about`, label: d.nav.about },
     { href: `/${lang}/contact`, label: d.nav.contact },
   ];

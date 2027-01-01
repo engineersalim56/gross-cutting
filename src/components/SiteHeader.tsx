@@ -28,6 +28,7 @@ export function SiteHeader({ lang, d }: { lang: Locale; d: Dictionary }) {
       allLabel: lang === "ms" ? "Semua kawasan" : "All areas",
       children: areaPages.map((a) => ({ href: `/${lang}/service-areas/${a.slug}`, label: a.name })),
     },
+    { href: `/${lang}/blog`, label: "Blog" },
     { href: `/${lang}/contact`, label: d.nav.contact },
   ];
   return (
